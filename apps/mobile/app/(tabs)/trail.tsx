@@ -8,9 +8,12 @@ import type { LessonNode } from '@/api/types';
 import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
 import { Flag } from '@/components/Flag';
+import { IntroTour } from '@/components/IntroTour';
 import { Mascot } from '@/components/Mascot';
 import { XpBar } from '@/components/XpBar';
 import { ErrorState, LoadingState } from '@/components/States';
+import { lessonsTour } from '@/lib/tour-content';
+import { useTour } from '@/lib/tour';
 import { useLoadingHold } from '@/lib/useLoadingHold';
 import { formatPercent } from '@/lib/text';
 import { radius, useTheme } from '@/theme/theme';
@@ -87,6 +90,7 @@ export default function TrailScreen() {
   const track = useTrack(active.slug);
   const stats = useStats();
   const [refreshing, setRefreshing] = useState(false);
+  const tour = useTour('lessons');
   const holding = useLoadingHold(active.isLoading || (Boolean(active.slug) && track.isPending));
 
   const refresh = async () => {
@@ -182,6 +186,7 @@ export default function TrailScreen() {
           </View>
         ))}
       </ScrollView>
+      <IntroTour visible={tour.visible} slides={lessonsTour} onClose={tour.dismiss} />
     </SafeAreaView>
   );
 }

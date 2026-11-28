@@ -7,10 +7,13 @@ import { useActiveTrack, useNotebook, useNotebookMaster, useNotebookTouch } from
 import type { NotebookItem, NotebookTouchResult } from '@/api/types';
 import { useAuth } from '@/auth/store';
 import { Button } from '@/components/Button';
+import { IntroTour } from '@/components/IntroTour';
 import { ProgressBar } from '@/components/ProgressBar';
 import { ErrorState, LoadingState } from '@/components/States';
 import { Text } from '@/components/Text';
 import { syncNotebookReminders } from '@/lib/reminders';
+import { notebookTour } from '@/lib/tour-content';
+import { useTour } from '@/lib/tour';
 import { radius, useTheme } from '@/theme/theme';
 
 function Dots({ done, total }: { done: number; total: number }) {
@@ -143,6 +146,7 @@ export default function NotebookScreen() {
   const master = useNotebookMaster(active.slug);
   const remindersOn = useAuth((s) => s.user?.remindersEnabled ?? false);
   const data = notebook.data;
+  const tour = useTour('notebook');
 
   // Os avisos do meio do dia citam as palavras do lote atual.
   useEffect(() => {
@@ -204,6 +208,7 @@ export default function NotebookScreen() {
           ) : null}
         </ScrollView>
       </KeyboardAvoidingView>
+      <IntroTour visible={tour.visible} slides={notebookTour(data.touchesPerDay)} onClose={tour.dismiss} />
     </SafeAreaView>
   );
 }
