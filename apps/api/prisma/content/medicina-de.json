@@ -58988,6 +58988,3964 @@
                 }
               ],
               "segments": {}
+            },
+            {
+              "slug": "generic-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento genérico",
+                  "definition": "Remédio com o mesmo princípio ativo, dose e efeito do original de marca, mas vendido sem o nome comercial e geralmente mais barato.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Generikum",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Generika; use com das ou ein.",
+                  "collocations": [
+                    "ein zugelassenes Generikum",
+                    "die Substitution durch ein Generikum"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Generikum kostet weniger als das Original.",
+                  "answer": "Generikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Der Apotheker bot ein Generikum an.",
+                  "answer": "Generikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "brand-name-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento de referência",
+                  "definition": "Remédio original, criado e patenteado pela indústria, vendido com um nome comercial, que serve de base para os genéricos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Markenpräparat",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; Marke é marca e Präparat, preparado.",
+                  "collocations": [
+                    "ein patentiertes Markenpräparat",
+                    "ein originales Markenpräparat"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Das Markenpräparat wurde durch ein Generikum ersetzt.",
+                  "answer": "Markenpräparat",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein Markenpräparat enthält denselben Wirkstoff.",
+                  "answer": "Markenpräparat",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "over-the-counter-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento isento de prescrição",
+                  "definition": "Remédio que pode ser comprado sem receita médica, como analgésicos e antitérmicos comuns, usado para sintomas leves.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "OTC-Präparat",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; OTC vem de over the counter e Präparat, preparado.",
+                  "collocations": [
+                    "ein gängiges OTC-Präparat",
+                    "die Packungsbeilage eines OTC-Präparats"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ibuprofen ist ein OTC-Präparat.",
+                  "answer": "OTC-Präparat",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Auch ein OTC-Präparat kann schaden.",
+                  "answer": "OTC-Präparat",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "controlled-substance",
+              "locales": {
+                "PT": {
+                  "text": "substância controlada",
+                  "definition": "Remédio ou droga cuja produção, venda e uso são regulados por lei, por risco de abuso e dependência, como morfina e benzodiazepínicos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Betäubungsmittel",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro composto; Betäubung é anestesia e Mittel, meio; use com das ou ein.",
+                  "collocations": [
+                    "ein verschreibungspflichtiges Betäubungsmittel",
+                    "ein Betäubungsmittel der Anlage III"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Morphin ist ein Betäubungsmittel.",
+                  "answer": "Betäubungsmittel",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein Betäubungsmittel erfordert ein besonderes Rezept.",
+                  "answer": "Betäubungsmittel",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "active-ingredient",
+              "locales": {
+                "PT": {
+                  "text": "princípio ativo",
+                  "definition": "Substância do remédio responsável pelo efeito terapêutico, como o paracetamol na tabuleta de paracetamol.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Wirkstoff",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Wirk é efeito e Stoff, substância.",
+                  "collocations": [
+                    "ein neuer Wirkstoff",
+                    "der Gehalt an Wirkstoff"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Der Wirkstoff dieser Tablette ist Paracetamol.",
+                  "answer": "Wirkstoff",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Prüfen Sie den Wirkstoff, um Doppeldosen zu vermeiden.",
+                  "answer": "Wirkstoff",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "excipient",
+              "locales": {
+                "PT": {
+                  "text": "excipiente",
+                  "definition": "Substância sem efeito terapêutico que dá forma, sabor, volume ou estabilidade ao remédio, como lactose, amido e corantes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Hilfsstoff",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Hilfe é ajuda e Stoff, substância.",
+                  "collocations": [
+                    "ein üblicher Hilfsstoff",
+                    "ein inaktiver Hilfsstoff"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Laktose ist ein Hilfsstoff in vielen Tabletten.",
+                  "answer": "Hilfsstoff",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein Hilfsstoff kann eine Allergie auslösen.",
+                  "answer": "Hilfsstoff",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-formulation",
+              "locales": {
+                "PT": {
+                  "text": "formulação do medicamento",
+                  "definition": "Combinação do princípio ativo com outras substâncias, em uma forma estável e segura, que define como o remédio é liberado no corpo.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Arzneiformulierung",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Arznei é remédio e Formulierung, formulação.",
+                  "collocations": [
+                    "eine neue Arzneiformulierung",
+                    "eine Arzneiformulierung mit Retardwirkung"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Eine neue Arzneiformulierung verlängert die Wirkung.",
+                  "answer": "Arzneiformulierung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Die Arzneiformulierung bestimmt, wie schnell das Mittel wirkt.",
+                  "answer": "Arzneiformulierung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dosage-form",
+              "locales": {
+                "PT": {
+                  "text": "forma farmacêutica",
+                  "definition": "Formato físico em que o remédio é apresentado, como comprimido, cápsula, xarope, pomada, supositório ou injeção.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Darreichungsform",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Darreichung é a apresentação e Form, forma.",
+                  "collocations": [
+                    "eine feste Darreichungsform",
+                    "eine flüssige Darreichungsform"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Tabletten sind die häufigste Darreichungsform.",
+                  "answer": "Darreichungsform",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Für Kinder wählt man eine flüssige Darreichungsform.",
+                  "answer": "Darreichungsform",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "route-of-administration",
+              "locales": {
+                "PT": {
+                  "text": "via de administração",
+                  "definition": "Caminho pelo qual o remédio entra no corpo, como boca, veia, músculo, pele ou pulmão, que define a rapidez e a força do efeito.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Applikationsweg",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Applikation é aplicação e Weg, caminho.",
+                  "collocations": [
+                    "ein oraler Applikationsweg",
+                    "der gewählte Applikationsweg"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Der Applikationsweg beeinflusst, wie schnell ein Arzneimittel wirkt.",
+                  "answer": "Applikationsweg",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Geben Sie den Applikationsweg in der Verordnung an.",
+                  "answer": "Applikationsweg",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "oral-administration",
+              "locales": {
+                "PT": {
+                  "text": "via oral",
+                  "definition": "Uso do remédio pela boca, engolido ou mastigado, que é a via mais simples e comum, mas sofre o efeito do estômago e do fígado.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "orale Einnahme",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Adjetivo e substantivo feminino; use com die ou eine, no nominativo ou acusativo.",
+                  "collocations": [
+                    "eine orale Einnahme mit Nahrung",
+                    "eine orale Einnahme vor dem Schlafen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die häufigste Form ist die orale Einnahme.",
+                  "answer": "orale Einnahme",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Eine orale Einnahme zum Essen verringert die Übelkeit.",
+                  "answer": "orale Einnahme",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "sublingual-administration",
+              "locales": {
+                "PT": {
+                  "text": "via sublingual",
+                  "definition": "Uso do remédio colocado sob a língua, onde se dissolve e passa direto ao sangue, sem passar pelo fígado, agindo rápido.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "sublinguale Gabe",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Adjetivo e substantivo feminino; use com die ou eine, no nominativo ou acusativo.",
+                  "collocations": [
+                    "eine sublinguale Gabe von Nitroglycerin",
+                    "die sublinguale Gabe bei Angina"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Nitroglycerin wird als sublinguale Gabe verabreicht.",
+                  "answer": "sublinguale Gabe",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Eine sublinguale Gabe umgeht die Leber.",
+                  "answer": "sublinguale Gabe",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "topical-administration",
+              "locales": {
+                "PT": {
+                  "text": "via tópica",
+                  "definition": "Uso do remédio aplicado na superfície da pele ou mucosa, como cremes, pomadas e colírios, para efeito local.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "topische Anwendung",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Adjetivo e substantivo feminino; use com die ou eine, no nominativo ou acusativo.",
+                  "collocations": [
+                    "eine topische Anwendung auf der Haut",
+                    "die topische Anwendung am Auge"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die meisten Cremes erfordern eine topische Anwendung.",
+                  "answer": "topische Anwendung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Für eine topische Anwendung braucht man saubere Haut.",
+                  "answer": "topische Anwendung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "rectal-administration",
+              "locales": {
+                "PT": {
+                  "text": "via retal",
+                  "definition": "Uso do remédio pelo ânus, como supositórios e enemas, útil quando o paciente vomita, não engole ou está inconsciente.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "rektale Gabe",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Adjetivo e substantivo feminino; use com die ou eine, no nominativo ou acusativo.",
+                  "collocations": [
+                    "eine rektale Gabe von Paracetamol",
+                    "eine rektale Gabe bei Kindern"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Ärzte entschieden sich bei dem Kind für eine rektale Gabe.",
+                  "answer": "rektale Gabe",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Bei Erbrechen ist eine rektale Gabe sinnvoll.",
+                  "answer": "rektale Gabe",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "ophthalmic-administration",
+              "locales": {
+                "PT": {
+                  "text": "via oftálmica",
+                  "definition": "Uso do remédio direto nos olhos, em colírio ou pomada, para tratar infecções, glaucoma ou olho seco.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "okuläre Gabe",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Adjetivo e substantivo feminino; use com die ou eine, no nominativo ou acusativo.",
+                  "collocations": [
+                    "eine okuläre Gabe von Tropfen",
+                    "die Technik der okulären Gabe"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Eine korrekte okuläre Gabe erfordert saubere Hände.",
+                  "answer": "okuläre Gabe",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Eine okuläre Gabe erfordert fünf Minuten Abstand zwischen den Tropfen.",
+                  "answer": "okuläre Gabe",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "inhalation-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia inalatória",
+                  "definition": "Tratamento em que o remédio é respirado, em forma de aerossol ou pó, direto nos pulmões, usado em asma e DPOC.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Inhalationstherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Inhalation é inalação e Therapie, terapia.",
+                  "collocations": [
+                    "ein Gerät für die Inhalationstherapie",
+                    "die Technik der Inhalationstherapie"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Eine tägliche Inhalationstherapie bringt das Mittel in die Lunge.",
+                  "answer": "Inhalationstherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Das Kind nutzt die Inhalationstherapie mit einem Spacer.",
+                  "answer": "Inhalationstherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "transdermal-patch",
+              "locales": {
+                "PT": {
+                  "text": "adesivo transdérmico",
+                  "definition": "Adesivo que libera o remédio devagar através da pele para a corrente sanguínea, como o de nicotina, fentanil ou hormônios.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Wirkstoffpflaster",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro composto; Wirkstoff é substância ativa e Pflaster, adesivo.",
+                  "collocations": [
+                    "ein Nikotin-Wirkstoffpflaster",
+                    "ein Fentanyl-Wirkstoffpflaster"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Wirkstoffpflaster gibt den Arzneistoff langsam ab.",
+                  "answer": "Wirkstoffpflaster",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Das Wirkstoffpflaster wird alle drei Tage gewechselt.",
+                  "answer": "Wirkstoffpflaster",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "loading-dose",
+              "locales": {
+                "PT": {
+                  "text": "dose de ataque",
+                  "definition": "Primeira dose, maior que as seguintes, dada para atingir rapidamente o nível desejado do remédio no sangue.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Aufsättigungsdosis",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Aufsättigung é saturação inicial e Dosis, dose.",
+                  "collocations": [
+                    "eine intravenöse Aufsättigungsdosis",
+                    "die Aufsättigungsdosis eines Antibiotikums"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Eine Aufsättigungsdosis erreicht schnell therapeutische Spiegel.",
+                  "answer": "Aufsättigungsdosis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Auf die Aufsättigungsdosis folgte eine kleinere Dosis.",
+                  "answer": "Aufsättigungsdosis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "maintenance-dose",
+              "locales": {
+                "PT": {
+                  "text": "dose de manutenção",
+                  "definition": "Dose menor dada de forma regular, depois da dose inicial, para manter o nível do remédio no sangue dentro da faixa de tratamento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Erhaltungsdosis",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Erhaltung é manutenção e Dosis, dose.",
+                  "collocations": [
+                    "eine tägliche Erhaltungsdosis",
+                    "eine reduzierte Erhaltungsdosis"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Erhaltungsdosis hält den Spiegel stabil.",
+                  "answer": "Erhaltungsdosis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Auf die erste Dosis folgt eine niedrigere Erhaltungsdosis.",
+                  "answer": "Erhaltungsdosis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "maximum-daily-dose",
+              "locales": {
+                "PT": {
+                  "text": "dose máxima diária",
+                  "definition": "Maior quantidade de um remédio que se pode tomar em 24 horas com segurança, acima da qual cresce o risco de toxicidade.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Tageshöchstdosis",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Tag é dia, Höchst é máximo e Dosis, dose.",
+                  "collocations": [
+                    "eine Tageshöchstdosis für Erwachsene",
+                    "die Tageshöchstdosis bei Kindern"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Überschreiten Sie nicht die Tageshöchstdosis.",
+                  "answer": "Tageshöchstdosis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Die Tageshöchstdosis von Paracetamol beträgt vier Gramm.",
+                  "answer": "Tageshöchstdosis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "refill",
+              "locales": {
+                "PT": {
+                  "text": "repetição de receita",
+                  "definition": "Nova liberação do mesmo remédio sem nova consulta, permitida pela receita original dentro de um prazo, para doenças crônicas.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Wiederholungsrezept",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro composto; Wiederholung é repetição e Rezept, receita.",
+                  "collocations": [
+                    "ein automatisches Wiederholungsrezept",
+                    "die Anforderung eines Wiederholungsrezepts"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Das Rezept erlaubt ein Wiederholungsrezept.",
+                  "answer": "Wiederholungsrezept",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Die Apotheke forderte ein Wiederholungsrezept an.",
+                  "answer": "Wiederholungsrezept",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "prescription-validity",
+              "locales": {
+                "PT": {
+                  "text": "validade da receita",
+                  "definition": "Prazo em que a receita pode ser usada para comprar o remédio, que varia com o tipo de medicamento e o país.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Rezeptgültigkeit",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Rezept é receita e Gültigkeit, validade.",
+                  "collocations": [
+                    "eine begrenzte Rezeptgültigkeit",
+                    "die Dauer der Rezeptgültigkeit"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Rezeptgültigkeit beträgt dreißig Tage.",
+                  "answer": "Rezeptgültigkeit",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Prüfen Sie vor der Abgabe die Rezeptgültigkeit.",
+                  "answer": "Rezeptgültigkeit",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "medication-adherence",
+              "locales": {
+                "PT": {
+                  "text": "adesão ao tratamento",
+                  "definition": "Medida em que o paciente toma os remédios como prescrito, na dose, no horário e pelo tempo certo, essencial para o sucesso do tratamento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Therapietreue",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine schlechte Therapietreue",
+                    "die Therapietreue verbessern"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Eine schlechte Therapietreue führt zu Rückfällen.",
+                  "answer": "Therapietreue",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Erinnerungen verbessern die Therapietreue.",
+                  "answer": "Therapietreue",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-interaction",
+              "locales": {
+                "PT": {
+                  "text": "interação medicamentosa",
+                  "definition": "Mudança no efeito de um remédio causada por outro remédio, alimento ou bebida, que pode aumentar ou reduzir o efeito ou causar toxicidade.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Wechselwirkung",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine gefährliche Wechselwirkung",
+                    "ein Test auf Wechselwirkung"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Es wurde eine gefährliche Wechselwirkung festgestellt.",
+                  "answer": "Wechselwirkung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Alkohol verursacht eine Wechselwirkung mit vielen Arzneimitteln.",
+                  "answer": "Wechselwirkung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "relative-contraindication",
+              "locales": {
+                "PT": {
+                  "text": "contraindicação relativa",
+                  "definition": "Situação em que o remédio normalmente não é indicado, mas pode ser usado com cuidado quando o benefício supera o risco.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "relative Kontraindikation",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Adjetivo e substantivo feminino; use com die ou eine, no nominativo ou acusativo.",
+                  "collocations": [
+                    "eine relative Kontraindikation für die Operation",
+                    "eine relative Kontraindikation für das Medikament"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Schwangerschaft ist eine relative Kontraindikation für dieses Medikament.",
+                  "answer": "relative Kontraindikation",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Eine relative Kontraindikation erlaubt die Anwendung mit Vorsicht.",
+                  "answer": "relative Kontraindikation",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "adverse-drug-reaction",
+              "locales": {
+                "PT": {
+                  "text": "reação adversa a medicamento",
+                  "definition": "Efeito nocivo e não intencional de um remédio usado na dose normal, desde um enjoo leve até problemas graves no fígado ou pele.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "unerwünschte Arzneimittelwirkung",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Adjetivo e substantivo feminino; use com die ou eine, no nominativo ou acusativo.",
+                  "collocations": [
+                    "eine schwere unerwünschte Arzneimittelwirkung",
+                    "eine vermutete unerwünschte Arzneimittelwirkung"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Es wurde eine schwere unerwünschte Arzneimittelwirkung gemeldet.",
+                  "answer": "unerwünschte Arzneimittelwirkung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Jede unerwünschte Arzneimittelwirkung ist dem Meldesystem zu melden.",
+                  "answer": "unerwünschte Arzneimittelwirkung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "analgesic",
+              "locales": {
+                "PT": {
+                  "text": "analgésico",
+                  "definition": "Remédio que alivia a dor sem tirar a consciência, como paracetamol, dipirona e anti-inflamatórios.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Analgetikum",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Analgetika; use com das ou ein.",
+                  "collocations": [
+                    "ein einfaches Analgetikum",
+                    "ein orales Analgetikum"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein einfaches Analgetikum linderte den Schmerz.",
+                  "answer": "Analgetikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Geben Sie vor dem Eingriff ein Analgetikum.",
+                  "answer": "Analgetikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "nonsteroidal-anti-inflammatory-drug",
+              "locales": {
+                "PT": {
+                  "text": "anti-inflamatório não esteroide",
+                  "definition": "Remédio que reduz dor, febre e inflamação sem ser corticoide, como ibuprofeno, diclofenaco e naproxeno, também chamado AINE.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Entzündungshemmer",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino; abreviado NSAR; use no nominativo ou acusativo, com der ou ein.",
+                  "collocations": [
+                    "ein oraler Entzündungshemmer",
+                    "ein Entzündungshemmer zum Auftragen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Entzündungshemmer kann den Magen reizen.",
+                  "answer": "Entzündungshemmer",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Bei Nierenerkrankung meidet man einen Entzündungshemmer.",
+                  "answer": "Entzündungshemmer",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "opioid",
+              "locales": {
+                "PT": {
+                  "text": "opioide",
+                  "definition": "Remédio forte para dor intensa, derivado ou parecido com a morfina, que age no sistema nervoso, mas causa sono, constipação e dependência.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Opioid",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; use sempre com o artigo das ou ein.",
+                  "collocations": [
+                    "ein starkes Opioid",
+                    "ein Opioid gegen starke Schmerzen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Gegen den starken Schmerz wurde ein Opioid verordnet.",
+                  "answer": "Opioid",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein Opioid führt bei langem Gebrauch zu Abhängigkeit.",
+                  "answer": "Opioid",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antipyretic",
+              "locales": {
+                "PT": {
+                  "text": "antitérmico",
+                  "definition": "Remédio que baixa a febre, como paracetamol, dipirona e ibuprofeno.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Fiebersenker",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Fieber é febre e Senker, redutor.",
+                  "collocations": [
+                    "ein orales Fiebersenker",
+                    "die Dosis des Fiebersenkers"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Fiebersenker senkte das Fieber.",
+                  "answer": "Fiebersenker",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Paracetamol ist ein gängiger Fiebersenker.",
+                  "answer": "Fiebersenker",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "macrolide",
+              "locales": {
+                "PT": {
+                  "text": "macrolídeo",
+                  "definition": "Classe de antibióticos, como azitromicina e claritromicina, que bloqueia a produção de proteínas da bactéria, usada em infecções respiratórias.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Makrolid",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; use sempre com o artigo das ou ein.",
+                  "collocations": [
+                    "ein orales Makrolid",
+                    "eine Resistenz gegen Makrolid"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Gegen die atypische Pneumonie wurde ein Makrolid gegeben.",
+                  "answer": "Makrolid",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Das Makrolid wurde fünf Tage lang eingenommen.",
+                  "answer": "Makrolid",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "anticoagulant",
+              "locales": {
+                "PT": {
+                  "text": "anticoagulante",
+                  "definition": "Remédio que torna o sangue menos propenso a coagular, usado contra trombose e AVC, como varfarina, heparina e rivaroxabana.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Antikoagulans",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Antikoagulanzien; use com das ou ein.",
+                  "collocations": [
+                    "ein orales Antikoagulans",
+                    "eine Therapie mit Antikoagulans"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Antikoagulans verhindert die Bildung von Gerinnseln.",
+                  "answer": "Antikoagulans",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Unter einem Antikoagulans muss man auf Blutungen achten.",
+                  "answer": "Antikoagulans",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antiplatelet",
+              "locales": {
+                "PT": {
+                  "text": "antiagregante plaquetário",
+                  "definition": "Remédio que impede as plaquetas de grudarem umas nas outras, como aspirina e clopidogrel, usado após infarto e colocação de stent.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Thrombozytenaggregationshemmer",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; indica remédio que impede a agregação das plaquetas.",
+                  "collocations": [
+                    "ein dualer Thrombozytenaggregationshemmer",
+                    "die Therapie mit einem Thrombozytenaggregationshemmer"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Nach dem Stent wurde ein Thrombozytenaggregationshemmer begonnen.",
+                  "answer": "Thrombozytenaggregationshemmer",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Aspirin ist ein gängiger Thrombozytenaggregationshemmer.",
+                  "answer": "Thrombozytenaggregationshemmer",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "fibrate",
+              "locales": {
+                "PT": {
+                  "text": "fibrato",
+                  "definition": "Remédio que reduz os triglicerídeos e, em menor grau, aumenta o HDL, como fenofibrato e genfibrozila.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Fibrat",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; use sempre com o artigo das ou ein.",
+                  "collocations": [
+                    "eine Therapie mit Fibrat",
+                    "ein Fibrat und ein Statin"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Fibrat senkt die Triglyzeride.",
+                  "answer": "Fibrat",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Das Fibrat wurde zur Diät hinzugefügt.",
+                  "answer": "Fibrat",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antihypertensive",
+              "locales": {
+                "PT": {
+                  "text": "anti-hipertensivo",
+                  "definition": "Remédio que baixa a pressão arterial, de várias classes, como diuréticos, betabloqueadores e inibidores da ECA.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Blutdrucksenker",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Blutdruck é pressão arterial e Senker, redutor.",
+                  "collocations": [
+                    "ein kombinierter Blutdrucksenker",
+                    "ein oraler Blutdrucksenker"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Zur Senkung des Drucks wurde ein Blutdrucksenker ergänzt.",
+                  "answer": "Blutdrucksenker",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Nehmen Sie den Blutdrucksenker täglich zur gleichen Zeit.",
+                  "answer": "Blutdrucksenker",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "diuretic",
+              "locales": {
+                "PT": {
+                  "text": "diurético",
+                  "definition": "Remédio que faz os rins eliminarem mais água e sal pela urina, usado em hipertensão, insuficiência cardíaca e inchaço.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Diuretikum",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Diuretika; use com das ou ein.",
+                  "collocations": [
+                    "ein Schleifendiuretikum",
+                    "ein Thiazid-Diuretikum"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Diuretikum verringerte die Schwellung der Beine.",
+                  "answer": "Diuretikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein starkes Diuretikum kann das Kalium senken.",
+                  "answer": "Diuretikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "beta-blocker",
+              "locales": {
+                "PT": {
+                  "text": "betabloqueador",
+                  "definition": "Remédio que reduz a frequência e a força do coração ao bloquear os receptores beta, usado em hipertensão, arritmia e angina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Betablocker",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino; use no nominativo ou acusativo, com der ou ein.",
+                  "collocations": [
+                    "ein kardioselektiver Betablocker",
+                    "ein oraler Betablocker"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Betablocker senkt die Herzfrequenz.",
+                  "answer": "Betablocker",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Setzen Sie einen Betablocker nicht plötzlich ab.",
+                  "answer": "Betablocker",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "ace-inhibitor",
+              "locales": {
+                "PT": {
+                  "text": "inibidor da ECA",
+                  "definition": "Remédio que bloqueia a enzima conversora de angiotensina, baixa a pressão e protege coração e rins, como enalapril e captopril.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "ACE-Hemmer",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Hemmer significa inibidor.",
+                  "collocations": [
+                    "ein ACE-Hemmer bei Diabetes",
+                    "die Therapie mit einem ACE-Hemmer"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein ACE-Hemmer kann trockenen Husten auslösen.",
+                  "answer": "ACE-Hemmer",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Der ACE-Hemmer schützt bei Diabetes die Nieren.",
+                  "answer": "ACE-Hemmer",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "h2-blocker",
+              "locales": {
+                "PT": {
+                  "text": "bloqueador H2",
+                  "definition": "Remédio que reduz a produção de ácido no estômago ao bloquear os receptores H2, como ranitidina e famotidina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "H2-Blocker",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Blocker é bloqueador.",
+                  "collocations": [
+                    "ein oraler H2-Blocker",
+                    "die Dosis des H2-Blockers"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein H2-Blocker senkt die Magensäure.",
+                  "answer": "H2-Blocker",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Der H2-Blocker wurde vor dem Schlafen genommen.",
+                  "answer": "H2-Blocker",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antispasmodic",
+              "locales": {
+                "PT": {
+                  "text": "antiespasmódico",
+                  "definition": "Remédio que alivia cólicas e espasmos de músculos lisos do intestino, da bexiga e das vias biliares, como a hioscina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Spasmolytikum",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Spasmolytika; use com das ou ein.",
+                  "collocations": [
+                    "ein orales Spasmolytikum",
+                    "eine Tablette mit Spasmolytikum"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Spasmolytikum linderte die Krämpfe.",
+                  "answer": "Spasmolytikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Nehmen Sie das Spasmolytikum vor den Mahlzeiten.",
+                  "answer": "Spasmolytikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antitussive",
+              "locales": {
+                "PT": {
+                  "text": "antitussígeno",
+                  "definition": "Remédio que suprime a tosse seca, como codeína e dextrometorfano, agindo no centro da tosse no cérebro.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Hustenstiller",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino; use no nominativo ou acusativo, com der ou ein.",
+                  "collocations": [
+                    "ein pflanzlicher Hustenstiller",
+                    "ein Hustenstiller als Saft"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Hustenstiller unterdrückt den trockenen Husten.",
+                  "answer": "Hustenstiller",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Bei produktivem Husten meidet man einen Hustenstiller.",
+                  "answer": "Hustenstiller",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "expectorant",
+              "locales": {
+                "PT": {
+                  "text": "expectorante",
+                  "definition": "Remédio que torna o catarro mais fluido para ser eliminado com mais facilidade, como a guaifenesina e a acetilcisteína.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Expektorans",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; use sempre com o artigo das ou ein.",
+                  "collocations": [
+                    "ein pflanzliches Expektorans",
+                    "ein Expektorans als Saft"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Expektorans verflüssigt den Schleim.",
+                  "answer": "Expektorans",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein mildes Expektorans hilft beim Abhusten.",
+                  "answer": "Expektorans",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antidepressant",
+              "locales": {
+                "PT": {
+                  "text": "antidepressivo",
+                  "definition": "Remédio que trata depressão e também ansiedade e dor crônica, atuando em neurotransmissores como serotonina e noradrenalina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Antidepressivum",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Antidepressiva; use com das ou ein.",
+                  "collocations": [
+                    "ein serotoninselektives Antidepressivum",
+                    "die Dosis des Antidepressivums"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Antidepressivum braucht Wochen, um zu wirken.",
+                  "answer": "Antidepressivum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Setzen Sie ein Antidepressivum nicht abrupt ab.",
+                  "answer": "Antidepressivum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "anxiolytic",
+              "locales": {
+                "PT": {
+                  "text": "ansiolítico",
+                  "definition": "Remédio que reduz a ansiedade e a tensão, como os benzodiazepínicos, de ação rápida, e os não benzodiazepínicos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Anxiolytikum",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Anxiolytika; use com das ou ein.",
+                  "collocations": [
+                    "ein kurz wirksames Anxiolytikum",
+                    "ein Anxiolytikum auf Rezept"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Gegen die Panikattacken wurde ein Anxiolytikum verordnet.",
+                  "answer": "Anxiolytikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein Anxiolytikum mindert bei kurzem Einsatz die Angst.",
+                  "answer": "Anxiolytikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antipsychotic",
+              "locales": {
+                "PT": {
+                  "text": "antipsicótico",
+                  "definition": "Remédio que controla delírios, alucinações e agitação em esquizofrenia, mania e outras doenças, bloqueando receptores de dopamina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Antipsychotikum",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Antipsychotika; use com das ou ein.",
+                  "collocations": [
+                    "ein atypisches Antipsychotikum",
+                    "ein Antipsychotikum als Depot"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Antipsychotikum kontrolliert die Halluzinationen.",
+                  "answer": "Antipsychotikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Unter einem Antipsychotikum wird das Gewicht überwacht.",
+                  "answer": "Antipsychotikum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "corticosteroid",
+              "locales": {
+                "PT": {
+                  "text": "corticoide",
+                  "definition": "Remédio parecido com o cortisol, hormônio da adrenal, que reduz inflamação e imunidade, usado em asma, alergias e doenças autoimunes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Kortikosteroid",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; use sempre com o artigo das ou ein.",
+                  "collocations": [
+                    "ein orales Kortikosteroid",
+                    "ein inhalatives Kortikosteroid"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Kortikosteroid senkt die Entzündung schnell.",
+                  "answer": "Kortikosteroid",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein Kortikosteroid schwächt bei langem Gebrauch die Knochen.",
+                  "answer": "Kortikosteroid",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "immunosuppressant",
+              "locales": {
+                "PT": {
+                  "text": "imunossupressor",
+                  "definition": "Remédio que diminui a atividade do sistema imune, usado em transplantes e doenças autoimunes, como ciclosporina e azatioprina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Immunsuppressivum",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Immunsuppressiva; use com das ou ein.",
+                  "collocations": [
+                    "ein orales Immunsuppressivum",
+                    "ein kombiniertes Immunsuppressivum"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Immunsuppressivum verhindert die Abstoßung des Transplantats.",
+                  "answer": "Immunsuppressivum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Das Immunsuppressivum erhöht das Infektionsrisiko.",
+                  "answer": "Immunsuppressivum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "insulin-therapy",
+              "locales": {
+                "PT": {
+                  "text": "insulinoterapia",
+                  "definition": "Tratamento com insulina aplicada sob a pele, em canetas, seringas ou bombas, para controlar a glicose no diabetes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Insulintherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Insulin é insulina e Therapie, terapia.",
+                  "collocations": [
+                    "eine intensivierte Insulintherapie",
+                    "eine basale Insulintherapie"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Unter einer Insulintherapie sind regelmäßige Zuckerkontrollen nötig.",
+                  "answer": "Insulintherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Nach der Diagnose begann eine Insulintherapie.",
+                  "answer": "Insulintherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "vasodilator",
+              "locales": {
+                "PT": {
+                  "text": "vasodilatador",
+                  "definition": "Remédio que alarga os vasos sanguíneos, reduzindo a pressão e melhorando o fluxo de sangue, como a nitroglicerina e o nitroprussiato.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Vasodilatator",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino; use no nominativo ou acusativo, com der ou ein.",
+                  "collocations": [
+                    "ein koronarer Vasodilatator",
+                    "ein intravenöser Vasodilatator"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Vasodilatator erweitert die Blutgefäße.",
+                  "answer": "Vasodilatator",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein Vasodilatator senkt den Blutdruck.",
+                  "answer": "Vasodilatator",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "muscle-relaxant",
+              "locales": {
+                "PT": {
+                  "text": "relaxante muscular",
+                  "definition": "Remédio que reduz a tensão e os espasmos dos músculos, usado em dores nas costas e lesões, como ciclobenzaprina e baclofeno.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Muskelrelaxans",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Muskelrelaxanzien; use com das ou ein.",
+                  "collocations": [
+                    "ein orales Muskelrelaxans",
+                    "ein Muskelrelaxans für kurze Zeit"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Muskelrelaxans linderte den Rückenkrampf.",
+                  "answer": "Muskelrelaxans",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein Muskelrelaxans kann Schläfrigkeit verursachen.",
+                  "answer": "Muskelrelaxans",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "sedative",
+              "locales": {
+                "PT": {
+                  "text": "sedativo",
+                  "definition": "Remédio que acalma e provoca sono, usado antes de procedimentos, em agitação ou em insônia grave, como midazolam e diazepam.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Sedativum",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Sedativa; use com das ou ein.",
+                  "collocations": [
+                    "ein intravenöses Sedativum",
+                    "ein leichtes Sedativum"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Sedativum beruhigte den unruhigen Patienten.",
+                  "answer": "Sedativum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein mildes Sedativum hilft vor der Operation.",
+                  "answer": "Sedativum",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "absorption",
+              "locales": {
+                "PT": {
+                  "text": "absorção",
+                  "definition": "Passagem do remédio do local de aplicação, como o intestino ou a pele, para o sangue, que depende da forma, da comida e do pH.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Absorption",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine schnelle Absorption",
+                    "eine verzögerte Absorption"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Nahrung kann die Absorption des Arzneimittels verzögern.",
+                  "answer": "Absorption",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Eine schlechte Absorption mindert die Wirkung.",
+                  "answer": "Absorption",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "bioavailability",
+              "locales": {
+                "PT": {
+                  "text": "biodisponibilidade",
+                  "definition": "Fração da dose do remédio que chega inalterada à circulação sanguínea, sendo de 100% na veia e menor nas outras vias.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Bioverfügbarkeit",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; bio é vida e Verfügbarkeit, disponibilidade.",
+                  "collocations": [
+                    "eine orale Bioverfügbarkeit",
+                    "eine verminderte Bioverfügbarkeit"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die orale Bioverfügbarkeit dieses Wirkstoffs ist gering.",
+                  "answer": "Bioverfügbarkeit",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Intravenöse Mittel haben eine vollständige Bioverfügbarkeit.",
+                  "answer": "Bioverfügbarkeit",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "half-life",
+              "locales": {
+                "PT": {
+                  "text": "meia-vida",
+                  "definition": "Tempo que o corpo leva para reduzir à metade a quantidade de um remédio no sangue, que define de quantas em quantas horas se toma.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Halbwertszeit",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Halb é metade, Wert é valor e Zeit, tempo.",
+                  "collocations": [
+                    "eine lange Halbwertszeit",
+                    "die Halbwertszeit der Elimination"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Halbwertszeit des Mittels beträgt sechs Stunden.",
+                  "answer": "Halbwertszeit",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Eine lange Halbwertszeit erlaubt eine tägliche Einzeldosis.",
+                  "answer": "Halbwertszeit",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-metabolism",
+              "locales": {
+                "PT": {
+                  "text": "metabolismo do medicamento",
+                  "definition": "Transformação química do remédio pelo corpo, principalmente no fígado, para facilitar a eliminação ou ativar a substância.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Arzneimittelstoffwechsel",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Arzneimittel é remédio e Stoffwechsel, metabolismo.",
+                  "collocations": [
+                    "ein schneller Arzneimittelstoffwechsel",
+                    "der Arzneimittelstoffwechsel in der Leber"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Eine Lebererkrankung verlangsamt den Arzneimittelstoffwechsel.",
+                  "answer": "Arzneimittelstoffwechsel",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Gene beeinflussen den Arzneimittelstoffwechsel.",
+                  "answer": "Arzneimittelstoffwechsel",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-excretion",
+              "locales": {
+                "PT": {
+                  "text": "excreção do medicamento",
+                  "definition": "Saída do remédio e de seus produtos do corpo, sobretudo pela urina, mas também por bile, fezes, suor e leite.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Arzneimittelausscheidung",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Arzneimittel é remédio e Ausscheidung, eliminação.",
+                  "collocations": [
+                    "eine renale Arzneimittelausscheidung",
+                    "eine verzögerte Arzneimittelausscheidung"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Nierenversagen verzögert die Arzneimittelausscheidung.",
+                  "answer": "Arzneimittelausscheidung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Austrocknung verringert die Arzneimittelausscheidung.",
+                  "answer": "Arzneimittelausscheidung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "therapeutic-window",
+              "locales": {
+                "PT": {
+                  "text": "janela terapêutica",
+                  "definition": "Faixa de concentração em que o remédio funciona sem causar toxicidade; abaixo dela não age e acima faz mal.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "therapeutische Breite",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Adjetivo e substantivo feminino; use com die ou eine, no nominativo ou acusativo.",
+                  "collocations": [
+                    "eine geringe therapeutische Breite",
+                    "eine große therapeutische Breite"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Eine geringe therapeutische Breite erfordert Kontrollen.",
+                  "answer": "therapeutische Breite",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Digoxin hat nur eine kleine therapeutische Breite.",
+                  "answer": "therapeutische Breite",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "serum-drug-level",
+              "locales": {
+                "PT": {
+                  "text": "nível sérico do medicamento",
+                  "definition": "Concentração do remédio medida no sangue, usada para saber se a dose está baixa, correta ou tóxica.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Medikamentenspiegel",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Medikament é remédio e Spiegel, nível.",
+                  "collocations": [
+                    "ein erhöhter Medikamentenspiegel",
+                    "der Medikamentenspiegel im Serum"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Vor der nächsten Dosis wurde ein Medikamentenspiegel bestimmt.",
+                  "answer": "Medikamentenspiegel",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Der Medikamentenspiegel lag im Zielbereich.",
+                  "answer": "Medikamentenspiegel",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "steady-state",
+              "locales": {
+                "PT": {
+                  "text": "estado de equilíbrio",
+                  "definition": "Situação em que a quantidade de remédio que entra no corpo é igual à que sai, deixando o nível no sangue estável, atingida após cerca de 5 meias-vidas.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Fließgleichgewicht",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; use sempre com o artigo das ou ein.",
+                  "collocations": [
+                    "ein Fließgleichgewicht erreichen",
+                    "ein stabiles Fließgleichgewicht"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Nach fünf Tagen erreicht das Mittel ein Fließgleichgewicht.",
+                  "answer": "Fließgleichgewicht",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Im Fließgleichgewicht entspricht die Aufnahme der Ausscheidung.",
+                  "answer": "Fließgleichgewicht",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-tolerance",
+              "locales": {
+                "PT": {
+                  "text": "tolerância ao medicamento",
+                  "definition": "Necessidade de doses cada vez maiores para obter o mesmo efeito, causada pelo uso repetido, como acontece com opioides e benzodiazepínicos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Toleranzentwicklung",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine rasche Toleranzentwicklung",
+                    "eine Toleranzentwicklung gegen Opioide"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Langer Gebrauch führt zu einer Toleranzentwicklung.",
+                  "answer": "Toleranzentwicklung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Bei Opioiden entsteht eine Toleranzentwicklung innerhalb von Wochen.",
+                  "answer": "Toleranzentwicklung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dependence",
+              "locales": {
+                "PT": {
+                  "text": "dependência",
+                  "definition": "Estado em que o corpo ou a mente precisa da substância para funcionar, com desejo forte, perda de controle e sintomas ao parar.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Abhängigkeit",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine körperliche Abhängigkeit",
+                    "eine psychische Abhängigkeit"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Langer Gebrauch kann zu einer körperlichen Abhängigkeit führen.",
+                  "answer": "Abhängigkeit",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Eine Abhängigkeit zeigt sich durch Verlangen und Kontrollverlust.",
+                  "answer": "Abhängigkeit",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "withdrawal-syndrome",
+              "locales": {
+                "PT": {
+                  "text": "síndrome de abstinência",
+                  "definition": "Conjunto de sintomas que surge ao parar ou reduzir demais uma substância, como tremor, suor, ansiedade, insônia e, às vezes, convulsões.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Entzugssyndrom",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro composto; Entzug é retirada e Syndrom, síndrome.",
+                  "collocations": [
+                    "ein Alkohol-Entzugssyndrom",
+                    "ein Opioid-Entzugssyndrom"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Nach dem plötzlichen Absetzen trat ein Entzugssyndrom auf.",
+                  "answer": "Entzugssyndrom",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein Entzugssyndrom bei Alkohol kann Krampfanfälle auslösen.",
+                  "answer": "Entzugssyndrom",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "overdose",
+              "locales": {
+                "PT": {
+                  "text": "superdosagem",
+                  "definition": "Uso de uma quantidade de remédio ou droga maior que a segura, que causa intoxicação com risco à vida.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Überdosis",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Über é acima e Dosis, dose.",
+                  "collocations": [
+                    "eine versehentliche Überdosis",
+                    "eine absichtliche Überdosis"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Eine Überdosis Paracetamol schädigt die Leber.",
+                  "answer": "Überdosis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Bei Verdacht auf eine Überdosis ist sofortige Hilfe nötig.",
+                  "answer": "Überdosis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antidote",
+              "locales": {
+                "PT": {
+                  "text": "antídoto",
+                  "definition": "Substância que anula ou reduz o efeito de um veneno ou de um remédio em excesso, como o acetilcisteína no paracetamol.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Antidot",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; o plural é Antidote; use com das ou ein.",
+                  "collocations": [
+                    "ein spezifisches Antidot",
+                    "die Gabe eines Antidots"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Naloxon ist das Antidot bei Opioiden.",
+                  "answer": "Antidot",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Für die Paracetamolvergiftung gibt es ein Antidot.",
+                  "answer": "Antidot",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "activated-charcoal",
+              "locales": {
+                "PT": {
+                  "text": "carvão ativado",
+                  "definition": "Pó preto muito poroso, dado por via oral após ingestão de certos venenos ou remédios, que prende a substância no intestino e evita sua absorção.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Aktivkohle",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Aktiv é ativo e Kohle, carvão.",
+                  "collocations": [
+                    "eine Dosis Aktivkohle",
+                    "eine Aktivkohle-Suspension"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Geben Sie Aktivkohle innerhalb einer Stunde nach der Einnahme.",
+                  "answer": "Aktivkohle",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Die Aktivkohle bindet das Gift im Darm.",
+                  "answer": "Aktivkohle",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "naloxone",
+              "locales": {
+                "PT": {
+                  "text": "naloxona",
+                  "definition": "Antídoto dos opioides que reverte rapidamente a depressão da respiração, aplicado na veia, no músculo ou no nariz.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Naloxon",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; use sempre com o artigo das ou ein.",
+                  "collocations": [
+                    "ein nasales Naloxon",
+                    "die Dosis von Naloxon"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Bei Verdacht auf Opioidüberdosis gibt man Naloxon.",
+                  "answer": "Naloxon",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Das Naloxon hob die Atemdepression auf.",
+                  "answer": "Naloxon",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "flumazenil",
+              "locales": {
+                "PT": {
+                  "text": "flumazenil",
+                  "definition": "Antídoto dos benzodiazepínicos que reverte sedação e depressão respiratória, mas pode provocar convulsões em dependentes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Flumazenil",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; use sempre com o artigo das ou ein.",
+                  "collocations": [
+                    "ein intravenöses Flumazenil",
+                    "die Antagonisierung mit Flumazenil"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Geben Sie Flumazenil nur bei einer Benzodiazepin-Ursache.",
+                  "answer": "Flumazenil",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Das Flumazenil ließ vor dem Beruhigungsmittel nach.",
+                  "answer": "Flumazenil",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "polypharmacy",
+              "locales": {
+                "PT": {
+                  "text": "polifarmácia",
+                  "definition": "Uso de vários remédios ao mesmo tempo, geralmente cinco ou mais, comum em idosos, que aumenta interações, quedas e efeitos adversos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Polypharmazie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine schädliche Polypharmazie",
+                    "die Polypharmazie im Alter"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ältere Patienten leiden oft unter einer Polypharmazie.",
+                  "answer": "Polypharmazie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Eine verdeckte Polypharmazie erhöht das Risiko von Wechselwirkungen.",
+                  "answer": "Polypharmazie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "medication-review",
+              "locales": {
+                "PT": {
+                  "text": "revisão de medicação",
+                  "definition": "Análise estruturada de todos os remédios que o paciente usa, para confirmar se ainda são necessários, seguros e bem tolerados.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Medikationsanalyse",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Medikation é medicação e Analyse, análise.",
+                  "collocations": [
+                    "eine jährliche Medikationsanalyse",
+                    "eine Medikationsanalyse durch den Apotheker"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Eine jährliche Medikationsanalyse beugt Fehlern vor.",
+                  "answer": "Medikationsanalyse",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Der Apotheker führte eine Medikationsanalyse durch.",
+                  "answer": "Medikationsanalyse",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "deprescribing",
+              "locales": {
+                "PT": {
+                  "text": "desprescrição",
+                  "definition": "Processo planejado e supervisionado de reduzir ou suspender remédios que não trazem mais benefício ou causam dano.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Deprescribing",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; termo inglês usado também em alemão.",
+                  "collocations": [
+                    "ein schrittweises Deprescribing",
+                    "ein Plan für das Deprescribing"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein sorgfältiges Deprescribing verringert unnötige Medikamente.",
+                  "answer": "Deprescribing",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein geplantes Deprescribing verbessert die Sicherheit.",
+                  "answer": "Deprescribing",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "renal-dose-adjustment",
+              "locales": {
+                "PT": {
+                  "text": "ajuste de dose renal",
+                  "definition": "Mudança na dose ou no intervalo de um remédio eliminado pelo rim, para evitar acúmulo e toxicidade em quem tem a função reduzida.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "renale Dosisanpassung",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Adjetivo e substantivo feminino; use com die ou eine, no nominativo ou acusativo.",
+                  "collocations": [
+                    "eine erforderliche renale Dosisanpassung",
+                    "eine Tabelle zur renalen Dosisanpassung"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Bei Niereninsuffizienz ist eine renale Dosisanpassung nötig.",
+                  "answer": "renale Dosisanpassung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Für das Antibiotikum wurde eine renale Dosisanpassung vorgenommen.",
+                  "answer": "renale Dosisanpassung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "hepatotoxicity",
+              "locales": {
+                "PT": {
+                  "text": "hepatotoxicidade",
+                  "definition": "Dano ao fígado causado por um remédio ou substância, que vai de elevação leve das enzimas até insuficiência hepática grave.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Lebertoxizität",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Leber é fígado e Toxizität, toxicidade.",
+                  "collocations": [
+                    "eine medikamentöse Lebertoxizität",
+                    "eine akute Lebertoxizität"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Bei möglicher Lebertoxizität sind Leberwerte zu bestimmen.",
+                  "answer": "Lebertoxizität",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Eine Paracetamol-Überdosis verursacht Lebertoxizität.",
+                  "answer": "Lebertoxizität",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "nephrotoxicity",
+              "locales": {
+                "PT": {
+                  "text": "nefrotoxicidade",
+                  "definition": "Dano ao rim causado por um remédio, como aminoglicosídeos, anti-inflamatórios e contrastes, que pode reduzir a função renal.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Nierentoxizität",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Niere é rim e Toxizität, toxicidade.",
+                  "collocations": [
+                    "eine medikamentöse Nierentoxizität",
+                    "eine kontrastmittelbedingte Nierentoxizität"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Aminoglykoside können Nierentoxizität verursachen.",
+                  "answer": "Nierentoxizität",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Während der Behandlung ist auf Nierentoxizität zu achten.",
+                  "answer": "Nierentoxizität",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "teratogenic-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento teratogênico",
+                  "definition": "Remédio que pode causar malformação no feto quando usado na gestação, como talidomida, isotretinoína e valproato.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Teratogen",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; use sempre com o artigo das ou ein.",
+                  "collocations": [
+                    "ein bekanntes Teratogen",
+                    "eine Warnung vor einem Teratogen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Teratogen kann den Fötus schädigen.",
+                  "answer": "Teratogen",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "In der Schwangerschaft meidet man ein Teratogen.",
+                  "answer": "Teratogen",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "off-label-use",
+              "locales": {
+                "PT": {
+                  "text": "uso off-label",
+                  "definition": "Uso de um remédio aprovado para outra indicação, dose, idade ou via que não consta da bula, baseado em evidências e responsabilidade do médico.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Off-Label-Use",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino; termo inglês usado também em alemão; use com der ou ein.",
+                  "collocations": [
+                    "ein häufiger Off-Label-Use",
+                    "ein Off-Label-Use bei Kindern"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein häufiger Off-Label-Use braucht eine Einwilligung nach Aufklärung.",
+                  "answer": "Off-Label-Use",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ärzte wählen einen Off-Label-Use, wenn die Evidenz ihn stützt.",
+                  "answer": "Off-Label-Use",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "therapeutic-drug-monitoring",
+              "locales": {
+                "PT": {
+                  "text": "monitorização terapêutica",
+                  "definition": "Medição do nível do remédio no sangue ao longo do tratamento, para ajustar a dose individual e manter o efeito sem toxicidade.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Drug-Monitoring",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo neutro; termo inglês usado também em alemão.",
+                  "collocations": [
+                    "ein routinemäßiges Drug-Monitoring",
+                    "ein Drug-Monitoring für Lithium"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein routinemäßiges Drug-Monitoring steuert die Vancomycin-Dosis.",
+                  "answer": "Drug-Monitoring",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Das Labor bietet ein Drug-Monitoring für Lithium an.",
+                  "answer": "Drug-Monitoring",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "occupational-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia ocupacional",
+                  "definition": "Tratamento que ajuda a pessoa a recuperar ou aprender atividades do dia a dia, como vestir-se, cozinhar e trabalhar, apesar de doença ou deficiência.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Ergotherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine Ergotherapie verordnen",
+                    "eine Ergotherapie beginnen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Ergotherapie hilft ihm, wieder selbst zu essen.",
+                  "answer": "Ergotherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Nach dem Schlaganfall begann sie eine Ergotherapie.",
+                  "answer": "Ergotherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "speech-therapy",
+              "locales": {
+                "PT": {
+                  "text": "fonoaudiologia",
+                  "definition": "Tratamento de problemas da fala, da voz, da linguagem e da deglutição, feito por fonoaudiólogo, em crianças e adultos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Sprachtherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine Sprachtherapie machen",
+                    "eine logopädische Sprachtherapie"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Sprachtherapie verbessert das Schlucken und Sprechen.",
+                  "answer": "Sprachtherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Das Kind besucht zweimal pro Woche eine Sprachtherapie.",
+                  "answer": "Sprachtherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "radiotherapy",
+              "locales": {
+                "PT": {
+                  "text": "radioterapia",
+                  "definition": "Tratamento que usa radiação de alta energia para destruir células de tumor ou impedir seu crescimento, aplicado em sessões.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Strahlentherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Strahlen é raios e Therapie, terapia.",
+                  "collocations": [
+                    "eine adjuvante Strahlentherapie",
+                    "eine Strahlentherapie planen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Strahlentherapie zerstört Tumorzellen mit energiereichen Strahlen.",
+                  "answer": "Strahlentherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Nach der Operation erhielt sie eine Strahlentherapie.",
+                  "answer": "Strahlentherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "immunotherapy",
+              "locales": {
+                "PT": {
+                  "text": "imunoterapia",
+                  "definition": "Tratamento que estimula ou reforça o sistema imune para combater doenças, sobretudo câncer, com fármacos como inibidores de checkpoint.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Immuntherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine Immuntherapie beginnen",
+                    "eine Immuntherapie vertragen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Immuntherapie hilft dem Immunsystem, den Krebs anzugreifen.",
+                  "answer": "Immuntherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Er sprach gut auf eine Immuntherapie an.",
+                  "answer": "Immuntherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "hormone-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia hormonal",
+                  "definition": "Tratamento que repõe ou bloqueia hormônios, usado na menopausa, em alguns cânceres de mama e de próstata e em transição de gênero.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Hormontherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine Hormontherapie beginnen",
+                    "eine Hormontherapie absetzen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Hormontherapie lindert die Beschwerden der Wechseljahre.",
+                  "answer": "Hormontherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Eine Hormontherapie senkt das Rückfallrisiko.",
+                  "answer": "Hormontherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "psychotherapy",
+              "locales": {
+                "PT": {
+                  "text": "psicoterapia",
+                  "definition": "Tratamento de problemas emocionais e mentais por meio de conversas estruturadas com profissional treinado, em sessões regulares.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Psychotherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine ambulante Psychotherapie",
+                    "eine Psychotherapie beginnen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Psychotherapie half ihm, seine Angst zu bewältigen.",
+                  "answer": "Psychotherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Nach dem Verlust begann sie eine Psychotherapie.",
+                  "answer": "Psychotherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "oxygen-therapy",
+              "locales": {
+                "PT": {
+                  "text": "oxigenoterapia",
+                  "definition": "Oferta de oxigênio acima do ar ambiente por máscara ou cânula nasal, para tratar baixa saturação no sangue.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Sauerstofftherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Sauerstoff é oxigênio e Therapie, terapia.",
+                  "collocations": [
+                    "eine Langzeit-Sauerstofftherapie",
+                    "eine Sauerstofftherapie verordnen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Sauerstofftherapie verbessert bei schwerer COPD das Überleben.",
+                  "answer": "Sauerstofftherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Die Pflegekraft startete die Sauerstofftherapie mit zwei Litern.",
+                  "answer": "Sauerstofftherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "infusion-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia de infusão",
+                  "definition": "Administração de remédios ou líquidos pela veia por gotejamento ou bomba, em clínica, hospital ou em casa.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Infusionstherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Infusion é infusão e Therapie, terapia.",
+                  "collocations": [
+                    "eine ambulante Infusionstherapie",
+                    "eine Infusionstherapie erhalten"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Infusionstherapie ersetzt Flüssigkeit und Elektrolyte.",
+                  "answer": "Infusionstherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Die Klinik bietet eine Infusionstherapie bei chronischen Krankheiten an.",
+                  "answer": "Infusionstherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "palliative-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidados paliativos",
+                  "definition": "Cuidado que alivia dor e outros sintomas e apoia paciente e família diante de doença grave, desde o diagnóstico, sem substituir o tratamento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Palliativversorgung",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Palliativ é paliativo e Versorgung, atendimento.",
+                  "collocations": [
+                    "eine Palliativversorgung beginnen",
+                    "eine ambulante Palliativversorgung"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Palliativversorgung verbessert Komfort und Lebensqualität.",
+                  "answer": "Palliativversorgung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Das Team bietet eine Palliativversorgung zu Hause an.",
+                  "answer": "Palliativversorgung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "hospice-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidados de fim de vida",
+                  "definition": "Cuidado voltado ao conforto de quem está nos últimos meses de vida, com apoio à família, em casa ou em instituição especializada.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Hospizversorgung",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Hospiz é hospício de cuidados e Versorgung, atendimento.",
+                  "collocations": [
+                    "eine Hospizversorgung zu Hause",
+                    "eine Hospizversorgung einleiten"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Hospizversorgung konzentriert sich auf Komfort in den letzten Lebensmonaten.",
+                  "answer": "Hospizversorgung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Die Familie wählte eine Hospizversorgung für ihren Vater.",
+                  "answer": "Hospizversorgung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "wound-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidado de feridas",
+                  "definition": "Conjunto de medidas para limpar, proteger e acompanhar feridas, para evitar infecção e favorecer a cicatrização.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Wundversorgung",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Wunde é ferida e Versorgung, cuidado.",
+                  "collocations": [
+                    "eine fachgerechte Wundversorgung",
+                    "eine Wundversorgung anleiten"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Wundversorgung verhindert Infektionen und beschleunigt die Heilung.",
+                  "answer": "Wundversorgung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Vor der Entlassung wird dem Patienten die Wundversorgung erklärt.",
+                  "answer": "Wundversorgung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dressing-change",
+              "locales": {
+                "PT": {
+                  "text": "troca de curativo",
+                  "definition": "Retirada do curativo usado, limpeza da ferida e colocação de curativo novo, em frequência definida pelo tipo de lesão.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Verbandwechsel",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Verband é curativo e Wechsel, troca.",
+                  "collocations": [
+                    "ein steriler Verbandwechsel",
+                    "ein schmerzfreier Verbandwechsel"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein täglicher Verbandwechsel hält die Wunde sauber.",
+                  "answer": "Verbandwechsel",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Die Pflegekraft führte den Verbandwechsel unter sterilen Bedingungen durch.",
+                  "answer": "Verbandwechsel",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dialysis",
+              "locales": {
+                "PT": {
+                  "text": "diálise",
+                  "definition": "Tratamento que filtra o sangue, retirando toxinas e excesso de água, quando os rins não funcionam, por máquina ou pelo abdome.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Dialyse",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine Dialyse beginnen",
+                    "eine Dialyse vertragen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Dialyse ersetzt die Arbeit der kranken Nieren.",
+                  "answer": "Dialyse",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Er geht dreimal pro Woche zur Dialyse.",
+                  "answer": "Dialyse",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "nursing-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidados de enfermagem",
+                  "definition": "Conjunto de ações da equipe de enfermagem para higiene, conforto, medicação, observação e apoio do paciente.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Krankenpflege",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Kranken é doentes e Pflege, cuidado.",
+                  "collocations": [
+                    "eine qualifizierte Krankenpflege",
+                    "eine Krankenpflege rund um die Uhr"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Krankenpflege umfasst Waschen, Füttern und Überwachung.",
+                  "answer": "Krankenpflege",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Rund um die Uhr ist eine qualifizierte Krankenpflege nötig.",
+                  "answer": "Krankenpflege",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "home-care",
+              "locales": {
+                "PT": {
+                  "text": "atendimento domiciliar",
+                  "definition": "Cuidado de saúde prestado na casa do paciente por equipe de saúde, em vez de internação, para doenças crônicas, pós-operatório e idosos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Hauskrankenpflege",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Haus é casa, Kranken é doentes e Pflege, cuidado.",
+                  "collocations": [
+                    "eine Hauskrankenpflege organisieren",
+                    "ein Team der Hauskrankenpflege"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Hauskrankenpflege erlaubt vielen Patienten, zu Hause zu bleiben.",
+                  "answer": "Hauskrankenpflege",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Der Arzt veranlasste nach der Entlassung eine Hauskrankenpflege.",
+                  "answer": "Hauskrankenpflege",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "heat-therapy",
+              "locales": {
+                "PT": {
+                  "text": "termoterapia",
+                  "definition": "Uso de calor local, como bolsa quente ou compressa, para relaxar músculos, aliviar dor e aumentar o fluxo de sangue.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Wärmetherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Wärme é calor e Therapie, terapia.",
+                  "collocations": [
+                    "eine lokale Wärmetherapie",
+                    "eine Wärmetherapie anwenden"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Wärmetherapie entspannt verspannte Muskeln.",
+                  "answer": "Wärmetherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Bei akuter Gelenkentzündung meidet man die Wärmetherapie.",
+                  "answer": "Wärmetherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "discharge-plan",
+              "locales": {
+                "PT": {
+                  "text": "plano de alta",
+                  "definition": "Documento que define remédios, cuidados, retornos e sinais de alerta que o paciente deve seguir ao sair do hospital.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Entlassungsplan",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Entlassung é alta e Plan, plano.",
+                  "collocations": [
+                    "ein schriftlicher Entlassungsplan",
+                    "einen Entlassungsplan erstellen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein klarer Entlassungsplan senkt die Wiederaufnahmen.",
+                  "answer": "Entlassungsplan",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Das Team schrieb einen Entlassungsplan für die Familie.",
+                  "answer": "Entlassungsplan",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "follow-up-visit",
+              "locales": {
+                "PT": {
+                  "text": "consulta de retorno",
+                  "definition": "Consulta marcada depois do tratamento ou da alta para ver a evolução, ajustar o tratamento e ler exames.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Kontrolltermin",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo masculino composto; Kontrolle é controle e Termin, compromisso.",
+                  "collocations": [
+                    "einen Kontrolltermin vereinbaren",
+                    "ein Kontrolltermin nach zwei Wochen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Ein Kontrolltermin ist für zwei Wochen später vereinbart.",
+                  "answer": "Kontrolltermin",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Ein verpasster Kontrolltermin verzögert die Diagnose.",
+                  "answer": "Kontrolltermin",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "treatment-adherence",
+              "locales": {
+                "PT": {
+                  "text": "adesão ao tratamento",
+                  "definition": "Grau em que o paciente segue as orientações, como tomar o remédio na dose e no horário certos, ir às consultas e mudar hábitos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Therapietreue",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Therapie é terapia e Treue, fidelidade.",
+                  "collocations": [
+                    "eine geringe Therapietreue",
+                    "die Therapietreue verbessern"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Eine geringe Therapietreue verursacht viele Rückfälle.",
+                  "answer": "Therapietreue",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Erinnerungen verbessern die Therapietreue.",
+                  "answer": "Therapietreue",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "massage-therapy",
+              "locales": {
+                "PT": {
+                  "text": "massoterapia",
+                  "definition": "Tratamento por manipulação manual de músculos e tecidos moles para aliviar dor, tensão e estresse.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Massagetherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Massage é massagem e Therapie, terapia.",
+                  "collocations": [
+                    "eine Massagetherapie verordnen",
+                    "eine entspannende Massagetherapie"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Massagetherapie lindert Rückenschmerzen.",
+                  "answer": "Massagetherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Sie probierte eine Massagetherapie gegen Spannungskopfschmerzen.",
+                  "answer": "Massagetherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "acupuncture",
+              "locales": {
+                "PT": {
+                  "text": "acupuntura",
+                  "definition": "Técnica da medicina tradicional chinesa que insere agulhas finas em pontos do corpo, usada para dor e náusea.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Akupunktur",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino; use sempre com o artigo die ou eine.",
+                  "collocations": [
+                    "eine Akupunktur machen",
+                    "eine Akupunktur gegen Schmerzen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Manche Patienten probieren Akupunktur bei chronischen Schmerzen.",
+                  "answer": "Akupunktur",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Die Klinik nutzt für die Akupunktur sterile Einwegnadeln.",
+                  "answer": "Akupunktur",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "compression-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia de compressão",
+                  "definition": "Uso de meias, ataduras ou aparelhos que apertam a perna de forma graduada, para melhorar o retorno do sangue e reduzir o inchaço.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Kompressionstherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Kompression é compressão e Therapie, terapia.",
+                  "collocations": [
+                    "eine Kompressionstherapie anlegen",
+                    "eine konsequente Kompressionstherapie"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Kompressionstherapie hilft venösen Geschwüren beim Abheilen.",
+                  "answer": "Kompressionstherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Vor der Kompressionstherapie wird die Durchblutung geprüft.",
+                  "answer": "Kompressionstherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "respiratory-therapy",
+              "locales": {
+                "PT": {
+                  "text": "fisioterapia respiratória",
+                  "definition": "Conjunto de exercícios, técnicas de respiração e aparelhos para limpar as vias aéreas e melhorar a função pulmonar.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Atemtherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Atem é respiração e Therapie, terapia.",
+                  "collocations": [
+                    "eine Atemtherapie verordnen",
+                    "eine tägliche Atemtherapie"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Atemtherapie löst den Schleim aus der Lunge.",
+                  "answer": "Atemtherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Die Atemtherapie lehrt Patienten, effizienter zu atmen.",
+                  "answer": "Atemtherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "gait-training",
+              "locales": {
+                "PT": {
+                  "text": "treino de marcha",
+                  "definition": "Exercícios guiados para reaprender ou melhorar o modo de andar, com apoio de barras, esteira ou andador, após lesão ou doença.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Gangschulung",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Gang é marcha e Schulung, treinamento.",
+                  "collocations": [
+                    "eine intensive Gangschulung",
+                    "eine Gangschulung beginnen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Gangschulung hilft nach einem Schlaganfall beim Wiedergehen.",
+                  "answer": "Gangschulung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Der Therapeut begann die Gangschulung mit einem Rollator.",
+                  "answer": "Gangschulung",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "cognitive-behavioral-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia cognitivo-comportamental",
+                  "definition": "Psicoterapia estruturada e de curta duração que ensina a identificar e mudar pensamentos e comportamentos que mantêm o sofrimento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "DE": {
+                  "text": "Verhaltenstherapie",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Substantivo feminino composto; Verhalten é comportamento e Therapie, terapia.",
+                  "collocations": [
+                    "eine kognitive Verhaltenstherapie",
+                    "eine Verhaltenstherapie beginnen"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "DE",
+                  "sentence": "Die Verhaltenstherapie verringert Panikattacken.",
+                  "answer": "Verhaltenstherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "DE",
+                  "sentence": "Sie absolvierte zwölf Sitzungen Verhaltenstherapie.",
+                  "answer": "Verhaltenstherapie",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            }
+          ],
+          "levels": [
+            {
+              "title": "Primeiros termos",
+              "terms": [
+                "prescription",
+                "dosage",
+                "side-effect"
+              ]
+            },
+            {
+              "title": "Termos essenciais",
+              "terms": [
+                "chemotherapy",
+                "physiotherapy",
+                "rehabilitation"
+              ]
+            },
+            {
+              "title": "Tipos de medicamento",
+              "terms": [
+                "generic-drug",
+                "brand-name-drug",
+                "over-the-counter-drug",
+                "controlled-substance"
+              ]
+            },
+            {
+              "title": "Composição e forma do medicamento",
+              "terms": [
+                "active-ingredient",
+                "excipient",
+                "drug-formulation",
+                "dosage-form"
+              ]
+            },
+            {
+              "title": "Vias de administração",
+              "terms": [
+                "route-of-administration",
+                "oral-administration",
+                "sublingual-administration",
+                "topical-administration"
+              ]
+            },
+            {
+              "title": "Outras vias de administração",
+              "terms": [
+                "rectal-administration",
+                "ophthalmic-administration",
+                "inhalation-therapy",
+                "transdermal-patch"
+              ]
+            },
+            {
+              "title": "Doses e prescrição",
+              "terms": [
+                "loading-dose",
+                "maintenance-dose",
+                "maximum-daily-dose"
+              ]
+            },
+            {
+              "title": "Receita e adesão ao tratamento",
+              "terms": [
+                "refill",
+                "prescription-validity",
+                "medication-adherence"
+              ]
+            },
+            {
+              "title": "Interações e segurança do remédio",
+              "terms": [
+                "drug-interaction",
+                "relative-contraindication",
+                "adverse-drug-reaction"
+              ]
+            },
+            {
+              "title": "Remédios para dor e febre",
+              "terms": [
+                "analgesic",
+                "nonsteroidal-anti-inflammatory-drug",
+                "opioid",
+                "antipyretic"
+              ]
+            },
+            {
+              "title": "Antibióticos e antitrombóticos",
+              "terms": [
+                "macrolide",
+                "anticoagulant",
+                "antiplatelet",
+                "fibrate"
+              ]
+            },
+            {
+              "title": "Remédios cardiovasculares",
+              "terms": [
+                "antihypertensive",
+                "diuretic",
+                "beta-blocker",
+                "ace-inhibitor"
+              ]
+            },
+            {
+              "title": "Aparelho digestivo e respiratório",
+              "terms": [
+                "h2-blocker",
+                "antispasmodic",
+                "antitussive",
+                "expectorant"
+              ]
+            },
+            {
+              "title": "Remédios para saúde mental",
+              "terms": [
+                "antidepressant",
+                "anxiolytic",
+                "antipsychotic"
+              ]
+            },
+            {
+              "title": "Imunomoduladores e hormônios",
+              "terms": [
+                "corticosteroid",
+                "immunosuppressant",
+                "insulin-therapy"
+              ]
+            },
+            {
+              "title": "Vasodilatador, relaxante e sedativo",
+              "terms": [
+                "vasodilator",
+                "muscle-relaxant",
+                "sedative"
+              ]
+            },
+            {
+              "title": "O caminho do remédio no corpo",
+              "terms": [
+                "absorption",
+                "bioavailability",
+                "half-life",
+                "drug-metabolism"
+              ]
+            },
+            {
+              "title": "Eliminação e níveis no sangue",
+              "terms": [
+                "drug-excretion",
+                "therapeutic-window",
+                "serum-drug-level",
+                "steady-state"
+              ]
+            },
+            {
+              "title": "Tolerância, dependência e intoxicação",
+              "terms": [
+                "drug-tolerance",
+                "dependence",
+                "withdrawal-syndrome",
+                "overdose"
+              ]
+            },
+            {
+              "title": "Antídotos e tratamento da intoxicação",
+              "terms": [
+                "antidote",
+                "activated-charcoal",
+                "naloxone",
+                "flumazenil"
+              ]
+            },
+            {
+              "title": "Revisão de remédios no cuidado contínuo",
+              "terms": [
+                "polypharmacy",
+                "medication-review",
+                "deprescribing"
+              ]
+            },
+            {
+              "title": "Ajuste de dose e toxicidade de órgãos",
+              "terms": [
+                "renal-dose-adjustment",
+                "hepatotoxicity",
+                "nephrotoxicity"
+              ]
+            },
+            {
+              "title": "Uso especial de medicamentos",
+              "terms": [
+                "teratogenic-drug",
+                "off-label-use",
+                "therapeutic-drug-monitoring"
+              ]
+            },
+            {
+              "title": "Terapias especializadas",
+              "terms": [
+                "occupational-therapy",
+                "speech-therapy",
+                "radiotherapy",
+                "immunotherapy"
+              ]
+            },
+            {
+              "title": "Terapias hormonal, mental e de suporte",
+              "terms": [
+                "hormone-therapy",
+                "psychotherapy",
+                "oxygen-therapy",
+                "infusion-therapy"
+              ]
+            },
+            {
+              "title": "Cuidados paliativos e curativos",
+              "terms": [
+                "palliative-care",
+                "hospice-care",
+                "wound-care",
+                "dressing-change"
+              ]
+            },
+            {
+              "title": "Suporte de órgãos e cuidados diários",
+              "terms": [
+                "dialysis",
+                "nursing-care",
+                "home-care",
+                "heat-therapy"
+              ]
+            },
+            {
+              "title": "Alta e seguimento",
+              "terms": [
+                "discharge-plan",
+                "follow-up-visit",
+                "treatment-adherence"
+              ]
+            },
+            {
+              "title": "Terapias físicas e complementares",
+              "terms": [
+                "massage-therapy",
+                "acupuncture",
+                "compression-therapy"
+              ]
+            },
+            {
+              "title": "Terapias respiratória, motora e cognitiva",
+              "terms": [
+                "respiratory-therapy",
+                "gait-training",
+                "cognitive-behavioral-therapy"
+              ]
             }
           ]
         }

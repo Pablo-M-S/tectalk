@@ -60478,6 +60478,4064 @@
                 }
               ],
               "segments": {}
+            },
+            {
+              "slug": "generic-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento genérico",
+                  "definition": "Remédio com o mesmo princípio ativo, dose e efeito do original de marca, mas vendido sem o nome comercial e geralmente mais barato.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "仿制药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "fǎngzhìyào",
+                  "usageNote": "Termo de farmácia; 仿制 significa imitar o original e 药 significa remédio.",
+                  "collocations": [
+                    "已批准的仿制药",
+                    "仿制药替代"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "仿制药比原研药便宜。",
+                  "answer": "仿制药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "药剂师推荐了一种仿制药。",
+                  "answer": "仿制药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "brand-name-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento de referência",
+                  "definition": "Remédio original, criado e patenteado pela indústria, vendido com um nome comercial, que serve de base para os genéricos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "原研药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yuányánYào",
+                  "usageNote": "Termo de farmácia; 原研 significa pesquisa original e 药 significa remédio.",
+                  "collocations": [
+                    "专利原研药",
+                    "原始原研药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "原研药被仿制药替换了。",
+                  "answer": "原研药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "原研药含有相同的活性成分。",
+                  "answer": "原研药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "over-the-counter-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento isento de prescrição",
+                  "definition": "Remédio que pode ser comprado sem receita médica, como analgésicos e antitérmicos comuns, usado para sintomas leves.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "非处方药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "fēichǔfāngyào",
+                  "usageNote": "Termo de farmácia; 非处方 significa sem receita e 药 significa remédio.",
+                  "collocations": [
+                    "常用非处方药",
+                    "非处方药说明书"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "布洛芬是一种非处方药。",
+                  "answer": "非处方药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "即使是非处方药也可能造成伤害。",
+                  "answer": "非处方药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "controlled-substance",
+              "locales": {
+                "PT": {
+                  "text": "substância controlada",
+                  "definition": "Remédio ou droga cuja produção, venda e uso são regulados por lei, por risco de abuso e dependência, como morfina e benzodiazepínicos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "管制药品",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "guǎnzhì yàopǐn",
+                  "usageNote": "Termo de farmácia; 管制 significa controlar e 药品 significa medicamento.",
+                  "collocations": [
+                    "管制药品目录",
+                    "管制药品登记"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "吗啡是一种管制药品。",
+                  "answer": "管制药品",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "管制药品需要特殊处方。",
+                  "answer": "管制药品",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "active-ingredient",
+              "locales": {
+                "PT": {
+                  "text": "princípio ativo",
+                  "definition": "Substância do remédio responsável pelo efeito terapêutico, como o paracetamol na tabuleta de paracetamol.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "活性成分",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "huóxìng chéngfèn",
+                  "usageNote": "Termo de farmácia; 活性 significa ativo e 成分 significa componente.",
+                  "collocations": [
+                    "主要活性成分",
+                    "活性成分含量"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "这种药片的活性成分是对乙酰氨基酚。",
+                  "answer": "活性成分",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "请核对活性成分，避免重复用药。",
+                  "answer": "活性成分",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "excipient",
+              "locales": {
+                "PT": {
+                  "text": "excipiente",
+                  "definition": "Substância sem efeito terapêutico que dá forma, sabor, volume ou estabilidade ao remédio, como lactose, amido e corantes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "辅料",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "fǔliào",
+                  "usageNote": "Termo de farmácia; 辅料 significa material auxiliar do medicamento.",
+                  "collocations": [
+                    "常用辅料",
+                    "惰性辅料"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "乳糖是许多药片中的辅料。",
+                  "answer": "辅料",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "辅料可能引发过敏。",
+                  "answer": "辅料",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-formulation",
+              "locales": {
+                "PT": {
+                  "text": "formulação do medicamento",
+                  "definition": "Combinação do princípio ativo com outras substâncias, em uma forma estável e segura, que define como o remédio é liberado no corpo.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "制剂",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "zhìjì",
+                  "usageNote": "Termo de farmácia; 制剂 significa preparado farmacêutico.",
+                  "collocations": [
+                    "缓释制剂",
+                    "儿童制剂"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "新的制剂延长了药效。",
+                  "answer": "制剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "制剂决定药物起效的快慢。",
+                  "answer": "制剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dosage-form",
+              "locales": {
+                "PT": {
+                  "text": "forma farmacêutica",
+                  "definition": "Formato físico em que o remédio é apresentado, como comprimido, cápsula, xarope, pomada, supositório ou injeção.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "剂型",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "jìxíng",
+                  "usageNote": "Termo de farmácia; 剂 significa remédio e 型 significa tipo.",
+                  "collocations": [
+                    "固体剂型",
+                    "液体剂型"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "药片是最常见的剂型。",
+                  "answer": "剂型",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "儿童应选择液体剂型。",
+                  "answer": "剂型",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "route-of-administration",
+              "locales": {
+                "PT": {
+                  "text": "via de administração",
+                  "definition": "Caminho pelo qual o remédio entra no corpo, como boca, veia, músculo, pele ou pulmão, que define a rapidez e a força do efeito.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "给药途径",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "gěiyào tújìng",
+                  "usageNote": "Termo de farmácia; 给药 significa administrar e 途径 significa caminho.",
+                  "collocations": [
+                    "口服给药途径",
+                    "选定的给药途径"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "给药途径会影响药物起效的速度。",
+                  "answer": "给药途径",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "医嘱中要注明给药途径。",
+                  "answer": "给药途径",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "oral-administration",
+              "locales": {
+                "PT": {
+                  "text": "via oral",
+                  "definition": "Uso do remédio pela boca, engolido ou mastigado, que é a via mais simples e comum, mas sofre o efeito do estômago e do fígado.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "口服给药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "kǒufú gěiyào",
+                  "usageNote": "Termo de farmácia; 口服 significa pela boca e 给药 significa administrar.",
+                  "collocations": [
+                    "随餐口服给药",
+                    "睡前口服给药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "最常见的途径是口服给药。",
+                  "answer": "口服给药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "随餐口服给药可以减轻恶心。",
+                  "answer": "口服给药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "sublingual-administration",
+              "locales": {
+                "PT": {
+                  "text": "via sublingual",
+                  "definition": "Uso do remédio colocado sob a língua, onde se dissolve e passa direto ao sangue, sem passar pelo fígado, agindo rápido.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "舌下给药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "shéxià gěiyào",
+                  "usageNote": "Termo de farmácia; 舌下 significa sob a língua e 给药 significa administrar.",
+                  "collocations": [
+                    "硝酸甘油舌下给药",
+                    "舌下给药途径"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "硝酸甘油采用舌下给药。",
+                  "answer": "舌下给药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "快速的舌下给药可绕过肝脏。",
+                  "answer": "舌下给药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "topical-administration",
+              "locales": {
+                "PT": {
+                  "text": "via tópica",
+                  "definition": "Uso do remédio aplicado na superfície da pele ou mucosa, como cremes, pomadas e colírios, para efeito local.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "局部给药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "júbù gěiyào",
+                  "usageNote": "Termo de farmácia; 局部 significa local e 给药 significa administrar.",
+                  "collocations": [
+                    "皮肤局部给药",
+                    "局部给药部位"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "大多数乳膏采用局部给药。",
+                  "answer": "局部给药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "安全的局部给药需要清洁的皮肤。",
+                  "answer": "局部给药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "rectal-administration",
+              "locales": {
+                "PT": {
+                  "text": "via retal",
+                  "definition": "Uso do remédio pelo ânus, como supositórios e enemas, útil quando o paciente vomita, não engole ou está inconsciente.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "直肠给药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "zhícháng gěiyào",
+                  "usageNote": "Termo de farmácia; 直肠 significa reto e 给药 significa administrar.",
+                  "collocations": [
+                    "对乙酰氨基酚直肠给药",
+                    "直肠给药途径"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "医生为这名儿童选择了直肠给药。",
+                  "answer": "直肠给药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "患者呕吐时可使用直肠给药。",
+                  "answer": "直肠给药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "ophthalmic-administration",
+              "locales": {
+                "PT": {
+                  "text": "via oftálmica",
+                  "definition": "Uso do remédio direto nos olhos, em colírio ou pomada, para tratar infecções, glaucoma ou olho seco.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "眼部给药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yǎnbù gěiyào",
+                  "usageNote": "Termo de farmácia; 眼部 significa dos olhos e 给药 significa administrar.",
+                  "collocations": [
+                    "眼部给药技术",
+                    "眼药水眼部给药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "正确的眼部给药需要双手清洁。",
+                  "answer": "眼部给药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "眼部给药时，两次滴药之间要间隔五分钟。",
+                  "answer": "眼部给药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "inhalation-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia inalatória",
+                  "definition": "Tratamento em que o remédio é respirado, em forma de aerossol ou pó, direto nos pulmões, usado em asma e DPOC.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "吸入疗法",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "xīrù liáofǎ",
+                  "usageNote": "Termo de farmácia; 吸入 significa inalar e 疗法 significa terapia.",
+                  "collocations": [
+                    "吸入疗法装置",
+                    "吸入疗法技术"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "每日吸入疗法可将药物送入肺部。",
+                  "answer": "吸入疗法",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "孩子借助储雾罐进行吸入疗法。",
+                  "answer": "吸入疗法",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "transdermal-patch",
+              "locales": {
+                "PT": {
+                  "text": "adesivo transdérmico",
+                  "definition": "Adesivo que libera o remédio devagar através da pele para a corrente sanguínea, como o de nicotina, fentanil ou hormônios.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "透皮贴剂",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "tòupí tiējì",
+                  "usageNote": "Termo de farmácia; 透皮 significa através da pele e 贴剂 significa adesivo.",
+                  "collocations": [
+                    "尼古丁透皮贴剂",
+                    "芬太尼透皮贴剂"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "透皮贴剂缓慢释放药物。",
+                  "answer": "透皮贴剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "透皮贴剂每三天更换一次。",
+                  "answer": "透皮贴剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "loading-dose",
+              "locales": {
+                "PT": {
+                  "text": "dose de ataque",
+                  "definition": "Primeira dose, maior que as seguintes, dada para atingir rapidamente o nível desejado do remédio no sangue.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "负荷剂量",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "fùhè jìliàng",
+                  "usageNote": "Termo de farmácia; 负荷 significa carga e 剂量 significa dose.",
+                  "collocations": [
+                    "静脉负荷剂量",
+                    "抗生素负荷剂量"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "负荷剂量可以迅速达到治疗浓度。",
+                  "answer": "负荷剂量",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "负荷剂量之后是较小的剂量。",
+                  "answer": "负荷剂量",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "maintenance-dose",
+              "locales": {
+                "PT": {
+                  "text": "dose de manutenção",
+                  "definition": "Dose menor dada de forma regular, depois da dose inicial, para manter o nível do remédio no sangue dentro da faixa de tratamento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "维持剂量",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "wéichí jìliàng",
+                  "usageNote": "Termo de farmácia; 维持 significa manter e 剂量 significa dose.",
+                  "collocations": [
+                    "每日维持剂量",
+                    "减少的维持剂量"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "维持剂量使药物浓度保持稳定。",
+                  "answer": "维持剂量",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "首剂之后是较低的维持剂量。",
+                  "answer": "维持剂量",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "maximum-daily-dose",
+              "locales": {
+                "PT": {
+                  "text": "dose máxima diária",
+                  "definition": "Maior quantidade de um remédio que se pode tomar em 24 horas com segurança, acima da qual cresce o risco de toxicidade.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "每日最大剂量",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "měirì zuìdà jìliàng",
+                  "usageNote": "Termo de farmácia; 每日 significa por dia e 最大剂量 significa dose máxima.",
+                  "collocations": [
+                    "成人每日最大剂量",
+                    "儿童每日最大剂量"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "不要超过每日最大剂量。",
+                  "answer": "每日最大剂量",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "对乙酰氨基酚的每日最大剂量为四克。",
+                  "answer": "每日最大剂量",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "refill",
+              "locales": {
+                "PT": {
+                  "text": "repetição de receita",
+                  "definition": "Nova liberação do mesmo remédio sem nova consulta, permitida pela receita original dentro de um prazo, para doenças crônicas.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "续方",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "xùfāng",
+                  "usageNote": "Termo de farmácia; 续方 significa renovar a receita.",
+                  "collocations": [
+                    "自动续方",
+                    "续方申请"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "这张处方允许续方一次。",
+                  "answer": "续方",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "药房申请了续方。",
+                  "answer": "续方",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "prescription-validity",
+              "locales": {
+                "PT": {
+                  "text": "validade da receita",
+                  "definition": "Prazo em que a receita pode ser usada para comprar o remédio, que varia com o tipo de medicamento e o país.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "处方有效期",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "chǔfāng yǒuxiàoqī",
+                  "usageNote": "Termo de farmácia; 处方 significa receita e 有效期 significa validade.",
+                  "collocations": [
+                    "处方有效期限",
+                    "延长处方有效期"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "处方有效期为三十天。",
+                  "answer": "处方有效期",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "调配前要核对处方有效期。",
+                  "answer": "处方有效期",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "medication-adherence",
+              "locales": {
+                "PT": {
+                  "text": "adesão ao tratamento",
+                  "definition": "Medida em que o paciente toma os remédios como prescrito, na dose, no horário e pelo tempo certo, essencial para o sucesso do tratamento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "服药依从性",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "fúyào yīcóngxìng",
+                  "usageNote": "Termo de farmácia; 服药 significa tomar remédio e 依从性 significa adesão.",
+                  "collocations": [
+                    "服药依从性差",
+                    "提高服药依从性"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "服药依从性差会导致复发。",
+                  "answer": "服药依从性",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "提醒可以提高服药依从性。",
+                  "answer": "服药依从性",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-interaction",
+              "locales": {
+                "PT": {
+                  "text": "interação medicamentosa",
+                  "definition": "Mudança no efeito de um remédio causada por outro remédio, alimento ou bebida, que pode aumentar ou reduzir o efeito ou causar toxicidade.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "药物相互作用",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yàowù xiānghù zuòyòng",
+                  "usageNote": "Termo de farmácia; 药物 significa medicamento e 相互作用 significa interação.",
+                  "collocations": [
+                    "危险的药物相互作用",
+                    "药物相互作用检查"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "发现了一种危险的药物相互作用。",
+                  "answer": "药物相互作用",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "酒精与许多药物会产生药物相互作用。",
+                  "answer": "药物相互作用",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "relative-contraindication",
+              "locales": {
+                "PT": {
+                  "text": "contraindicação relativa",
+                  "definition": "Situação em que o remédio normalmente não é indicado, mas pode ser usado com cuidado quando o benefício supera o risco.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "相对禁忌证",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "xiāngduì jìnjìzhèng",
+                  "usageNote": "Termo de farmácia; 相对 significa relativo e 禁忌证 significa contraindicação.",
+                  "collocations": [
+                    "手术相对禁忌证",
+                    "药物相对禁忌证"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "妊娠是该药的相对禁忌证。",
+                  "answer": "相对禁忌证",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "相对禁忌证允许谨慎使用。",
+                  "answer": "相对禁忌证",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "adverse-drug-reaction",
+              "locales": {
+                "PT": {
+                  "text": "reação adversa a medicamento",
+                  "definition": "Efeito nocivo e não intencional de um remédio usado na dose normal, desde um enjoo leve até problemas graves no fígado ou pele.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "药物不良反应",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yàowù bùliáng fǎnyìng",
+                  "usageNote": "Termo de farmácia; 药物 significa medicamento e 不良反应 significa reação adversa.",
+                  "collocations": [
+                    "严重药物不良反应",
+                    "疑似药物不良反应"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "报告了一例严重的药物不良反应。",
+                  "answer": "药物不良反应",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "每例药物不良反应都应上报监测系统。",
+                  "answer": "药物不良反应",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "analgesic",
+              "locales": {
+                "PT": {
+                  "text": "analgésico",
+                  "definition": "Remédio que alivia a dor sem tirar a consciência, como paracetamol, dipirona e anti-inflamatórios.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "镇痛药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "zhèntòngyào",
+                  "usageNote": "Termo de farmácia; 镇痛 significa acalmar a dor e 药 significa remédio.",
+                  "collocations": [
+                    "普通镇痛药",
+                    "口服镇痛药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "普通镇痛药缓解了疼痛。",
+                  "answer": "镇痛药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "操作前给予镇痛药。",
+                  "answer": "镇痛药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "nonsteroidal-anti-inflammatory-drug",
+              "locales": {
+                "PT": {
+                  "text": "anti-inflamatório não esteroide",
+                  "definition": "Remédio que reduz dor, febre e inflamação sem ser corticoide, como ibuprofeno, diclofenaco e naproxeno, também chamado AINE.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "非甾体抗炎药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "fēizāitǐ kàng yán yào",
+                  "usageNote": "Termo de farmácia; 非甾体 significa sem esteroide e 抗炎药 significa remédio contra inflamação.",
+                  "collocations": [
+                    "口服非甾体抗炎药",
+                    "外用非甾体抗炎药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "非甾体抗炎药可能刺激胃部。",
+                  "answer": "非甾体抗炎药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "肾病患者应避免使用非甾体抗炎药。",
+                  "answer": "非甾体抗炎药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "opioid",
+              "locales": {
+                "PT": {
+                  "text": "opioide",
+                  "definition": "Remédio forte para dor intensa, derivado ou parecido com a morfina, que age no sistema nervoso, mas causa sono, constipação e dependência.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "阿片类药物",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "āpiànlèi yàowù",
+                  "usageNote": "Termo de farmácia; 阿片类药物 significa remédios derivados do ópio.",
+                  "collocations": [
+                    "强效阿片类药物",
+                    "阿片类药物过量"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "针对剧烈疼痛开具了阿片类药物。",
+                  "answer": "阿片类药物",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "长期使用阿片类药物会导致依赖。",
+                  "answer": "阿片类药物",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antipyretic",
+              "locales": {
+                "PT": {
+                  "text": "antitérmico",
+                  "definition": "Remédio que baixa a febre, como paracetamol, dipirona e ibuprofeno.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "退热药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "tuìrèyào",
+                  "usageNote": "Termo de farmácia; 退热 significa baixar a febre e 药 significa remédio.",
+                  "collocations": [
+                    "口服退热药",
+                    "退热药剂量"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "退热药使体温下降。",
+                  "answer": "退热药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "对乙酰氨基酚是常用的退热药。",
+                  "answer": "退热药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "macrolide",
+              "locales": {
+                "PT": {
+                  "text": "macrolídeo",
+                  "definition": "Classe de antibióticos, como azitromicina e claritromicina, que bloqueia a produção de proteínas da bactéria, usada em infecções respiratórias.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "大环内酯类",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "dàhuán nèizhǐ lèi",
+                  "usageNote": "Termo de farmácia; 大环内酯类 significa antibióticos com anel grande.",
+                  "collocations": [
+                    "口服大环内酯类",
+                    "大环内酯类耐药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "针对非典型肺炎使用了大环内酯类。",
+                  "answer": "大环内酯类",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "大环内酯类服用了五天。",
+                  "answer": "大环内酯类",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "anticoagulant",
+              "locales": {
+                "PT": {
+                  "text": "anticoagulante",
+                  "definition": "Remédio que torna o sangue menos propenso a coagular, usado contra trombose e AVC, como varfarina, heparina e rivaroxabana.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "抗凝药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "kàngníngyào",
+                  "usageNote": "Termo de farmácia; 抗凝 significa contra a coagulação e 药 significa remédio.",
+                  "collocations": [
+                    "口服抗凝药",
+                    "抗凝药治疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "抗凝药可以预防血栓形成。",
+                  "answer": "抗凝药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "使用抗凝药时要监测出血。",
+                  "answer": "抗凝药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antiplatelet",
+              "locales": {
+                "PT": {
+                  "text": "antiagregante plaquetário",
+                  "definition": "Remédio que impede as plaquetas de grudarem umas nas outras, como aspirina e clopidogrel, usado após infarto e colocação de stent.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "抗血小板药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "kàng xuèxiǎobǎn yào",
+                  "usageNote": "Termo de farmácia; 抗 significa contra, 血小板 significa plaqueta e 药 significa remédio.",
+                  "collocations": [
+                    "双联抗血小板药",
+                    "抗血小板药治疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "支架置入后开始使用抗血小板药。",
+                  "answer": "抗血小板药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "阿司匹林是常用的抗血小板药。",
+                  "answer": "抗血小板药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "fibrate",
+              "locales": {
+                "PT": {
+                  "text": "fibrato",
+                  "definition": "Remédio que reduz os triglicerídeos e, em menor grau, aumenta o HDL, como fenofibrato e genfibrozila.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "贝特类药物",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "bèitè lèi yàowù",
+                  "usageNote": "Termo de farmácia; 贝特类药物 é o nome da classe dos fibratos.",
+                  "collocations": [
+                    "贝特类药物治疗",
+                    "贝特类药物联合他汀"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "贝特类药物可以降低甘油三酯。",
+                  "answer": "贝特类药物",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "饮食治疗之外加用了贝特类药物。",
+                  "answer": "贝特类药物",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antihypertensive",
+              "locales": {
+                "PT": {
+                  "text": "anti-hipertensivo",
+                  "definition": "Remédio que baixa a pressão arterial, de várias classes, como diuréticos, betabloqueadores e inibidores da ECA.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "降压药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "jiàngyāyào",
+                  "usageNote": "Termo de farmácia; 降压 significa baixar a pressão e 药 significa remédio.",
+                  "collocations": [
+                    "复方降压药",
+                    "口服降压药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "为降低血压加用了降压药。",
+                  "answer": "降压药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "降压药要每天同一时间服用。",
+                  "answer": "降压药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "diuretic",
+              "locales": {
+                "PT": {
+                  "text": "diurético",
+                  "definition": "Remédio que faz os rins eliminarem mais água e sal pela urina, usado em hipertensão, insuficiência cardíaca e inchaço.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "利尿剂",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "lìniàojì",
+                  "usageNote": "Termo de farmácia; 利尿 significa aumentar a urina e 剂 significa produto.",
+                  "collocations": [
+                    "袢利尿剂",
+                    "噻嗪类利尿剂"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "利尿剂减轻了腿部水肿。",
+                  "answer": "利尿剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "强效利尿剂可能降低血钾。",
+                  "answer": "利尿剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "beta-blocker",
+              "locales": {
+                "PT": {
+                  "text": "betabloqueador",
+                  "definition": "Remédio que reduz a frequência e a força do coração ao bloquear os receptores beta, usado em hipertensão, arritmia e angina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "β受体阻滞剂",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "bèitǐ zǔzhìjì",
+                  "usageNote": "Termo de farmácia; β受体 significa receptor beta e 阻滞剂 significa bloqueador.",
+                  "collocations": [
+                    "心脏选择性β受体阻滞剂",
+                    "口服β受体阻滞剂"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "β受体阻滞剂可以减慢心率。",
+                  "answer": "β受体阻滞剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "不要突然停用β受体阻滞剂。",
+                  "answer": "β受体阻滞剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "ace-inhibitor",
+              "locales": {
+                "PT": {
+                  "text": "inibidor da ECA",
+                  "definition": "Remédio que bloqueia a enzima conversora de angiotensina, baixa a pressão e protege coração e rins, como enalapril e captopril.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "ACE抑制剂",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "ACE yìzhìjì",
+                  "usageNote": "Termo de farmácia; ACE significa enzima conversora de angiotensina e 抑制剂 significa inibidor.",
+                  "collocations": [
+                    "ACE抑制剂治疗",
+                    "ACE抑制剂相关咳嗽"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "ACE抑制剂可能引起干咳。",
+                  "answer": "ACE抑制剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "糖尿病患者使用ACE抑制剂可保护肾脏。",
+                  "answer": "ACE抑制剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "h2-blocker",
+              "locales": {
+                "PT": {
+                  "text": "bloqueador H2",
+                  "definition": "Remédio que reduz a produção de ácido no estômago ao bloquear os receptores H2, como ranitidina e famotidina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "H2受体阻滞剂",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "H2 shòutǐ zǔzhìjì",
+                  "usageNote": "Termo de farmácia; H2受体 significa receptor H2 e 阻滞剂 significa bloqueador.",
+                  "collocations": [
+                    "口服H2受体阻滞剂",
+                    "H2受体阻滞剂剂量"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "H2受体阻滞剂可以减少胃酸。",
+                  "answer": "H2受体阻滞剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "H2受体阻滞剂在睡前服用。",
+                  "answer": "H2受体阻滞剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antispasmodic",
+              "locales": {
+                "PT": {
+                  "text": "antiespasmódico",
+                  "definition": "Remédio que alivia cólicas e espasmos de músculos lisos do intestino, da bexiga e das vias biliares, como a hioscina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "解痉药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "jiějìngyào",
+                  "usageNote": "Termo de farmácia; 解痉 significa aliviar espasmos e 药 significa remédio.",
+                  "collocations": [
+                    "口服解痉药",
+                    "解痉药片"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "解痉药缓解了绞痛。",
+                  "answer": "解痉药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "解痉药应在饭前服用。",
+                  "answer": "解痉药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antitussive",
+              "locales": {
+                "PT": {
+                  "text": "antitussígeno",
+                  "definition": "Remédio que suprime a tosse seca, como codeína e dextrometorfano, agindo no centro da tosse no cérebro.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "镇咳药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "zhènkéyào",
+                  "usageNote": "Termo de farmácia; 镇咳 significa acalmar a tosse e 药 significa remédio.",
+                  "collocations": [
+                    "口服镇咳药",
+                    "镇咳糖浆"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "镇咳药可抑制干咳。",
+                  "answer": "镇咳药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "咳痰时应避免使用镇咳药。",
+                  "answer": "镇咳药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "expectorant",
+              "locales": {
+                "PT": {
+                  "text": "expectorante",
+                  "definition": "Remédio que torna o catarro mais fluido para ser eliminado com mais facilidade, como a guaifenesina e a acetilcisteína.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "祛痰药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "qūtányào",
+                  "usageNote": "Termo de farmácia; 祛痰 significa tirar o catarro e 药 significa remédio.",
+                  "collocations": [
+                    "口服祛痰药",
+                    "祛痰糖浆"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "祛痰药使痰液变稀。",
+                  "answer": "祛痰药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "温和的祛痰药有助于排痰。",
+                  "answer": "祛痰药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antidepressant",
+              "locales": {
+                "PT": {
+                  "text": "antidepressivo",
+                  "definition": "Remédio que trata depressão e também ansiedade e dor crônica, atuando em neurotransmissores como serotonina e noradrenalina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "抗抑郁药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "kàng yìyùyào",
+                  "usageNote": "Termo de farmácia; 抗 significa contra e 抑郁 significa depressão.",
+                  "collocations": [
+                    "选择性5-羟色胺类抗抑郁药",
+                    "抗抑郁药剂量"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "抗抑郁药需要数周才能起效。",
+                  "answer": "抗抑郁药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "不要突然停用抗抑郁药。",
+                  "answer": "抗抑郁药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "anxiolytic",
+              "locales": {
+                "PT": {
+                  "text": "ansiolítico",
+                  "definition": "Remédio que reduz a ansiedade e a tensão, como os benzodiazepínicos, de ação rápida, e os não benzodiazepínicos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "抗焦虑药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "kàng jiāolǜyào",
+                  "usageNote": "Termo de farmácia; 抗焦虑 significa contra a ansiedade e 药 significa remédio.",
+                  "collocations": [
+                    "短效抗焦虑药",
+                    "抗焦虑药处方"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "针对惊恐发作开具了抗焦虑药。",
+                  "answer": "抗焦虑药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "短期使用抗焦虑药可减轻焦虑。",
+                  "answer": "抗焦虑药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antipsychotic",
+              "locales": {
+                "PT": {
+                  "text": "antipsicótico",
+                  "definition": "Remédio que controla delírios, alucinações e agitação em esquizofrenia, mania e outras doenças, bloqueando receptores de dopamina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "抗精神病药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "kàng jīngshénbìngyào",
+                  "usageNote": "Termo de farmácia; 抗精神病 significa contra psicose e 药 significa remédio.",
+                  "collocations": [
+                    "非典型抗精神病药",
+                    "长效抗精神病药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "抗精神病药可控制幻觉。",
+                  "answer": "抗精神病药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "使用抗精神病药期间要监测体重。",
+                  "answer": "抗精神病药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "corticosteroid",
+              "locales": {
+                "PT": {
+                  "text": "corticoide",
+                  "definition": "Remédio parecido com o cortisol, hormônio da adrenal, que reduz inflamação e imunidade, usado em asma, alergias e doenças autoimunes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "皮质类固醇",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "pízhì lèigùchún",
+                  "usageNote": "Termo de farmácia; 皮质 significa córtex e 类固醇 significa esteroide.",
+                  "collocations": [
+                    "口服皮质类固醇",
+                    "吸入皮质类固醇"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "皮质类固醇可以迅速减轻炎症。",
+                  "answer": "皮质类固醇",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "长期使用皮质类固醇会使骨质变弱。",
+                  "answer": "皮质类固醇",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "immunosuppressant",
+              "locales": {
+                "PT": {
+                  "text": "imunossupressor",
+                  "definition": "Remédio que diminui a atividade do sistema imune, usado em transplantes e doenças autoimunes, como ciclosporina e azatioprina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "免疫抑制剂",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "miǎnyì yìzhìjì",
+                  "usageNote": "Termo de farmácia; 免疫抑制 significa suprimir a imunidade e 剂 significa produto.",
+                  "collocations": [
+                    "口服免疫抑制剂",
+                    "联合免疫抑制剂"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "免疫抑制剂可以预防移植物排斥。",
+                  "answer": "免疫抑制剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "免疫抑制剂会增加感染风险。",
+                  "answer": "免疫抑制剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "insulin-therapy",
+              "locales": {
+                "PT": {
+                  "text": "insulinoterapia",
+                  "definition": "Tratamento com insulina aplicada sob a pele, em canetas, seringas ou bombas, para controlar a glicose no diabetes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "胰岛素治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yídǎosù zhìliáo",
+                  "usageNote": "Termo de farmácia; 胰岛素 significa insulina e 治疗 significa tratamento.",
+                  "collocations": [
+                    "基础胰岛素治疗",
+                    "强化胰岛素治疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "接受胰岛素治疗的患者需要定期检测血糖。",
+                  "answer": "胰岛素治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "确诊后开始了胰岛素治疗。",
+                  "answer": "胰岛素治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "vasodilator",
+              "locales": {
+                "PT": {
+                  "text": "vasodilatador",
+                  "definition": "Remédio que alarga os vasos sanguíneos, reduzindo a pressão e melhorando o fluxo de sangue, como a nitroglicerina e o nitroprussiato.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "血管扩张剂",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "xuèguǎn kuòzhāngjì",
+                  "usageNote": "Termo de farmácia; 血管 significa vaso e 扩张剂 significa produto que alarga.",
+                  "collocations": [
+                    "冠状动脉血管扩张剂",
+                    "静脉血管扩张剂"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "血管扩张剂使血管变宽。",
+                  "answer": "血管扩张剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "血管扩张剂可以降低血压。",
+                  "answer": "血管扩张剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "muscle-relaxant",
+              "locales": {
+                "PT": {
+                  "text": "relaxante muscular",
+                  "definition": "Remédio que reduz a tensão e os espasmos dos músculos, usado em dores nas costas e lesões, como ciclobenzaprina e baclofeno.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "肌肉松弛剂",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "jīròu sōngchíjì",
+                  "usageNote": "Termo de farmácia; 肌肉 significa músculo e 松弛剂 significa produto que relaxa.",
+                  "collocations": [
+                    "口服肌肉松弛剂",
+                    "短期肌肉松弛剂"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "肌肉松弛剂缓解了背部痉挛。",
+                  "answer": "肌肉松弛剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "肌肉松弛剂可能引起嗜睡。",
+                  "answer": "肌肉松弛剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "sedative",
+              "locales": {
+                "PT": {
+                  "text": "sedativo",
+                  "definition": "Remédio que acalma e provoca sono, usado antes de procedimentos, em agitação ou em insônia grave, como midazolam e diazepam.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "镇静药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "zhènjìngyào",
+                  "usageNote": "Termo de farmácia; 镇静 significa acalmar e 药 significa remédio.",
+                  "collocations": [
+                    "静脉镇静药",
+                    "轻度镇静药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "镇静药使躁动的患者平静下来。",
+                  "answer": "镇静药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "轻度镇静药对术前有帮助。",
+                  "answer": "镇静药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "absorption",
+              "locales": {
+                "PT": {
+                  "text": "absorção",
+                  "definition": "Passagem do remédio do local de aplicação, como o intestino ou a pele, para o sangue, que depende da forma, da comida e do pH.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "吸收",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "xīshōu",
+                  "usageNote": "Termo de farmacologia; 吸收 significa absorver.",
+                  "collocations": [
+                    "快速吸收",
+                    "延迟吸收"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "食物可能延缓药物的吸收。",
+                  "answer": "吸收",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "吸收不良会降低药效。",
+                  "answer": "吸收",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "bioavailability",
+              "locales": {
+                "PT": {
+                  "text": "biodisponibilidade",
+                  "definition": "Fração da dose do remédio que chega inalterada à circulação sanguínea, sendo de 100% na veia e menor nas outras vias.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "生物利用度",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "shēngwù lìyòngdù",
+                  "usageNote": "Termo de farmacologia; 生物利用度 indica a fração que chega ao sangue.",
+                  "collocations": [
+                    "口服生物利用度",
+                    "降低的生物利用度"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "这种药物的口服生物利用度较低。",
+                  "answer": "生物利用度",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "静脉药物的生物利用度为百分之百。",
+                  "answer": "生物利用度",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "half-life",
+              "locales": {
+                "PT": {
+                  "text": "meia-vida",
+                  "definition": "Tempo que o corpo leva para reduzir à metade a quantidade de um remédio no sangue, que define de quantas em quantas horas se toma.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "半衰期",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "bànshuāiqī",
+                  "usageNote": "Termo de farmacologia; 半衰 significa reduzir à metade e 期 significa tempo.",
+                  "collocations": [
+                    "长半衰期",
+                    "消除半衰期"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "该药物的半衰期为六小时。",
+                  "answer": "半衰期",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "半衰期长的药物可以每天给药一次。",
+                  "answer": "半衰期",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-metabolism",
+              "locales": {
+                "PT": {
+                  "text": "metabolismo do medicamento",
+                  "definition": "Transformação química do remédio pelo corpo, principalmente no fígado, para facilitar a eliminação ou ativar a substância.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "药物代谢",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yàowù dàixiè",
+                  "usageNote": "Termo de farmacologia; 药物 significa medicamento e 代谢 significa metabolismo.",
+                  "collocations": [
+                    "肝脏药物代谢",
+                    "快速药物代谢"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "肝病会减慢药物代谢。",
+                  "answer": "药物代谢",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "基因会影响药物代谢。",
+                  "answer": "药物代谢",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-excretion",
+              "locales": {
+                "PT": {
+                  "text": "excreção do medicamento",
+                  "definition": "Saída do remédio e de seus produtos do corpo, sobretudo pela urina, mas também por bile, fezes, suor e leite.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "药物排泄",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yàowù páixiè",
+                  "usageNote": "Termo de farmacologia; 药物 significa medicamento e 排泄 significa excreção.",
+                  "collocations": [
+                    "肾脏药物排泄",
+                    "延迟药物排泄"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "肾衰竭会延迟药物排泄。",
+                  "answer": "药物排泄",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "脱水会减少药物排泄。",
+                  "answer": "药物排泄",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "therapeutic-window",
+              "locales": {
+                "PT": {
+                  "text": "janela terapêutica",
+                  "definition": "Faixa de concentração em que o remédio funciona sem causar toxicidade; abaixo dela não age e acima faz mal.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "治疗窗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "zhìliáochuāng",
+                  "usageNote": "Termo de farmacologia; 治疗 significa tratamento e 窗 significa faixa.",
+                  "collocations": [
+                    "窄治疗窗",
+                    "宽治疗窗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "治疗窗窄的药物需要监测。",
+                  "answer": "治疗窗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "地高辛的治疗窗很小。",
+                  "answer": "治疗窗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "serum-drug-level",
+              "locales": {
+                "PT": {
+                  "text": "nível sérico do medicamento",
+                  "definition": "Concentração do remédio medida no sangue, usada para saber se a dose está baixa, correta ou tóxica.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "血药浓度",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "xuèyào nóngdù",
+                  "usageNote": "Termo de farmacologia; 血药 significa remédio no sangue e 浓度 significa concentração.",
+                  "collocations": [
+                    "谷浓度血药浓度",
+                    "峰浓度血药浓度"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "下次给药前测定了血药浓度。",
+                  "answer": "血药浓度",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "血药浓度在目标范围内。",
+                  "answer": "血药浓度",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "steady-state",
+              "locales": {
+                "PT": {
+                  "text": "estado de equilíbrio",
+                  "definition": "Situação em que a quantidade de remédio que entra no corpo é igual à que sai, deixando o nível no sangue estável, atingida após cerca de 5 meias-vidas.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "稳态",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "wěntài",
+                  "usageNote": "Termo de farmacologia; 稳 significa estável e 态 significa estado.",
+                  "collocations": [
+                    "达到稳态",
+                    "稳态浓度"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "药物在五天后达到稳态。",
+                  "answer": "稳态",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "在稳态时，摄入量等于消除量。",
+                  "answer": "稳态",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-tolerance",
+              "locales": {
+                "PT": {
+                  "text": "tolerância ao medicamento",
+                  "definition": "Necessidade de doses cada vez maiores para obter o mesmo efeito, causada pelo uso repetido, como acontece com opioides e benzodiazepínicos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "耐受性",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "nàishòuxìng",
+                  "usageNote": "Termo de farmacologia; 耐受性 significa capacidade de tolerar o efeito.",
+                  "collocations": [
+                    "产生耐受性",
+                    "阿片类药物耐受性"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "长期使用会产生耐受性。",
+                  "answer": "耐受性",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "阿片类药物的耐受性在数周内出现。",
+                  "answer": "耐受性",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dependence",
+              "locales": {
+                "PT": {
+                  "text": "dependência",
+                  "definition": "Estado em que o corpo ou a mente precisa da substância para funcionar, com desejo forte, perda de controle e sintomas ao parar.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "依赖",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yīlài",
+                  "usageNote": "Termo de farmacologia; 依赖 significa depender.",
+                  "collocations": [
+                    "身体依赖",
+                    "心理依赖"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "长期使用可导致身体依赖。",
+                  "answer": "依赖",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "渴求和失控是依赖的表现。",
+                  "answer": "依赖",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "withdrawal-syndrome",
+              "locales": {
+                "PT": {
+                  "text": "síndrome de abstinência",
+                  "definition": "Conjunto de sintomas que surge ao parar ou reduzir demais uma substância, como tremor, suor, ansiedade, insônia e, às vezes, convulsões.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "戒断综合征",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "jièduàn zōnghézhēng",
+                  "usageNote": "Termo de farmacologia; 戒断 significa retirada e 综合征 significa síndrome.",
+                  "collocations": [
+                    "酒精戒断综合征",
+                    "阿片类戒断综合征"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "突然停用后出现了戒断综合征。",
+                  "answer": "戒断综合征",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "酒精戒断综合征可引起抽搐。",
+                  "answer": "戒断综合征",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "overdose",
+              "locales": {
+                "PT": {
+                  "text": "superdosagem",
+                  "definition": "Uso de uma quantidade de remédio ou droga maior que a segura, que causa intoxicação com risco à vida.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "药物过量",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yàowù guòliàng",
+                  "usageNote": "Termo de farmacologia; 药物 significa medicamento e 过量 significa excesso.",
+                  "collocations": [
+                    "意外药物过量",
+                    "故意药物过量"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "对乙酰氨基酚药物过量会损伤肝脏。",
+                  "answer": "药物过量",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "怀疑药物过量时需要紧急处理。",
+                  "answer": "药物过量",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antidote",
+              "locales": {
+                "PT": {
+                  "text": "antídoto",
+                  "definition": "Substância que anula ou reduz o efeito de um veneno ou de um remédio em excesso, como o acetilcisteína no paracetamol.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "解毒剂",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "jiědújì",
+                  "usageNote": "Termo de farmacologia; 解毒 significa neutralizar o veneno e 剂 significa produto.",
+                  "collocations": [
+                    "特异性解毒剂",
+                    "解毒剂给药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "纳洛酮是阿片类药物的解毒剂。",
+                  "answer": "解毒剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "对乙酰氨基酚中毒有相应的解毒剂。",
+                  "answer": "解毒剂",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "activated-charcoal",
+              "locales": {
+                "PT": {
+                  "text": "carvão ativado",
+                  "definition": "Pó preto muito poroso, dado por via oral após ingestão de certos venenos ou remédios, que prende a substância no intestino e evita sua absorção.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "活性炭",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "huóxìngtàn",
+                  "usageNote": "Termo de farmacologia; 活性 significa ativo e 炭 significa carvão.",
+                  "collocations": [
+                    "单剂量活性炭",
+                    "活性炭混悬液"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "服药后一小时内给予活性炭。",
+                  "answer": "活性炭",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "活性炭可在肠道内吸附毒物。",
+                  "answer": "活性炭",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "naloxone",
+              "locales": {
+                "PT": {
+                  "text": "naloxona",
+                  "definition": "Antídoto dos opioides que reverte rapidamente a depressão da respiração, aplicado na veia, no músculo ou no nariz.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "纳洛酮",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "nàluòtóng",
+                  "usageNote": "Termo de farmacologia; 纳洛酮 é o antídoto dos opioides.",
+                  "collocations": [
+                    "鼻用纳洛酮",
+                    "纳洛酮剂量"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "怀疑阿片类药物过量时应给予纳洛酮。",
+                  "answer": "纳洛酮",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "纳洛酮逆转了呼吸抑制。",
+                  "answer": "纳洛酮",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "flumazenil",
+              "locales": {
+                "PT": {
+                  "text": "flumazenil",
+                  "definition": "Antídoto dos benzodiazepínicos que reverte sedação e depressão respiratória, mas pode provocar convulsões em dependentes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "氟马西尼",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "fúmǎxīní",
+                  "usageNote": "Termo de farmacologia; 氟马西尼 é o antídoto dos benzodiazepínicos.",
+                  "collocations": [
+                    "静脉氟马西尼",
+                    "氟马西尼拮抗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "仅在苯二氮䓬类药物是病因时才使用氟马西尼。",
+                  "answer": "氟马西尼",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "氟马西尼的药效比镇静药先消退。",
+                  "answer": "氟马西尼",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "polypharmacy",
+              "locales": {
+                "PT": {
+                  "text": "polifarmácia",
+                  "definition": "Uso de vários remédios ao mesmo tempo, geralmente cinco ou mais, comum em idosos, que aumenta interações, quedas e efeitos adversos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "多重用药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "duōchóng yòngyào",
+                  "usageNote": "Termo de farmacologia; 多重 significa vários e 用药 significa uso de medicamentos.",
+                  "collocations": [
+                    "有害多重用药",
+                    "老年人多重用药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "老年患者常常面临多重用药。",
+                  "answer": "多重用药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "隐匿的多重用药会增加药物相互作用的风险。",
+                  "answer": "多重用药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "medication-review",
+              "locales": {
+                "PT": {
+                  "text": "revisão de medicação",
+                  "definition": "Análise estruturada de todos os remédios que o paciente usa, para confirmar se ainda são necessários, seguros e bem tolerados.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "用药审查",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yòngyào shěnchá",
+                  "usageNote": "Termo de farmacologia; 用药 significa uso de medicamentos e 审查 significa revisão.",
+                  "collocations": [
+                    "年度用药审查",
+                    "药师用药审查"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "每年一次的用药审查可以预防差错。",
+                  "answer": "用药审查",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "药师进行了用药审查。",
+                  "answer": "用药审查",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "deprescribing",
+              "locales": {
+                "PT": {
+                  "text": "desprescrição",
+                  "definition": "Processo planejado e supervisionado de reduzir ou suspender remédios que não trazem mais benefício ou causam dano.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "精简用药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "jīngjiǎn yòngyào",
+                  "usageNote": "Termo de farmacologia; 精简 significa reduzir e 用药 significa uso de medicamentos.",
+                  "collocations": [
+                    "逐步精简用药",
+                    "精简用药计划"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "谨慎的精简用药可以减少不必要的药物。",
+                  "answer": "精简用药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "有计划的精简用药可提高安全性。",
+                  "answer": "精简用药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "renal-dose-adjustment",
+              "locales": {
+                "PT": {
+                  "text": "ajuste de dose renal",
+                  "definition": "Mudança na dose ou no intervalo de um remédio eliminado pelo rim, para evitar acúmulo e toxicidade em quem tem a função reduzida.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "肾功能剂量调整",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "shèngōngnéng jìliàng tiáozhěng",
+                  "usageNote": "Termo de farmacologia; 肾功能 significa função do rim e 剂量调整 significa ajuste de dose.",
+                  "collocations": [
+                    "必要的肾功能剂量调整",
+                    "肾功能剂量调整表"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "肾衰竭时需要进行谨慎的肾功能剂量调整。",
+                  "answer": "肾功能剂量调整",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "针对该抗生素进行了肾功能剂量调整。",
+                  "answer": "肾功能剂量调整",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "hepatotoxicity",
+              "locales": {
+                "PT": {
+                  "text": "hepatotoxicidade",
+                  "definition": "Dano ao fígado causado por um remédio ou substância, que vai de elevação leve das enzimas até insuficiência hepática grave.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "肝毒性",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "gāndúxìng",
+                  "usageNote": "Termo de farmacologia; 肝 significa fígado e 毒性 significa toxicidade.",
+                  "collocations": [
+                    "药物性肝毒性",
+                    "急性肝毒性"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "怀疑有肝毒性时需要检查肝功能。",
+                  "answer": "肝毒性",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "对乙酰氨基酚过量会引起肝毒性。",
+                  "answer": "肝毒性",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "nephrotoxicity",
+              "locales": {
+                "PT": {
+                  "text": "nefrotoxicidade",
+                  "definition": "Dano ao rim causado por um remédio, como aminoglicosídeos, anti-inflamatórios e contrastes, que pode reduzir a função renal.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "肾毒性",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "shèndúxìng",
+                  "usageNote": "Termo de farmacologia; 肾 significa rim e 毒性 significa toxicidade.",
+                  "collocations": [
+                    "药物性肾毒性",
+                    "造影剂肾毒性"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "氨基糖苷类可引起肾毒性。",
+                  "answer": "肾毒性",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "治疗期间要监测肾毒性。",
+                  "answer": "肾毒性",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "teratogenic-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento teratogênico",
+                  "definition": "Remédio que pode causar malformação no feto quando usado na gestação, como talidomida, isotretinoína e valproato.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "致畸药物",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "zhìjī yàowù",
+                  "usageNote": "Termo de farmacologia; 致畸 significa causar malformação e 药物 significa medicamento.",
+                  "collocations": [
+                    "已知致畸药物",
+                    "致畸药物警示"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "致畸药物可能伤害胎儿。",
+                  "answer": "致畸药物",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "孕期应避免使用致畸药物。",
+                  "answer": "致畸药物",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "off-label-use",
+              "locales": {
+                "PT": {
+                  "text": "uso off-label",
+                  "definition": "Uso de um remédio aprovado para outra indicação, dose, idade ou via que não consta da bula, baseado em evidências e responsabilidade do médico.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "超说明书用药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "chāo shuōmíngshū yòngyào",
+                  "usageNote": "Termo de farmacologia; 超说明书 significa além da bula e 用药 significa uso de medicamento.",
+                  "collocations": [
+                    "常见超说明书用药",
+                    "儿童超说明书用药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "常见的超说明书用药需要知情同意。",
+                  "answer": "超说明书用药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "有证据支持时，医生可以选择超说明书用药。",
+                  "answer": "超说明书用药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "therapeutic-drug-monitoring",
+              "locales": {
+                "PT": {
+                  "text": "monitorização terapêutica",
+                  "definition": "Medição do nível do remédio no sangue ao longo do tratamento, para ajustar a dose individual e manter o efeito sem toxicidade.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "治疗药物监测",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "zhìliáo yàowù jiāncè",
+                  "usageNote": "Termo de farmacologia; 治疗 significa tratamento e 药物监测 significa monitorar o medicamento.",
+                  "collocations": [
+                    "常规治疗药物监测",
+                    "治疗药物监测服务"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "常规治疗药物监测可指导万古霉素的剂量。",
+                  "answer": "治疗药物监测",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "实验室提供锂的治疗药物监测。",
+                  "answer": "治疗药物监测",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "occupational-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia ocupacional",
+                  "definition": "Tratamento que ajuda a pessoa a recuperar ou aprender atividades do dia a dia, como vestir-se, cozinhar e trabalhar, apesar de doença ou deficiência.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "作业治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "zuòyè zhìliáo",
+                  "usageNote": "Termo de reabilitação; 作业 significa atividade e 治疗 significa tratamento.",
+                  "collocations": [
+                    "接受作业治疗",
+                    "作业治疗评估"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "作业治疗帮助患者重新学会穿衣和做饭。",
+                  "answer": "作业治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "中风后，她开始了作业治疗。",
+                  "answer": "作业治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "speech-therapy",
+              "locales": {
+                "PT": {
+                  "text": "fonoaudiologia",
+                  "definition": "Tratamento de problemas da fala, da voz, da linguagem e da deglutição, feito por fonoaudiólogo, em crianças e adultos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "言语治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yányǔ zhìliáo",
+                  "usageNote": "Termo de reabilitação; 言语 significa fala e 治疗 significa tratamento.",
+                  "collocations": [
+                    "接受言语治疗",
+                    "口吃言语治疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "言语治疗可以改善中风后的吞咽和说话。",
+                  "answer": "言语治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "这个孩子每周做两次言语治疗。",
+                  "answer": "言语治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "radiotherapy",
+              "locales": {
+                "PT": {
+                  "text": "radioterapia",
+                  "definition": "Tratamento que usa radiação de alta energia para destruir células de tumor ou impedir seu crescimento, aplicado em sessões.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "放射治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "fàngshè zhìliáo",
+                  "usageNote": "Termo de oncologia; 放射 significa radiação e 治疗 significa tratamento.",
+                  "collocations": [
+                    "外照射放射治疗",
+                    "术后放射治疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "放射治疗用高能射线破坏肿瘤细胞。",
+                  "answer": "放射治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "手术后，她接受了放射治疗。",
+                  "answer": "放射治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "immunotherapy",
+              "locales": {
+                "PT": {
+                  "text": "imunoterapia",
+                  "definition": "Tratamento que estimula ou reforça o sistema imune para combater doenças, sobretudo câncer, com fármacos como inibidores de checkpoint.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "免疫治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "miǎnyì zhìliáo",
+                  "usageNote": "Termo de oncologia; 免疫 significa imunidade e 治疗 significa tratamento.",
+                  "collocations": [
+                    "接受免疫治疗",
+                    "免疫治疗输注"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "免疫治疗帮助免疫系统攻击癌症。",
+                  "answer": "免疫治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "他对免疫治疗反应良好。",
+                  "answer": "免疫治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "hormone-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia hormonal",
+                  "definition": "Tratamento que repõe ou bloqueia hormônios, usado na menopausa, em alguns cânceres de mama e de próstata e em transição de gênero.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "激素治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "jīsù zhìliáo",
+                  "usageNote": "Termo de endocrinologia; 激素 significa hormônio e 治疗 significa tratamento.",
+                  "collocations": [
+                    "接受激素治疗",
+                    "更年期激素治疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "激素治疗可以缓解更年期症状。",
+                  "answer": "激素治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "激素治疗可以降低复发风险。",
+                  "answer": "激素治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "psychotherapy",
+              "locales": {
+                "PT": {
+                  "text": "psicoterapia",
+                  "definition": "Tratamento de problemas emocionais e mentais por meio de conversas estruturadas com profissional treinado, em sessões regulares.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "心理治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "xīnlǐ zhìliáo",
+                  "usageNote": "Termo de psiquiatria; 心理 significa psicologia e 治疗 significa tratamento.",
+                  "collocations": [
+                    "个体心理治疗",
+                    "团体心理治疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "每周一次的心理治疗帮助他缓解了焦虑。",
+                  "answer": "心理治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "失去亲人后，她开始了心理治疗。",
+                  "answer": "心理治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "oxygen-therapy",
+              "locales": {
+                "PT": {
+                  "text": "oxigenoterapia",
+                  "definition": "Oferta de oxigênio acima do ar ambiente por máscara ou cânula nasal, para tratar baixa saturação no sangue.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "氧疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "yǎngliáo",
+                  "usageNote": "Termo de pneumologia; 氧 significa oxigênio e 疗 significa terapia.",
+                  "collocations": [
+                    "长期氧疗",
+                    "家庭氧疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "氧疗可以提高重症慢阻肺患者的生存率。",
+                  "answer": "氧疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "护士以每分钟两升的流量开始氧疗。",
+                  "answer": "氧疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "infusion-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia de infusão",
+                  "definition": "Administração de remédios ou líquidos pela veia por gotejamento ou bomba, em clínica, hospital ou em casa.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "输液治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "shūyè zhìliáo",
+                  "usageNote": "Termo de enfermagem; 输液 significa infusão e 治疗 significa tratamento.",
+                  "collocations": [
+                    "家庭输液治疗",
+                    "接受输液治疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "输液治疗可以补充水分和电解质。",
+                  "answer": "输液治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "诊所为慢性病提供输液治疗。",
+                  "answer": "输液治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "palliative-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidados paliativos",
+                  "definition": "Cuidado que alivia dor e outros sintomas e apoia paciente e família diante de doença grave, desde o diagnóstico, sem substituir o tratamento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "姑息治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "gūxī zhìliáo",
+                  "usageNote": "Termo de cuidados; 姑息 significa aliviar e 治疗 significa tratamento.",
+                  "collocations": [
+                    "姑息治疗团队",
+                    "姑息治疗会诊"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "早期姑息治疗可以改善舒适度和生活质量。",
+                  "answer": "姑息治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "团队在家中提供姑息治疗。",
+                  "answer": "姑息治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "hospice-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidados de fim de vida",
+                  "definition": "Cuidado voltado ao conforto de quem está nos últimos meses de vida, com apoio à família, em casa ou em instituição especializada.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "临终关怀",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "línzhōng guānhuái",
+                  "usageNote": "Termo de cuidados; 临终 significa fim da vida e 关怀 significa atenção.",
+                  "collocations": [
+                    "居家临终关怀",
+                    "转介临终关怀"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "临终关怀注重生命最后几个月的舒适。",
+                  "answer": "临终关怀",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "家人为父亲选择了临终关怀。",
+                  "answer": "临终关怀",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "wound-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidado de feridas",
+                  "definition": "Conjunto de medidas para limpar, proteger e acompanhar feridas, para evitar infecção e favorecer a cicatrização.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "伤口护理",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "shāngkǒu hùlǐ",
+                  "usageNote": "Termo de enfermagem; 伤口 significa ferida e 护理 significa cuidado de enfermagem.",
+                  "collocations": [
+                    "高级伤口护理",
+                    "伤口护理指导"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "正确的伤口护理可以预防感染并加快愈合。",
+                  "answer": "伤口护理",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "出院前要教会患者伤口护理。",
+                  "answer": "伤口护理",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dressing-change",
+              "locales": {
+                "PT": {
+                  "text": "troca de curativo",
+                  "definition": "Retirada do curativo usado, limpeza da ferida e colocação de curativo novo, em frequência definida pelo tipo de lesão.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "换药",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "huànyào",
+                  "usageNote": "Termo de enfermagem; 换药 significa trocar o curativo da ferida.",
+                  "collocations": [
+                    "无菌换药",
+                    "无痛换药"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "每天换药可以保持伤口清洁。",
+                  "answer": "换药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "护士在无菌条件下进行了换药。",
+                  "answer": "换药",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dialysis",
+              "locales": {
+                "PT": {
+                  "text": "diálise",
+                  "definition": "Tratamento que filtra o sangue, retirando toxinas e excesso de água, quando os rins não funcionam, por máquina ou pelo abdome.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "透析",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "tòuxī",
+                  "usageNote": "Termo de nefrologia; 透析 significa filtrar o sangue por membrana.",
+                  "collocations": [
+                    "腹膜透析",
+                    "透析治疗时间"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "慢性透析替代衰竭肾脏的功能。",
+                  "answer": "透析",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "他每周去三次透析。",
+                  "answer": "透析",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "nursing-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidados de enfermagem",
+                  "definition": "Conjunto de ações da equipe de enfermagem para higiene, conforto, medicação, observação e apoio do paciente.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "护理",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "hùlǐ",
+                  "usageNote": "Termo de enfermagem; 护理 significa cuidado de enfermagem.",
+                  "collocations": [
+                    "专业护理",
+                    "基础护理"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "护理包括洗澡、喂饭和监测。",
+                  "answer": "护理",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "需要全天候的专业护理。",
+                  "answer": "护理",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "home-care",
+              "locales": {
+                "PT": {
+                  "text": "atendimento domiciliar",
+                  "definition": "Cuidado de saúde prestado na casa do paciente por equipe de saúde, em vez de internação, para doenças crônicas, pós-operatório e idosos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "居家护理",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "jūjiā hùlǐ",
+                  "usageNote": "Termo de cuidados; 居家 significa em casa e 护理 significa cuidado.",
+                  "collocations": [
+                    "居家护理团队",
+                    "居家护理访视"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "居家护理让许多患者不必住院。",
+                  "answer": "居家护理",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "医生为出院后安排了居家护理。",
+                  "answer": "居家护理",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "heat-therapy",
+              "locales": {
+                "PT": {
+                  "text": "termoterapia",
+                  "definition": "Uso de calor local, como bolsa quente ou compressa, para relaxar músculos, aliviar dor e aumentar o fluxo de sangue.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "热疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "rèliáo",
+                  "usageNote": "Termo de reabilitação; 热 significa calor e 疗 significa terapia.",
+                  "collocations": [
+                    "局部热疗",
+                    "进行热疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "热疗可以放松紧绷的肌肉。",
+                  "answer": "热疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "急性发炎的关节应避免热疗。",
+                  "answer": "热疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "discharge-plan",
+              "locales": {
+                "PT": {
+                  "text": "plano de alta",
+                  "definition": "Documento que define remédios, cuidados, retornos e sinais de alerta que o paciente deve seguir ao sair do hospital.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "出院计划",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "chūyuàn jìhuà",
+                  "usageNote": "Termo de gestão; 出院 significa alta hospitalar e 计划 significa plano.",
+                  "collocations": [
+                    "书面出院计划",
+                    "制订出院计划"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "清晰的出院计划可以减少再入院。",
+                  "answer": "出院计划",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "团队为家属制订了出院计划。",
+                  "answer": "出院计划",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "follow-up-visit",
+              "locales": {
+                "PT": {
+                  "text": "consulta de retorno",
+                  "definition": "Consulta marcada depois do tratamento ou da alta para ver a evolução, ajustar o tratamento e ler exames.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "随访",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "suífǎng",
+                  "usageNote": "Termo de gestão; 随访 significa acompanhar o paciente depois da alta.",
+                  "collocations": [
+                    "定期随访",
+                    "预约随访"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "两周后已预约随访。",
+                  "answer": "随访",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "错过随访会延误诊断。",
+                  "answer": "随访",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "treatment-adherence",
+              "locales": {
+                "PT": {
+                  "text": "adesão ao tratamento",
+                  "definition": "Grau em que o paciente segue as orientações, como tomar o remédio na dose e no horário certos, ir às consultas e mudar hábitos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "治疗依从性",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "zhìliáo yīcóngxìng",
+                  "usageNote": "Termo de gestão; 治疗 significa tratamento e 依从性 significa adesão.",
+                  "collocations": [
+                    "提高治疗依从性",
+                    "治疗依从性差"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "治疗依从性差会导致许多复发。",
+                  "answer": "治疗依从性",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "提醒可以提高治疗依从性。",
+                  "answer": "治疗依从性",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "massage-therapy",
+              "locales": {
+                "PT": {
+                  "text": "massoterapia",
+                  "definition": "Tratamento por manipulação manual de músculos e tecidos moles para aliviar dor, tensão e estresse.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "按摩治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "ànmó zhìliáo",
+                  "usageNote": "Termo de reabilitação; 按摩 significa massagem e 治疗 significa tratamento.",
+                  "collocations": [
+                    "接受按摩治疗",
+                    "一次按摩治疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "按摩治疗可以缓解背痛。",
+                  "answer": "按摩治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "她尝试用按摩治疗缓解紧张性头痛。",
+                  "answer": "按摩治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "acupuncture",
+              "locales": {
+                "PT": {
+                  "text": "acupuntura",
+                  "definition": "Técnica da medicina tradicional chinesa que insere agulhas finas em pontos do corpo, usada para dor e náusea.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "针灸",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "zhēnjiǔ",
+                  "usageNote": "Termo de medicina complementar; 针灸 junta agulha e moxa.",
+                  "collocations": [
+                    "接受针灸",
+                    "针灸穴位"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "一些患者用针灸治疗慢性疼痛。",
+                  "answer": "针灸",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "诊所进行针灸时使用无菌一次性针。",
+                  "answer": "针灸",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "compression-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia de compressão",
+                  "definition": "Uso de meias, ataduras ou aparelhos que apertam a perna de forma graduada, para melhorar o retorno do sangue e reduzir o inchaço.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "加压治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "jiāyā zhìliáo",
+                  "usageNote": "Termo de angiologia; 加压 significa comprimir e 治疗 significa tratamento.",
+                  "collocations": [
+                    "梯度加压治疗",
+                    "加压治疗绷带"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "加压治疗有助于静脉性溃疡愈合。",
+                  "answer": "加压治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "开始加压治疗前要检查血液循环。",
+                  "answer": "加压治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "respiratory-therapy",
+              "locales": {
+                "PT": {
+                  "text": "fisioterapia respiratória",
+                  "definition": "Conjunto de exercícios, técnicas de respiração e aparelhos para limpar as vias aéreas e melhorar a função pulmonar.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "呼吸治疗",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "hūxī zhìliáo",
+                  "usageNote": "Termo de pneumologia; 呼吸 significa respiração e 治疗 significa tratamento.",
+                  "collocations": [
+                    "进行呼吸治疗",
+                    "胸部呼吸治疗"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "呼吸治疗有助于清除肺部痰液。",
+                  "answer": "呼吸治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "呼吸治疗教患者更有效地呼吸。",
+                  "answer": "呼吸治疗",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "gait-training",
+              "locales": {
+                "PT": {
+                  "text": "treino de marcha",
+                  "definition": "Exercícios guiados para reaprender ou melhorar o modo de andar, com apoio de barras, esteira ou andador, após lesão ou doença.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "步态训练",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "bùtài xùnliàn",
+                  "usageNote": "Termo de reabilitação; 步态 significa modo de andar e 训练 significa treino.",
+                  "collocations": [
+                    "监督下步态训练",
+                    "开始步态训练"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "步态训练帮助中风后患者重新行走。",
+                  "answer": "步态训练",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "治疗师借助助行器开始了步态训练。",
+                  "answer": "步态训练",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "cognitive-behavioral-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia cognitivo-comportamental",
+                  "definition": "Psicoterapia estruturada e de curta duração que ensina a identificar e mudar pensamentos e comportamentos que mantêm o sofrimento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ZH": {
+                  "text": "认知行为疗法",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "ipa": "rènzhī xíngwéi liáofǎ",
+                  "usageNote": "Termo de psiquiatria; 认知 significa cognição e 行为疗法 significa terapia do comportamento.",
+                  "collocations": [
+                    "接受认知行为疗法",
+                    "失眠认知行为疗法"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ZH",
+                  "sentence": "认知行为疗法可以减少惊恐发作。",
+                  "answer": "认知行为疗法",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ZH",
+                  "sentence": "她完成了十二次认知行为疗法。",
+                  "answer": "认知行为疗法",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            }
+          ],
+          "levels": [
+            {
+              "title": "Primeiros termos",
+              "terms": [
+                "prescription",
+                "dosage",
+                "side-effect"
+              ]
+            },
+            {
+              "title": "Termos essenciais",
+              "terms": [
+                "chemotherapy",
+                "physiotherapy",
+                "rehabilitation"
+              ]
+            },
+            {
+              "title": "Tipos de medicamento",
+              "terms": [
+                "generic-drug",
+                "brand-name-drug",
+                "over-the-counter-drug",
+                "controlled-substance"
+              ]
+            },
+            {
+              "title": "Composição e forma do medicamento",
+              "terms": [
+                "active-ingredient",
+                "excipient",
+                "drug-formulation",
+                "dosage-form"
+              ]
+            },
+            {
+              "title": "Vias de administração",
+              "terms": [
+                "route-of-administration",
+                "oral-administration",
+                "sublingual-administration",
+                "topical-administration"
+              ]
+            },
+            {
+              "title": "Outras vias de administração",
+              "terms": [
+                "rectal-administration",
+                "ophthalmic-administration",
+                "inhalation-therapy",
+                "transdermal-patch"
+              ]
+            },
+            {
+              "title": "Doses e prescrição",
+              "terms": [
+                "loading-dose",
+                "maintenance-dose",
+                "maximum-daily-dose"
+              ]
+            },
+            {
+              "title": "Receita e adesão ao tratamento",
+              "terms": [
+                "refill",
+                "prescription-validity",
+                "medication-adherence"
+              ]
+            },
+            {
+              "title": "Interações e segurança do remédio",
+              "terms": [
+                "drug-interaction",
+                "relative-contraindication",
+                "adverse-drug-reaction"
+              ]
+            },
+            {
+              "title": "Remédios para dor e febre",
+              "terms": [
+                "analgesic",
+                "nonsteroidal-anti-inflammatory-drug",
+                "opioid",
+                "antipyretic"
+              ]
+            },
+            {
+              "title": "Antibióticos e antitrombóticos",
+              "terms": [
+                "macrolide",
+                "anticoagulant",
+                "antiplatelet",
+                "fibrate"
+              ]
+            },
+            {
+              "title": "Remédios cardiovasculares",
+              "terms": [
+                "antihypertensive",
+                "diuretic",
+                "beta-blocker",
+                "ace-inhibitor"
+              ]
+            },
+            {
+              "title": "Aparelho digestivo e respiratório",
+              "terms": [
+                "h2-blocker",
+                "antispasmodic",
+                "antitussive",
+                "expectorant"
+              ]
+            },
+            {
+              "title": "Remédios para saúde mental",
+              "terms": [
+                "antidepressant",
+                "anxiolytic",
+                "antipsychotic"
+              ]
+            },
+            {
+              "title": "Imunomoduladores e hormônios",
+              "terms": [
+                "corticosteroid",
+                "immunosuppressant",
+                "insulin-therapy"
+              ]
+            },
+            {
+              "title": "Vasodilatador, relaxante e sedativo",
+              "terms": [
+                "vasodilator",
+                "muscle-relaxant",
+                "sedative"
+              ]
+            },
+            {
+              "title": "O caminho do remédio no corpo",
+              "terms": [
+                "absorption",
+                "bioavailability",
+                "half-life",
+                "drug-metabolism"
+              ]
+            },
+            {
+              "title": "Eliminação e níveis no sangue",
+              "terms": [
+                "drug-excretion",
+                "therapeutic-window",
+                "serum-drug-level",
+                "steady-state"
+              ]
+            },
+            {
+              "title": "Tolerância, dependência e intoxicação",
+              "terms": [
+                "drug-tolerance",
+                "dependence",
+                "withdrawal-syndrome",
+                "overdose"
+              ]
+            },
+            {
+              "title": "Antídotos e tratamento da intoxicação",
+              "terms": [
+                "antidote",
+                "activated-charcoal",
+                "naloxone",
+                "flumazenil"
+              ]
+            },
+            {
+              "title": "Revisão de remédios no cuidado contínuo",
+              "terms": [
+                "polypharmacy",
+                "medication-review",
+                "deprescribing"
+              ]
+            },
+            {
+              "title": "Ajuste de dose e toxicidade de órgãos",
+              "terms": [
+                "renal-dose-adjustment",
+                "hepatotoxicity",
+                "nephrotoxicity"
+              ]
+            },
+            {
+              "title": "Uso especial de medicamentos",
+              "terms": [
+                "teratogenic-drug",
+                "off-label-use",
+                "therapeutic-drug-monitoring"
+              ]
+            },
+            {
+              "title": "Terapias especializadas",
+              "terms": [
+                "occupational-therapy",
+                "speech-therapy",
+                "radiotherapy",
+                "immunotherapy"
+              ]
+            },
+            {
+              "title": "Terapias hormonal, mental e de suporte",
+              "terms": [
+                "hormone-therapy",
+                "psychotherapy",
+                "oxygen-therapy",
+                "infusion-therapy"
+              ]
+            },
+            {
+              "title": "Cuidados paliativos e curativos",
+              "terms": [
+                "palliative-care",
+                "hospice-care",
+                "wound-care",
+                "dressing-change"
+              ]
+            },
+            {
+              "title": "Suporte de órgãos e cuidados diários",
+              "terms": [
+                "dialysis",
+                "nursing-care",
+                "home-care",
+                "heat-therapy"
+              ]
+            },
+            {
+              "title": "Alta e seguimento",
+              "terms": [
+                "discharge-plan",
+                "follow-up-visit",
+                "treatment-adherence"
+              ]
+            },
+            {
+              "title": "Terapias físicas e complementares",
+              "terms": [
+                "massage-therapy",
+                "acupuncture",
+                "compression-therapy"
+              ]
+            },
+            {
+              "title": "Terapias respiratória, motora e cognitiva",
+              "terms": [
+                "respiratory-therapy",
+                "gait-training",
+                "cognitive-behavioral-therapy"
+              ]
             }
           ]
         }

@@ -58988,6 +58988,3964 @@
                 }
               ],
               "segments": {}
+            },
+            {
+              "slug": "generic-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento genérico",
+                  "definition": "Remédio com o mesmo princípio ativo, dose e efeito do original de marca, mas vendido sem o nome comercial e geralmente mais barato.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "medicamento genérico",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Passa por teste de equivalência; no Brasil a caixa traz a letra G.",
+                  "collocations": [
+                    "medicamento genérico aprobado",
+                    "sustitución por medicamento genérico"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un medicamento genérico cuesta menos que el original.",
+                  "answer": "medicamento genérico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El farmacéutico ofreció un medicamento genérico.",
+                  "answer": "medicamento genérico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "brand-name-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento de referência",
+                  "definition": "Remédio original, criado e patenteado pela indústria, vendido com um nome comercial, que serve de base para os genéricos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "medicamento de marca",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "No Brasil, chama-se medicamento de referência; a patente vence depois.",
+                  "collocations": [
+                    "medicamento de marca original",
+                    "medicamento de marca patentado"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "El medicamento de marca fue sustituido por un genérico.",
+                  "answer": "medicamento de marca",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Un medicamento de marca tiene el mismo principio activo.",
+                  "answer": "medicamento de marca",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "over-the-counter-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento isento de prescrição",
+                  "definition": "Remédio que pode ser comprado sem receita médica, como analgésicos e antitérmicos comuns, usado para sintomas leves.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "medicamento de venta libre",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Isento de receita não significa isento de risco; leia a bula.",
+                  "collocations": [
+                    "medicamento de venta libre habitual",
+                    "prospecto del medicamento de venta libre"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "El ibuprofeno es un medicamento de venta libre.",
+                  "answer": "medicamento de venta libre",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Incluso un medicamento de venta libre puede causar daño.",
+                  "answer": "medicamento de venta libre",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "controlled-substance",
+              "locales": {
+                "PT": {
+                  "text": "substância controlada",
+                  "definition": "Remédio ou droga cuja produção, venda e uso são regulados por lei, por risco de abuso e dependência, como morfina e benzodiazepínicos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "sustancia controlada",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Exige receita especial retida na farmácia; registre a quantidade.",
+                  "collocations": [
+                    "sustancia controlada de lista",
+                    "registro de sustancias controladas"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La morfina es una sustancia controlada.",
+                  "answer": "sustancia controlada",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Una sustancia controlada necesita una receta especial.",
+                  "answer": "sustancia controlada",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "active-ingredient",
+              "locales": {
+                "PT": {
+                  "text": "princípio ativo",
+                  "definition": "Substância do remédio responsável pelo efeito terapêutico, como o paracetamol na tabuleta de paracetamol.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "principio activo",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "O nome aparece na bula; dois remédios iguais juntos podem dar superdose.",
+                  "collocations": [
+                    "principio activo principal",
+                    "contenido de principio activo"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "El principio activo de este comprimido es el paracetamol.",
+                  "answer": "principio activo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Compruebe el principio activo para evitar dosis dobles.",
+                  "answer": "principio activo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "excipient",
+              "locales": {
+                "PT": {
+                  "text": "excipiente",
+                  "definition": "Substância sem efeito terapêutico que dá forma, sabor, volume ou estabilidade ao remédio, como lactose, amido e corantes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "excipiente",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Pode causar reação em quem tem intolerância à lactose; confira a bula.",
+                  "collocations": [
+                    "excipiente común",
+                    "excipiente inactivo"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La lactosa es un excipiente en muchos comprimidos.",
+                  "answer": "excipiente",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Un excipiente puede provocar una alergia.",
+                  "answer": "excipiente",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-formulation",
+              "locales": {
+                "PT": {
+                  "text": "formulação do medicamento",
+                  "definition": "Combinação do princípio ativo com outras substâncias, em uma forma estável e segura, que define como o remédio é liberado no corpo.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "formulación del fármaco",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Liberação prolongada permite menos doses; não triture comprimidos de liberação lenta.",
+                  "collocations": [
+                    "formulación del fármaco de liberación prolongada",
+                    "formulación del fármaco pediátrica"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Una nueva formulación del fármaco prolonga el efecto.",
+                  "answer": "formulación del fármaco",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La formulación del fármaco cambia la rapidez de acción.",
+                  "answer": "formulación del fármaco",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dosage-form",
+              "locales": {
+                "PT": {
+                  "text": "forma farmacêutica",
+                  "definition": "Formato físico em que o remédio é apresentado, como comprimido, cápsula, xarope, pomada, supositório ou injeção.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "forma farmacéutica",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Escolha conforme idade e capacidade de engolir; líquidos para crianças.",
+                  "collocations": [
+                    "forma farmacéutica sólida",
+                    "forma farmacéutica líquida"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Los comprimidos son la forma farmacéutica más común.",
+                  "answer": "forma farmacéutica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Elija una forma farmacéutica líquida para los niños.",
+                  "answer": "forma farmacéutica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "route-of-administration",
+              "locales": {
+                "PT": {
+                  "text": "via de administração",
+                  "definition": "Caminho pelo qual o remédio entra no corpo, como boca, veia, músculo, pele ou pulmão, que define a rapidez e a força do efeito.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "vía de administración",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Cada via tem vantagens; escreva sempre a via na prescrição.",
+                  "collocations": [
+                    "vía de administración oral",
+                    "vía de administración elegida"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La vía de administración influye en la rapidez de acción del fármaco.",
+                  "answer": "vía de administración",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Indique la vía de administración en la orden.",
+                  "answer": "vía de administración",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "oral-administration",
+              "locales": {
+                "PT": {
+                  "text": "via oral",
+                  "definition": "Uso do remédio pela boca, engolido ou mastigado, que é a via mais simples e comum, mas sofre o efeito do estômago e do fígado.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "vía oral",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Alguns remédios exigem jejum e outros comida; veja se consegue engolir.",
+                  "collocations": [
+                    "vía oral con comida",
+                    "vía oral al acostarse"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La vía más común es la vía oral.",
+                  "answer": "vía oral",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Tomarlo por vía oral con comida reduce las náuseas.",
+                  "answer": "vía oral",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "sublingual-administration",
+              "locales": {
+                "PT": {
+                  "text": "via sublingual",
+                  "definition": "Uso do remédio colocado sob a língua, onde se dissolve e passa direto ao sangue, sem passar pelo fígado, agindo rápido.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "vía sublingual",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Não engolir nem mastigar; espere o comprimido derreter sem beber.",
+                  "collocations": [
+                    "vía sublingual de nitroglicerina",
+                    "ruta de vía sublingual"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La nitroglicerina se da por vía sublingual.",
+                  "answer": "vía sublingual",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La vía sublingual rápida evita el hígado.",
+                  "answer": "vía sublingual",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "topical-administration",
+              "locales": {
+                "PT": {
+                  "text": "via tópica",
+                  "definition": "Uso do remédio aplicado na superfície da pele ou mucosa, como cremes, pomadas e colírios, para efeito local.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "vía tópica",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Lave as mãos antes e depois; evite pele ferida, salvo orientação.",
+                  "collocations": [
+                    "vía tópica en la piel",
+                    "zona de vía tópica"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La mayoría de las cremas usan la vía tópica.",
+                  "answer": "vía tópica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La vía tópica segura requiere piel limpia.",
+                  "answer": "vía tópica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "rectal-administration",
+              "locales": {
+                "PT": {
+                  "text": "via retal",
+                  "definition": "Uso do remédio pelo ânus, como supositórios e enemas, útil quando o paciente vomita, não engole ou está inconsciente.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "vía rectal",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "A absorção pode ser irregular; explique com respeito e privacidade.",
+                  "collocations": [
+                    "vía rectal de paracetamol",
+                    "ruta de vía rectal"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Los médicos eligieron la vía rectal para el niño.",
+                  "answer": "vía rectal",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Use la vía rectal cuando el paciente vomita.",
+                  "answer": "vía rectal",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "ophthalmic-administration",
+              "locales": {
+                "PT": {
+                  "text": "via oftálmica",
+                  "definition": "Uso do remédio direto nos olhos, em colírio ou pomada, para tratar infecções, glaucoma ou olho seco.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "vía oftálmica",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Puxe a pálpebra inferior e pingue sem encostar o frasco.",
+                  "collocations": [
+                    "técnica de vía oftálmica",
+                    "vía oftálmica de gotas"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La vía oftálmica correcta exige manos limpias.",
+                  "answer": "vía oftálmica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Espere cinco minutos entre gotas con la vía oftálmica.",
+                  "answer": "vía oftálmica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "inhalation-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia inalatória",
+                  "definition": "Tratamento em que o remédio é respirado, em forma de aerossol ou pó, direto nos pulmões, usado em asma e DPOC.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "terapia inhalada",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Age rápido e com menos efeitos no corpo; ensine a técnica.",
+                  "collocations": [
+                    "dispositivo de terapia inhalada",
+                    "técnica de terapia inhalada"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La terapia inhalada diaria lleva el fármaco a los pulmones.",
+                  "answer": "terapia inhalada",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El niño usa terapia inhalada con una cámara espaciadora.",
+                  "answer": "terapia inhalada",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "transdermal-patch",
+              "locales": {
+                "PT": {
+                  "text": "adesivo transdérmico",
+                  "definition": "Adesivo que libera o remédio devagar através da pele para a corrente sanguínea, como o de nicotina, fentanil ou hormônios.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "parche transdérmico",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Troque o local a cada aplicação; descarte dobrado, longe de crianças.",
+                  "collocations": [
+                    "parche transdérmico de nicotina",
+                    "parche transdérmico de fentanilo"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un parche transdérmico libera el fármaco lentamente.",
+                  "answer": "parche transdérmico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Cambie el parche transdérmico cada tres días.",
+                  "answer": "parche transdérmico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "loading-dose",
+              "locales": {
+                "PT": {
+                  "text": "dose de ataque",
+                  "definition": "Primeira dose, maior que as seguintes, dada para atingir rapidamente o nível desejado do remédio no sangue.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "dosis de carga",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Usada em remédios de ação lenta; depois cai para a dose de manutenção.",
+                  "collocations": [
+                    "dosis de carga intravenosa",
+                    "dosis de carga de antibiótico"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Una dosis de carga alcanza niveles terapéuticos rápidamente.",
+                  "answer": "dosis de carga",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "A la dosis de carga le siguió una dosis menor.",
+                  "answer": "dosis de carga",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "maintenance-dose",
+              "locales": {
+                "PT": {
+                  "text": "dose de manutenção",
+                  "definition": "Dose menor dada de forma regular, depois da dose inicial, para manter o nível do remédio no sangue dentro da faixa de tratamento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "dosis de mantenimiento",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Ajusta-se por peso, rim e fígado; não suspenda sem orientação.",
+                  "collocations": [
+                    "dosis de mantenimiento diaria",
+                    "dosis de mantenimiento reducida"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La dosis de mantenimiento mantiene estable el nivel.",
+                  "answer": "dosis de mantenimiento",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Una dosis de mantenimiento menor sigue a la primera dosis.",
+                  "answer": "dosis de mantenimiento",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "maximum-daily-dose",
+              "locales": {
+                "PT": {
+                  "text": "dose máxima diária",
+                  "definition": "Maior quantidade de um remédio que se pode tomar em 24 horas com segurança, acima da qual cresce o risco de toxicidade.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "dosis máxima diaria",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Em crianças, calcula-se por peso; some todos os produtos iguais.",
+                  "collocations": [
+                    "dosis máxima diaria en adultos",
+                    "dosis máxima diaria pediátrica"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "No supere la dosis máxima diaria.",
+                  "answer": "dosis máxima diaria",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La dosis máxima diaria de paracetamol es de cuatro gramos.",
+                  "answer": "dosis máxima diaria",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "refill",
+              "locales": {
+                "PT": {
+                  "text": "repetição de receita",
+                  "definition": "Nova liberação do mesmo remédio sem nova consulta, permitida pela receita original dentro de um prazo, para doenças crônicas.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "repetición de receta",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Útil em doenças crônicas; não vale para controlados.",
+                  "collocations": [
+                    "repetición de receta automática",
+                    "solicitud de repetición de receta"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La receta permite una repetición de receta.",
+                  "answer": "repetición de receta",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La farmacia solicitó una repetición de receta.",
+                  "answer": "repetición de receta",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "prescription-validity",
+              "locales": {
+                "PT": {
+                  "text": "validade da receita",
+                  "definition": "Prazo em que a receita pode ser usada para comprar o remédio, que varia com o tipo de medicamento e o país.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "validez de la receta",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Antibióticos têm prazo curto e contínuos podem ter até 6 meses.",
+                  "collocations": [
+                    "período de validez de la receta",
+                    "validez de la receta ampliada"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La validez de la receta es de treinta días.",
+                  "answer": "validez de la receta",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Compruebe la validez de la receta antes de dispensar.",
+                  "answer": "validez de la receta",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "medication-adherence",
+              "locales": {
+                "PT": {
+                  "text": "adesão ao tratamento",
+                  "definition": "Medida em que o paciente toma os remédios como prescrito, na dose, no horário e pelo tempo certo, essencial para o sucesso do tratamento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "adherencia al tratamiento",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Esquecer doses e parar cedo são as causas mais comuns.",
+                  "collocations": [
+                    "mala adherencia al tratamiento",
+                    "mejorar la adherencia al tratamiento"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La mala adherencia al tratamiento causa recaídas.",
+                  "answer": "adherencia al tratamiento",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Los recordatorios mejoran la adherencia al tratamiento.",
+                  "answer": "adherencia al tratamiento",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-interaction",
+              "locales": {
+                "PT": {
+                  "text": "interação medicamentosa",
+                  "definition": "Mudança no efeito de um remédio causada por outro remédio, alimento ou bebida, que pode aumentar ou reduzir o efeito ou causar toxicidade.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "interacción farmacológica",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Exemplos: varfarina com antibióticos; revise a lista completa de remédios.",
+                  "collocations": [
+                    "interacción farmacológica peligrosa",
+                    "revisión de interacción farmacológica"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Se encontró una interacción farmacológica peligrosa.",
+                  "answer": "interacción farmacológica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El alcohol provoca una interacción farmacológica con muchos fármacos.",
+                  "answer": "interacción farmacológica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "relative-contraindication",
+              "locales": {
+                "PT": {
+                  "text": "contraindicação relativa",
+                  "definition": "Situação em que o remédio normalmente não é indicado, mas pode ser usado com cuidado quando o benefício supera o risco.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "contraindicación relativa",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Diferente da absoluta, que proíbe o uso; exige monitoramento.",
+                  "collocations": [
+                    "contraindicación relativa a la cirugía",
+                    "contraindicación relativa al fármaco"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "El embarazo es una contraindicación relativa para este fármaco.",
+                  "answer": "contraindicación relativa",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Una contraindicación relativa permite su uso con precaución.",
+                  "answer": "contraindicación relativa",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "adverse-drug-reaction",
+              "locales": {
+                "PT": {
+                  "text": "reação adversa a medicamento",
+                  "definition": "Efeito nocivo e não intencional de um remédio usado na dose normal, desde um enjoo leve até problemas graves no fígado ou pele.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "reacción adversa a medicamentos",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Notifique à farmacovigilância; anote remédio, dose, data e reação.",
+                  "collocations": [
+                    "reacción adversa a medicamentos grave",
+                    "reacción adversa a medicamentos sospechada"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Se notificó una reacción adversa a medicamentos grave.",
+                  "answer": "reacción adversa a medicamentos",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Comunique cada reacción adversa a medicamentos al sistema de farmacovigilancia.",
+                  "answer": "reacción adversa a medicamentos",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "analgesic",
+              "locales": {
+                "PT": {
+                  "text": "analgésico",
+                  "definition": "Remédio que alivia a dor sem tirar a consciência, como paracetamol, dipirona e anti-inflamatórios.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "analgésico",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Use a escada analgésica: comece pelos simples e suba conforme a dor.",
+                  "collocations": [
+                    "analgésico simple",
+                    "analgésico oral"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un analgésico simple alivió el dolor.",
+                  "answer": "analgésico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Administre un analgésico antes del procedimiento.",
+                  "answer": "analgésico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "nonsteroidal-anti-inflammatory-drug",
+              "locales": {
+                "PT": {
+                  "text": "anti-inflamatório não esteroide",
+                  "definition": "Remédio que reduz dor, febre e inflamação sem ser corticoide, como ibuprofeno, diclofenaco e naproxeno, também chamado AINE.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "antiinflamatorio no esteroideo",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Pode causar úlcera, sangramento e dano ao rim; evite em dengue.",
+                  "collocations": [
+                    "antiinflamatorio no esteroideo oral",
+                    "antiinflamatorio no esteroideo tópico"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un antiinflamatorio no esteroideo puede irritar el estómago.",
+                  "answer": "antiinflamatorio no esteroideo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Evite un antiinflamatorio no esteroideo en la enfermedad renal.",
+                  "answer": "antiinflamatorio no esteroideo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "opioid",
+              "locales": {
+                "PT": {
+                  "text": "opioide",
+                  "definition": "Remédio forte para dor intensa, derivado ou parecido com a morfina, que age no sistema nervoso, mas causa sono, constipação e dependência.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "opioide",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Exemplos: morfina, tramadol e codeína; prescreva laxante junto.",
+                  "collocations": [
+                    "opioide potente",
+                    "sobredosis de opioide"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Se recetó un opioide para el dolor intenso.",
+                  "answer": "opioide",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El uso prolongado de un opioide causa dependencia.",
+                  "answer": "opioide",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antipyretic",
+              "locales": {
+                "PT": {
+                  "text": "antitérmico",
+                  "definition": "Remédio que baixa a febre, como paracetamol, dipirona e ibuprofeno.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "antipirético",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Não trate só pelo número da febre; trate o desconforto e confira o peso.",
+                  "collocations": [
+                    "antipirético oral",
+                    "dosis de antipirético"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un antipirético bajó la fiebre.",
+                  "answer": "antipirético",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El paracetamol es un antipirético común.",
+                  "answer": "antipirético",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "macrolide",
+              "locales": {
+                "PT": {
+                  "text": "macrolídeo",
+                  "definition": "Classe de antibióticos, como azitromicina e claritromicina, que bloqueia a produção de proteínas da bactéria, usada em infecções respiratórias.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "macrólido",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Alternativa em alérgicos à penicilina; pode alterar o ritmo do coração.",
+                  "collocations": [
+                    "macrólido oral",
+                    "resistencia a macrólidos"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Se administró un macrólido por la neumonía atípica.",
+                  "answer": "macrólido",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El macrólido se tomó durante cinco días.",
+                  "answer": "macrólido",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "anticoagulant",
+              "locales": {
+                "PT": {
+                  "text": "anticoagulante",
+                  "definition": "Remédio que torna o sangue menos propenso a coagular, usado contra trombose e AVC, como varfarina, heparina e rivaroxabana.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "anticoagulante",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "A varfarina exige INR; avise sempre antes de cirurgias.",
+                  "collocations": [
+                    "anticoagulante oral",
+                    "tratamiento anticoagulante"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un anticoagulante previene la formación de coágulos.",
+                  "answer": "anticoagulante",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Vigile el sangrado cuando use un anticoagulante.",
+                  "answer": "anticoagulante",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antiplatelet",
+              "locales": {
+                "PT": {
+                  "text": "antiagregante plaquetário",
+                  "definition": "Remédio que impede as plaquetas de grudarem umas nas outras, como aspirina e clopidogrel, usado após infarto e colocação de stent.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "antiagregante plaquetario",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Previne trombose nas artérias; não suspenda sem falar com o cardiologista.",
+                  "collocations": [
+                    "antiagregante plaquetario doble",
+                    "tratamiento antiagregante plaquetario"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Se inició un antiagregante plaquetario tras el stent.",
+                  "answer": "antiagregante plaquetario",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La aspirina es un antiagregante plaquetario común.",
+                  "answer": "antiagregante plaquetario",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "fibrate",
+              "locales": {
+                "PT": {
+                  "text": "fibrato",
+                  "definition": "Remédio que reduz os triglicerídeos e, em menor grau, aumenta o HDL, como fenofibrato e genfibrozila.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "fibrato",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Combinado com estatina, aumenta o risco de dor muscular.",
+                  "collocations": [
+                    "tratamiento con fibrato",
+                    "fibrato y estatina"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un fibrato reduce los triglicéridos.",
+                  "answer": "fibrato",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Se añadió el fibrato a la dieta.",
+                  "answer": "fibrato",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antihypertensive",
+              "locales": {
+                "PT": {
+                  "text": "anti-hipertensivo",
+                  "definition": "Remédio que baixa a pressão arterial, de várias classes, como diuréticos, betabloqueadores e inibidores da ECA.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "antihipertensivo",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Tratamento contínuo, mesmo sem sintomas; leve o registro da pressão.",
+                  "collocations": [
+                    "antihipertensivo oral",
+                    "antihipertensivo combinado"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Se añadió un antihipertensivo para bajar la presión.",
+                  "answer": "antihipertensivo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Tome el antihipertensivo a la misma hora cada día.",
+                  "answer": "antihipertensivo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "diuretic",
+              "locales": {
+                "PT": {
+                  "text": "diurético",
+                  "definition": "Remédio que faz os rins eliminarem mais água e sal pela urina, usado em hipertensão, insuficiência cardíaca e inchaço.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "diurético",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Pese o paciente todo dia e controle o potássio; evite à noite.",
+                  "collocations": [
+                    "diurético de asa",
+                    "diurético tiazídico"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un diurético redujo la hinchazón de las piernas.",
+                  "answer": "diurético",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Un diurético potente puede bajar el potasio.",
+                  "answer": "diurético",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "beta-blocker",
+              "locales": {
+                "PT": {
+                  "text": "betabloqueador",
+                  "definition": "Remédio que reduz a frequência e a força do coração ao bloquear os receptores beta, usado em hipertensão, arritmia e angina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "betabloqueante",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Termina em -olol; pode piorar a asma e esconder sinais de hipoglicemia.",
+                  "collocations": [
+                    "betabloqueante cardioselectivo",
+                    "betabloqueante oral"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un betabloqueante reduce la frecuencia cardíaca.",
+                  "answer": "betabloqueante",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "No suspenda un betabloqueante de forma brusca.",
+                  "answer": "betabloqueante",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "ace-inhibitor",
+              "locales": {
+                "PT": {
+                  "text": "inibidor da ECA",
+                  "definition": "Remédio que bloqueia a enzima conversora de angiotensina, baixa a pressão e protege coração e rins, como enalapril e captopril.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "inhibidor de la ECA",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Termina em -pril; tosse seca é comum; contraindicado na gravidez.",
+                  "collocations": [
+                    "tratamiento con inhibidor de la ECA",
+                    "tos por inhibidor de la ECA"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un inhibidor de la ECA puede causar tos seca.",
+                  "answer": "inhibidor de la ECA",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El inhibidor de la ECA protege los riñones en la diabetes.",
+                  "answer": "inhibidor de la ECA",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "h2-blocker",
+              "locales": {
+                "PT": {
+                  "text": "bloqueador H2",
+                  "definition": "Remédio que reduz a produção de ácido no estômago ao bloquear os receptores H2, como ranitidina e famotidina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "antagonista H2",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Mais fraco que os inibidores de bomba, mas age rápido; usado para azia.",
+                  "collocations": [
+                    "antagonista H2 oral",
+                    "dosis de antagonista H2"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un antagonista H2 reduce el ácido gástrico.",
+                  "answer": "antagonista H2",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El antagonista H2 se tomó al acostarse.",
+                  "answer": "antagonista H2",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antispasmodic",
+              "locales": {
+                "PT": {
+                  "text": "antiespasmódico",
+                  "definition": "Remédio que alivia cólicas e espasmos de músculos lisos do intestino, da bexiga e das vias biliares, como a hioscina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "antiespasmódico",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Pode causar boca seca e visão turva; evite em glaucoma.",
+                  "collocations": [
+                    "antiespasmódico oral",
+                    "comprimido antiespasmódico"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un antiespasmódico alivió los cólicos.",
+                  "answer": "antiespasmódico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Tome el antiespasmódico antes de las comidas.",
+                  "answer": "antiespasmódico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antitussive",
+              "locales": {
+                "PT": {
+                  "text": "antitussígeno",
+                  "definition": "Remédio que suprime a tosse seca, como codeína e dextrometorfano, agindo no centro da tosse no cérebro.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "antitusivo",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "No use na tosse com catarro, que ajuda a limpar os pulmões.",
+                  "collocations": [
+                    "antitusivo oral",
+                    "jarabe antitusivo"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un antitusivo suprime la tos seca.",
+                  "answer": "antitusivo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Evite un antitusivo cuando la tos es productiva.",
+                  "answer": "antitusivo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "expectorant",
+              "locales": {
+                "PT": {
+                  "text": "expectorante",
+                  "definition": "Remédio que torna o catarro mais fluido para ser eliminado com mais facilidade, como a guaifenesina e a acetilcisteína.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "expectorante",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Beber bastante água potencializa o efeito; a eficácia é discutida.",
+                  "collocations": [
+                    "expectorante oral",
+                    "jarabe expectorante"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un expectorante fluidifica la mucosidad.",
+                  "answer": "expectorante",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Un expectorante suave ayuda a despejar el pecho.",
+                  "answer": "expectorante",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antidepressant",
+              "locales": {
+                "PT": {
+                  "text": "antidepressivo",
+                  "definition": "Remédio que trata depressão e também ansiedade e dor crônica, atuando em neurotransmissores como serotonina e noradrenalina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "antidepresivo",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Leva de 2 a 4 semanas para agir; pare só com orientação.",
+                  "collocations": [
+                    "antidepresivo selectivo de serotonina",
+                    "dosis de antidepresivo"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un antidepresivo tarda semanas en actuar.",
+                  "answer": "antidepresivo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "No suspenda un antidepresivo de forma brusca.",
+                  "answer": "antidepresivo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "anxiolytic",
+              "locales": {
+                "PT": {
+                  "text": "ansiolítico",
+                  "definition": "Remédio que reduz a ansiedade e a tensão, como os benzodiazepínicos, de ação rápida, e os não benzodiazepínicos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "ansiolítico",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Benzodiazepínicos causam sono, quedas e dependência; use por pouco tempo.",
+                  "collocations": [
+                    "ansiolítico de acción corta",
+                    "receta de ansiolítico"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Se recetó un ansiolítico por las crisis de pánico.",
+                  "answer": "ansiolítico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Un ciclo corto de ansiolítico reduce la ansiedad.",
+                  "answer": "ansiolítico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antipsychotic",
+              "locales": {
+                "PT": {
+                  "text": "antipsicótico",
+                  "definition": "Remédio que controla delírios, alucinações e agitação em esquizofrenia, mania e outras doenças, bloqueando receptores de dopamina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "antipsicótico",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Os atípicos engordam e alteram glicose e colesterol; há injeção prolongada.",
+                  "collocations": [
+                    "antipsicótico atípico",
+                    "antipsicótico de acción prolongada"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un antipsicótico controla las alucinaciones.",
+                  "answer": "antipsicótico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Controle el peso con un antipsicótico.",
+                  "answer": "antipsicótico",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "corticosteroid",
+              "locales": {
+                "PT": {
+                  "text": "corticoide",
+                  "definition": "Remédio parecido com o cortisol, hormônio da adrenal, que reduz inflamação e imunidade, usado em asma, alergias e doenças autoimunes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "corticoide",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Exemplos: prednisona e dexametasona; reduza aos poucos no uso longo.",
+                  "collocations": [
+                    "corticoide oral",
+                    "corticoide inhalado"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un corticoide reduce la inflamación rápidamente.",
+                  "answer": "corticoide",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El uso prolongado de un corticoide debilita los huesos.",
+                  "answer": "corticoide",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "immunosuppressant",
+              "locales": {
+                "PT": {
+                  "text": "imunossupressor",
+                  "definition": "Remédio que diminui a atividade do sistema imune, usado em transplantes e doenças autoimunes, como ciclosporina e azatioprina.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "inmunosupresor",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Exige exames de sangue regulares; evite vacinas vivas.",
+                  "collocations": [
+                    "inmunosupresor oral",
+                    "inmunosupresor combinado"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un inmunosupresor previene el rechazo del injerto.",
+                  "answer": "inmunosupresor",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El inmunosupresor aumenta el riesgo de infección.",
+                  "answer": "inmunosupresor",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "insulin-therapy",
+              "locales": {
+                "PT": {
+                  "text": "insulinoterapia",
+                  "definition": "Tratamento com insulina aplicada sob a pele, em canetas, seringas ou bombas, para controlar a glicose no diabetes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "insulinoterapia",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Revezar os locais de aplicação evita nódulos; fique atento à hipoglicemia.",
+                  "collocations": [
+                    "insulinoterapia basal",
+                    "insulinoterapia intensiva"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Los pacientes con insulinoterapia necesitan controles de glucosa periódicos.",
+                  "answer": "insulinoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La insulinoterapia basal comenzó tras el diagnóstico.",
+                  "answer": "insulinoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "vasodilator",
+              "locales": {
+                "PT": {
+                  "text": "vasodilatador",
+                  "definition": "Remédio que alarga os vasos sanguíneos, reduzindo a pressão e melhorando o fluxo de sangue, como a nitroglicerina e o nitroprussiato.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "vasodilatador",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Pode causar dor de cabeça e queda de pressão; levante devagar.",
+                  "collocations": [
+                    "vasodilatador coronario",
+                    "vasodilatador intravenoso"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un vasodilatador ensancha los vasos sanguíneos.",
+                  "answer": "vasodilatador",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Un vasodilatador baja la presión arterial.",
+                  "answer": "vasodilatador",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "muscle-relaxant",
+              "locales": {
+                "PT": {
+                  "text": "relaxante muscular",
+                  "definition": "Remédio que reduz a tensão e os espasmos dos músculos, usado em dores nas costas e lesões, como ciclobenzaprina e baclofeno.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "relajante muscular",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Causa sono, por isso evite dirigir; use por poucos dias.",
+                  "collocations": [
+                    "relajante muscular oral",
+                    "relajante muscular de corta duración"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un relajante muscular alivió el espasmo de espalda.",
+                  "answer": "relajante muscular",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Un relajante muscular puede causar somnolencia.",
+                  "answer": "relajante muscular",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "sedative",
+              "locales": {
+                "PT": {
+                  "text": "sedativo",
+                  "definition": "Remédio que acalma e provoca sono, usado antes de procedimentos, em agitação ou em insônia grave, como midazolam e diazepam.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "sedante",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Monitore respiração e oxigenação; idosos são mais sensíveis.",
+                  "collocations": [
+                    "sedante intravenoso",
+                    "sedante ligero"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un sedante calmó al paciente agitado.",
+                  "answer": "sedante",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Un sedante suave ayuda antes de la cirugía.",
+                  "answer": "sedante",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "absorption",
+              "locales": {
+                "PT": {
+                  "text": "absorção",
+                  "definition": "Passagem do remédio do local de aplicação, como o intestino ou a pele, para o sangue, que depende da forma, da comida e do pH.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "absorción",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Alguns remédios exigem jejum para absorver bem; vômito atrapalha.",
+                  "collocations": [
+                    "absorción rápida",
+                    "absorción retardada"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La comida puede retrasar la absorción del fármaco.",
+                  "answer": "absorción",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Una mala absorción reduce el efecto del fármaco.",
+                  "answer": "absorción",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "bioavailability",
+              "locales": {
+                "PT": {
+                  "text": "biodisponibilidade",
+                  "definition": "Fração da dose do remédio que chega inalterada à circulação sanguínea, sendo de 100% na veia e menor nas outras vias.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "biodisponibilidad",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Explica por que a dose oral costuma ser maior que a venosa.",
+                  "collocations": [
+                    "biodisponibilidad oral",
+                    "biodisponibilidad reducida"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La biodisponibilidad oral de este fármaco es baja.",
+                  "answer": "biodisponibilidad",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Los fármacos intravenosos tienen biodisponibilidad completa.",
+                  "answer": "biodisponibilidad",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "half-life",
+              "locales": {
+                "PT": {
+                  "text": "meia-vida",
+                  "definition": "Tempo que o corpo leva para reduzir à metade a quantidade de um remédio no sangue, que define de quantas em quantas horas se toma.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "vida media",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Leva cerca de 5 meias-vidas para eliminar quase tudo.",
+                  "collocations": [
+                    "vida media larga",
+                    "vida media de eliminación"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La vida media del fármaco es de seis horas.",
+                  "answer": "vida media",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Una vida media larga permite una dosis diaria.",
+                  "answer": "vida media",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-metabolism",
+              "locales": {
+                "PT": {
+                  "text": "metabolismo do medicamento",
+                  "definition": "Transformação química do remédio pelo corpo, principalmente no fígado, para facilitar a eliminação ou ativar a substância.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "metabolismo del fármaco",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Toranja, álcool e outros remédios alteram as enzimas do fígado.",
+                  "collocations": [
+                    "metabolismo del fármaco hepático",
+                    "metabolismo del fármaco rápido"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La enfermedad hepática enlentece el metabolismo del fármaco.",
+                  "answer": "metabolismo del fármaco",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Los genes influyen en el metabolismo del fármaco.",
+                  "answer": "metabolismo del fármaco",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-excretion",
+              "locales": {
+                "PT": {
+                  "text": "excreção do medicamento",
+                  "definition": "Saída do remédio e de seus produtos do corpo, sobretudo pela urina, mas também por bile, fezes, suor e leite.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "excreción del fármaco",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Em insuficiência renal o remédio se acumula; ajuste a dose.",
+                  "collocations": [
+                    "excreción del fármaco renal",
+                    "excreción del fármaco retrasada"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La insuficiencia renal retrasa la excreción del fármaco.",
+                  "answer": "excreción del fármaco",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La deshidratación reduce la excreción del fármaco.",
+                  "answer": "excreción del fármaco",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "therapeutic-window",
+              "locales": {
+                "PT": {
+                  "text": "janela terapêutica",
+                  "definition": "Faixa de concentração em que o remédio funciona sem causar toxicidade; abaixo dela não age e acima faz mal.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "ventana terapéutica",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Remédios de janela estreita, como lítio e digoxina, exigem exames.",
+                  "collocations": [
+                    "ventana terapéutica estrecha",
+                    "ventana terapéutica amplia"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Una ventana terapéutica estrecha requiere monitorización.",
+                  "answer": "ventana terapéutica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La digoxina tiene una ventana terapéutica pequeña.",
+                  "answer": "ventana terapéutica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "serum-drug-level",
+              "locales": {
+                "PT": {
+                  "text": "nível sérico do medicamento",
+                  "definition": "Concentração do remédio medida no sangue, usada para saber se a dose está baixa, correta ou tóxica.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "nivel sérico del fármaco",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "O momento da coleta importa; o vale é antes da próxima dose.",
+                  "collocations": [
+                    "nivel sérico del fármaco valle",
+                    "nivel sérico del fármaco pico"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Se midió un nivel sérico del fármaco antes de la siguiente dosis.",
+                  "answer": "nivel sérico del fármaco",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El nivel sérico del fármaco estaba dentro del rango.",
+                  "answer": "nivel sérico del fármaco",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "steady-state",
+              "locales": {
+                "PT": {
+                  "text": "estado de equilíbrio",
+                  "definition": "Situação em que a quantidade de remédio que entra no corpo é igual à que sai, deixando o nível no sangue estável, atingida após cerca de 5 meias-vidas.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "estado estacionario",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Só depois dele se avalia o efeito completo e se pede o nível sérico.",
+                  "collocations": [
+                    "alcanzar el estado estacionario",
+                    "nivel en estado estacionario"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "El fármaco alcanza el estado estacionario a los cinco días.",
+                  "answer": "estado estacionario",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "En estado estacionario, la entrada iguala la eliminación.",
+                  "answer": "estado estacionario",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "drug-tolerance",
+              "locales": {
+                "PT": {
+                  "text": "tolerância ao medicamento",
+                  "definition": "Necessidade de doses cada vez maiores para obter o mesmo efeito, causada pelo uso repetido, como acontece com opioides e benzodiazepínicos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "tolerancia farmacológica",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Não é o mesmo que dependência; subir a dose por conta própria é perigoso.",
+                  "collocations": [
+                    "desarrollar tolerancia farmacológica",
+                    "tolerancia farmacológica a opioides"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "El uso prolongado conduce a tolerancia farmacológica.",
+                  "answer": "tolerancia farmacológica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La tolerancia farmacológica a opioides aparece en semanas.",
+                  "answer": "tolerancia farmacológica",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dependence",
+              "locales": {
+                "PT": {
+                  "text": "dependência",
+                  "definition": "Estado em que o corpo ou a mente precisa da substância para funcionar, com desejo forte, perda de controle e sintomas ao parar.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "dependencia",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "É uma doença tratável, sem culpa do paciente; ofereça acompanhamento.",
+                  "collocations": [
+                    "dependencia física",
+                    "dependencia psicológica"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "El uso prolongado puede conducir a dependencia física.",
+                  "answer": "dependencia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Los signos de dependencia incluyen ansia y pérdida de control.",
+                  "answer": "dependencia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "withdrawal-syndrome",
+              "locales": {
+                "PT": {
+                  "text": "síndrome de abstinência",
+                  "definition": "Conjunto de sintomas que surge ao parar ou reduzir demais uma substância, como tremor, suor, ansiedade, insônia e, às vezes, convulsões.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "síndrome de abstinencia",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "O de álcool e benzodiazepínicos pode ser fatal; peça supervisão.",
+                  "collocations": [
+                    "síndrome de abstinencia alcohólica",
+                    "síndrome de abstinencia por opioides"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un síndrome de abstinencia siguió a la suspensión brusca.",
+                  "answer": "síndrome de abstinencia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El síndrome de abstinencia alcohólica puede causar convulsiones.",
+                  "answer": "síndrome de abstinencia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "overdose",
+              "locales": {
+                "PT": {
+                  "text": "superdosagem",
+                  "definition": "Uso de uma quantidade de remédio ou droga maior que a segura, que causa intoxicação com risco à vida.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "sobredosis",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Ligue já para o centro de intoxicações; informe o nome, a dose e o horário.",
+                  "collocations": [
+                    "sobredosis accidental",
+                    "sobredosis intencional"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Una sobredosis de paracetamol daña el hígado.",
+                  "answer": "sobredosis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Una sobredosis sospechada necesita atención urgente.",
+                  "answer": "sobredosis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "antidote",
+              "locales": {
+                "PT": {
+                  "text": "antídoto",
+                  "definition": "Substância que anula ou reduz o efeito de um veneno ou de um remédio em excesso, como o acetilcisteína no paracetamol.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "antídoto",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Nem todo veneno tem antídoto; quando existe, dê o mais cedo possível.",
+                  "collocations": [
+                    "antídoto específico",
+                    "administración de antídoto"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La naloxona es el antídoto de los opioides.",
+                  "answer": "antídoto",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Existe un antídoto para la intoxicación por paracetamol.",
+                  "answer": "antídoto",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "activated-charcoal",
+              "locales": {
+                "PT": {
+                  "text": "carvão ativado",
+                  "definition": "Pó preto muito poroso, dado por via oral após ingestão de certos venenos ou remédios, que prende a substância no intestino e evita sua absorção.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "carbón activado",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Não serve para álcool, ácidos e metais; só dê a quem está acordado.",
+                  "collocations": [
+                    "carbón activado en dosis única",
+                    "suspensión de carbón activado"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Administre carbón activado en la primera hora tras la ingestión.",
+                  "answer": "carbón activado",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El carbón activado fija el veneno en el intestino.",
+                  "answer": "carbón activado",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "naloxone",
+              "locales": {
+                "PT": {
+                  "text": "naloxona",
+                  "definition": "Antídoto dos opioides que reverte rapidamente a depressão da respiração, aplicado na veia, no músculo ou no nariz.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "naloxona",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Age em minutos, mas dura menos que muitos opioides; observe o paciente.",
+                  "collocations": [
+                    "naloxona intranasal",
+                    "dosis de naloxona"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Administre naloxona ante una sospecha de sobredosis de opioides.",
+                  "answer": "naloxona",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La naloxona revirtió la depresión respiratoria.",
+                  "answer": "naloxona",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "flumazenil",
+              "locales": {
+                "PT": {
+                  "text": "flumazenil",
+                  "definition": "Antídoto dos benzodiazepínicos que reverte sedação e depressão respiratória, mas pode provocar convulsões em dependentes.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "flumazenilo",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Age curto e a sedação pode voltar; evite em quem tem epilepsia.",
+                  "collocations": [
+                    "flumazenilo intravenoso",
+                    "reversión con flumazenilo"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Administre flumazenilo solo si las benzodiazepinas son la causa.",
+                  "answer": "flumazenilo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El flumazenilo dejó de actuar antes que el sedante.",
+                  "answer": "flumazenilo",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "polypharmacy",
+              "locales": {
+                "PT": {
+                  "text": "polifarmácia",
+                  "definition": "Uso de vários remédios ao mesmo tempo, geralmente cinco ou mais, comum em idosos, que aumenta interações, quedas e efeitos adversos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "polifarmacia",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Nem sempre é ruim, mas exige revisão periódica; leve todas as caixas.",
+                  "collocations": [
+                    "polifarmacia perjudicial",
+                    "polifarmacia en ancianos"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Los pacientes ancianos suelen enfrentar polifarmacia.",
+                  "answer": "polifarmacia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La polifarmacia oculta aumenta el riesgo de interacciones.",
+                  "answer": "polifarmacia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "medication-review",
+              "locales": {
+                "PT": {
+                  "text": "revisão de medicação",
+                  "definition": "Análise estruturada de todos os remédios que o paciente usa, para confirmar se ainda são necessários, seguros e bem tolerados.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "revisión de la medicación",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Inclui remédios sem receita e fitoterápicos; pergunte o que de fato toma.",
+                  "collocations": [
+                    "revisión de la medicación anual",
+                    "revisión de la medicación farmacéutica"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Una revisión de la medicación anual previene errores.",
+                  "answer": "revisión de la medicación",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El farmacéutico hizo una revisión de la medicación.",
+                  "answer": "revisión de la medicación",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "deprescribing",
+              "locales": {
+                "PT": {
+                  "text": "desprescrição",
+                  "definition": "Processo planejado e supervisionado de reduzir ou suspender remédios que não trazem mais benefício ou causam dano.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "deprescripción",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Não é negar tratamento; reduza um remédio por vez e observe.",
+                  "collocations": [
+                    "deprescripción gradual",
+                    "plan de deprescripción"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Una deprescripción cuidadosa reduce fármacos innecesarios.",
+                  "answer": "deprescripción",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La deprescripción planificada mejora la seguridad.",
+                  "answer": "deprescripción",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "renal-dose-adjustment",
+              "locales": {
+                "PT": {
+                  "text": "ajuste de dose renal",
+                  "definition": "Mudança na dose ou no intervalo de um remédio eliminado pelo rim, para evitar acúmulo e toxicidade em quem tem a função reduzida.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "ajuste de dosis renal",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Baseia-se na filtração glomerular; antibióticos e metformina costumam exigir.",
+                  "collocations": [
+                    "tabla de ajuste de dosis renal",
+                    "ajuste de dosis renal necesario"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Es necesario un ajuste de dosis renal cuidadoso en la insuficiencia renal.",
+                  "answer": "ajuste de dosis renal",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Se hizo un ajuste de dosis renal del antibiótico.",
+                  "answer": "ajuste de dosis renal",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "hepatotoxicity",
+              "locales": {
+                "PT": {
+                  "text": "hepatotoxicidade",
+                  "definition": "Dano ao fígado causado por um remédio ou substância, que vai de elevação leve das enzimas até insuficiência hepática grave.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "hepatotoxicidad",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Sinais: icterícia, urina escura e cansaço; suspenda o remédio suspeito.",
+                  "collocations": [
+                    "hepatotoxicidad medicamentosa",
+                    "hepatotoxicidad aguda"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Una posible hepatotoxicidad requiere análisis del hígado.",
+                  "answer": "hepatotoxicidad",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La sobredosis de paracetamol causa hepatotoxicidad.",
+                  "answer": "hepatotoxicidad",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "nephrotoxicity",
+              "locales": {
+                "PT": {
+                  "text": "nefrotoxicidade",
+                  "definition": "Dano ao rim causado por um remédio, como aminoglicosídeos, anti-inflamatórios e contrastes, que pode reduzir a função renal.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "nefrotoxicidad",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Hidratar bem e evitar combinações de risco ajuda; acompanhe creatinina.",
+                  "collocations": [
+                    "nefrotoxicidad medicamentosa",
+                    "nefrotoxicidad por contraste"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Los aminoglucósidos pueden causar nefrotoxicidad.",
+                  "answer": "nefrotoxicidad",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Vigile la nefrotoxicidad durante el tratamiento.",
+                  "answer": "nefrotoxicidad",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "teratogenic-drug",
+              "locales": {
+                "PT": {
+                  "text": "medicamento teratogênico",
+                  "definition": "Remédio que pode causar malformação no feto quando usado na gestação, como talidomida, isotretinoína e valproato.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "fármaco teratógeno",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Mulheres em idade fértil precisam de contracepção e teste de gravidez.",
+                  "collocations": [
+                    "fármaco teratógeno conocido",
+                    "advertencia de fármaco teratógeno"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un fármaco teratógeno puede dañar al feto.",
+                  "answer": "fármaco teratógeno",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Evite un fármaco teratógeno durante el embarazo.",
+                  "answer": "fármaco teratógeno",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "off-label-use",
+              "locales": {
+                "PT": {
+                  "text": "uso off-label",
+                  "definition": "Uso de um remédio aprovado para outra indicação, dose, idade ou via que não consta da bula, baseado em evidências e responsabilidade do médico.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "uso fuera de indicación",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Comum em pediatria e oncologia; explique motivo e riscos e registre.",
+                  "collocations": [
+                    "uso fuera de indicación frecuente",
+                    "uso fuera de indicación en niños"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un uso fuera de indicación frecuente requiere consentimiento informado.",
+                  "answer": "uso fuera de indicación",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Los médicos pueden elegir un uso fuera de indicación cuando la evidencia lo apoya.",
+                  "answer": "uso fuera de indicación",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "therapeutic-drug-monitoring",
+              "locales": {
+                "PT": {
+                  "text": "monitorização terapêutica",
+                  "definition": "Medição do nível do remédio no sangue ao longo do tratamento, para ajustar a dose individual e manter o efeito sem toxicidade.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "monitorización terapéutica del fármaco",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Usada com lítio, vancomicina e antiepilépticos; siga o horário de coleta.",
+                  "collocations": [
+                    "monitorización terapéutica del fármaco rutinaria",
+                    "servicio de monitorización terapéutica del fármaco"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La monitorización terapéutica del fármaco rutinaria guía la dosis de vancomicina.",
+                  "answer": "monitorización terapéutica del fármaco",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El laboratorio ofrece monitorización terapéutica del fármaco para el litio.",
+                  "answer": "monitorización terapéutica del fármaco",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "occupational-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia ocupacional",
+                  "definition": "Tratamento que ajuda a pessoa a recuperar ou aprender atividades do dia a dia, como vestir-se, cozinhar e trabalhar, apesar de doença ou deficiência.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "terapia ocupacional",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Feita por terapeuta ocupacional; foca na autonomia do paciente.",
+                  "collocations": [
+                    "sesión de terapia ocupacional",
+                    "evaluación de terapia ocupacional"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La terapia ocupacional ayuda al paciente a recuperar su autonomía.",
+                  "answer": "terapia ocupacional",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Ella comenzó terapia ocupacional tras el ictus.",
+                  "answer": "terapia ocupacional",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "speech-therapy",
+              "locales": {
+                "PT": {
+                  "text": "fonoaudiologia",
+                  "definition": "Tratamento de problemas da fala, da voz, da linguagem e da deglutição, feito por fonoaudiólogo, em crianças e adultos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "logopedia",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Também trata a disfagia e a gagueira; comum após AVC.",
+                  "collocations": [
+                    "sesión de logopedia",
+                    "logopedia para la tartamudez"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La logopedia mejora la deglución y el habla tras un ictus.",
+                  "answer": "logopedia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El niño asiste a logopedia dos veces por semana.",
+                  "answer": "logopedia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "radiotherapy",
+              "locales": {
+                "PT": {
+                  "text": "radioterapia",
+                  "definition": "Tratamento que usa radiação de alta energia para destruir células de tumor ou impedir seu crescimento, aplicado em sessões.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "radioterapia",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Causa cansaço e irritação da pele na área; paciente não fica radioativo.",
+                  "collocations": [
+                    "radioterapia externa",
+                    "radioterapia adyuvante"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La radioterapia usa haces de alta energía para destruir células tumorales.",
+                  "answer": "radioterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Recibió radioterapia después de la cirugía.",
+                  "answer": "radioterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "immunotherapy",
+              "locales": {
+                "PT": {
+                  "text": "imunoterapia",
+                  "definition": "Tratamento que estimula ou reforça o sistema imune para combater doenças, sobretudo câncer, com fármacos como inibidores de checkpoint.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "inmunoterapia",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Pode causar efeitos imunes, como colite; avise diante de diarreia.",
+                  "collocations": [
+                    "inmunoterapia de punto de control",
+                    "infusión de inmunoterapia"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La inmunoterapia ayuda al sistema inmune a atacar el cáncer.",
+                  "answer": "inmunoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Él respondió bien a la inmunoterapia.",
+                  "answer": "inmunoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "hormone-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia hormonal",
+                  "definition": "Tratamento que repõe ou bloqueia hormônios, usado na menopausa, em alguns cânceres de mama e de próstata e em transição de gênero.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "terapia hormonal",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Pesa riscos e benefícios individuais, como trombose; menor dose.",
+                  "collocations": [
+                    "terapia hormonal de la menopausia",
+                    "efectos de la terapia hormonal"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La terapia hormonal alivia los síntomas de la menopausia.",
+                  "answer": "terapia hormonal",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La terapia hormonal reduce el riesgo de recaída.",
+                  "answer": "terapia hormonal",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "psychotherapy",
+              "locales": {
+                "PT": {
+                  "text": "psicoterapia",
+                  "definition": "Tratamento de problemas emocionais e mentais por meio de conversas estruturadas com profissional treinado, em sessões regulares.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "psicoterapia",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Existem várias abordagens; o vínculo com o terapeuta importa muito.",
+                  "collocations": [
+                    "psicoterapia individual",
+                    "psicoterapia de grupo"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La psicoterapia semanal le ayudó a controlar la ansiedad.",
+                  "answer": "psicoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Ella comenzó psicoterapia tras la pérdida.",
+                  "answer": "psicoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "oxygen-therapy",
+              "locales": {
+                "PT": {
+                  "text": "oxigenoterapia",
+                  "definition": "Oferta de oxigênio acima do ar ambiente por máscara ou cânula nasal, para tratar baixa saturação no sangue.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "oxigenoterapia",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Ajuste o fluxo para a saturação indicada; proíba fogo perto do equipamento.",
+                  "collocations": [
+                    "oxigenoterapia a largo plazo",
+                    "oxigenoterapia suplementaria"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La oxigenoterapia domiciliaria mejora la supervivencia en la EPOC grave.",
+                  "answer": "oxigenoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La enfermera inició la oxigenoterapia a dos litros.",
+                  "answer": "oxigenoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "infusion-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia de infusão",
+                  "definition": "Administração de remédios ou líquidos pela veia por gotejamento ou bomba, em clínica, hospital ou em casa.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "terapia de infusión",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Exige acesso venoso limpo e vigilância de reação ou infecção no local.",
+                  "collocations": [
+                    "terapia de infusión domiciliaria",
+                    "centro de terapia de infusión"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La terapia de infusión repone líquidos y electrolitos.",
+                  "answer": "terapia de infusión",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La clínica ofrece terapia de infusión para enfermedades crónicas.",
+                  "answer": "terapia de infusión",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "palliative-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidados paliativos",
+                  "definition": "Cuidado que alivia dor e outros sintomas e apoia paciente e família diante de doença grave, desde o diagnóstico, sem substituir o tratamento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "atención paliativa",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Não é só para o fim da vida; cuida de corpo, mente e família.",
+                  "collocations": [
+                    "equipo de atención paliativa",
+                    "consulta de atención paliativa"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La atención paliativa temprana mejora el confort y la calidad de vida.",
+                  "answer": "atención paliativa",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El equipo ofrece atención paliativa en el domicilio.",
+                  "answer": "atención paliativa",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "hospice-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidados de fim de vida",
+                  "definition": "Cuidado voltado ao conforto de quem está nos últimos meses de vida, com apoio à família, em casa ou em instituição especializada.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "atención de hospicio",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "A pessoa tem prognóstico de poucos meses; foca em conforto e dignidade.",
+                  "collocations": [
+                    "atención de hospicio domiciliaria",
+                    "derivación a atención de hospicio"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La atención de hospicio se centra en el confort en los últimos meses de vida.",
+                  "answer": "atención de hospicio",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La familia eligió atención de hospicio para su padre.",
+                  "answer": "atención de hospicio",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "wound-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidado de feridas",
+                  "definition": "Conjunto de medidas para limpar, proteger e acompanhar feridas, para evitar infecção e favorecer a cicatrização.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "cuidado de heridas",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Lave as mãos antes de mexer; sinais de alerta: pus, cheiro e febre.",
+                  "collocations": [
+                    "cuidado de heridas avanzado",
+                    "instrucciones de cuidado de heridas"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "El cuidado de heridas adecuado previene la infección y acelera la curación.",
+                  "answer": "cuidado de heridas",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Enseñe al paciente el cuidado de heridas antes del alta.",
+                  "answer": "cuidado de heridas",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dressing-change",
+              "locales": {
+                "PT": {
+                  "text": "troca de curativo",
+                  "definition": "Retirada do curativo usado, limpeza da ferida e colocação de curativo novo, em frequência definida pelo tipo de lesão.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "cambio de apósito",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Use luvas e material estéril; registre aspecto e secreção a cada troca.",
+                  "collocations": [
+                    "cambio de apósito estéril",
+                    "cambio de apósito sin dolor"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un cambio de apósito diario mantiene limpia la herida.",
+                  "answer": "cambio de apósito",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La enfermera realizó el cambio de apósito en condiciones estériles.",
+                  "answer": "cambio de apósito",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "dialysis",
+              "locales": {
+                "PT": {
+                  "text": "diálise",
+                  "definition": "Tratamento que filtra o sangue, retirando toxinas e excesso de água, quando os rins não funcionam, por máquina ou pelo abdome.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "diálisis",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Cada sessão dura cerca de quatro horas; controle sal e potássio.",
+                  "collocations": [
+                    "diálisis peritoneal",
+                    "sesión de diálisis"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La diálisis crónica sustituye el trabajo de los riñones.",
+                  "answer": "diálisis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Él va a diálisis tres veces por semana.",
+                  "answer": "diálisis",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "nursing-care",
+              "locales": {
+                "PT": {
+                  "text": "cuidados de enfermagem",
+                  "definition": "Conjunto de ações da equipe de enfermagem para higiene, conforto, medicação, observação e apoio do paciente.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "cuidado de enfermería",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Planejado por diagnóstico de enfermagem; registre tudo o que fizer.",
+                  "collocations": [
+                    "cuidado de enfermería especializado",
+                    "cuidado de enfermería básico"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "El cuidado de enfermería incluye baño, alimentación y vigilancia.",
+                  "answer": "cuidado de enfermería",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Se necesita cuidado de enfermería especializado las veinticuatro horas.",
+                  "answer": "cuidado de enfermería",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "home-care",
+              "locales": {
+                "PT": {
+                  "text": "atendimento domiciliar",
+                  "definition": "Cuidado de saúde prestado na casa do paciente por equipe de saúde, em vez de internação, para doenças crônicas, pós-operatório e idosos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "atención domiciliaria",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Pede cuidador treinado e casa adaptada; combine contato de emergência.",
+                  "collocations": [
+                    "equipo de atención domiciliaria",
+                    "visita de atención domiciliaria"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La atención domiciliaria permite a muchos pacientes evitar el hospital.",
+                  "answer": "atención domiciliaria",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El médico organizó la atención domiciliaria tras el alta.",
+                  "answer": "atención domiciliaria",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "heat-therapy",
+              "locales": {
+                "PT": {
+                  "text": "termoterapia",
+                  "definition": "Uso de calor local, como bolsa quente ou compressa, para relaxar músculos, aliviar dor e aumentar o fluxo de sangue.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "termoterapia",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Evite em inflamação aguda e perda de sensibilidade; teste a temperatura.",
+                  "collocations": [
+                    "termoterapia local",
+                    "sesión de termoterapia"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La termoterapia relaja los músculos tensos.",
+                  "answer": "termoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Evite la termoterapia en articulaciones con inflamación aguda.",
+                  "answer": "termoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "discharge-plan",
+              "locales": {
+                "PT": {
+                  "text": "plano de alta",
+                  "definition": "Documento que define remédios, cuidados, retornos e sinais de alerta que o paciente deve seguir ao sair do hospital.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "plan de alta",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Deve ser explicado em linguagem simples, com cópia por escrito.",
+                  "collocations": [
+                    "plan de alta escrito",
+                    "lista del plan de alta"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Un plan de alta claro reduce los reingresos.",
+                  "answer": "plan de alta",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El equipo redactó un plan de alta para la familia.",
+                  "answer": "plan de alta",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "follow-up-visit",
+              "locales": {
+                "PT": {
+                  "text": "consulta de retorno",
+                  "definition": "Consulta marcada depois do tratamento ou da alta para ver a evolução, ajustar o tratamento e ler exames.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "consulta de seguimiento",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Anote data e hora antes de sair; traga exames e lista de remédios.",
+                  "collocations": [
+                    "programar una consulta de seguimiento",
+                    "consulta de seguimiento rutinaria"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Se programó una consulta de seguimiento para dos semanas después.",
+                  "answer": "consulta de seguimiento",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Faltar a la consulta de seguimiento retrasa el diagnóstico.",
+                  "answer": "consulta de seguimiento",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "treatment-adherence",
+              "locales": {
+                "PT": {
+                  "text": "adesão ao tratamento",
+                  "definition": "Grau em que o paciente segue as orientações, como tomar o remédio na dose e no horário certos, ir às consultas e mudar hábitos.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "adherencia al tratamiento",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Pergunte sem julgar por que deixou de seguir; custo e esquecimento.",
+                  "collocations": [
+                    "mejorar la adherencia al tratamiento",
+                    "mala adherencia al tratamiento"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La mala adherencia al tratamiento causa muchas recaídas.",
+                  "answer": "adherencia al tratamiento",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Los recordatorios mejoran la adherencia al tratamiento.",
+                  "answer": "adherencia al tratamiento",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "massage-therapy",
+              "locales": {
+                "PT": {
+                  "text": "massoterapia",
+                  "definition": "Tratamento por manipulação manual de músculos e tecidos moles para aliviar dor, tensão e estresse.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "masoterapia",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Evite em trombose, febre e pele inflamada; informe ao terapeuta.",
+                  "collocations": [
+                    "sesión de masoterapia",
+                    "masoterapia terapéutica"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La masoterapia suave alivia el dolor de espalda.",
+                  "answer": "masoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Probó la masoterapia para las cefaleas tensionales.",
+                  "answer": "masoterapia",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "acupuncture",
+              "locales": {
+                "PT": {
+                  "text": "acupuntura",
+                  "definition": "Técnica da medicina tradicional chinesa que insere agulhas finas em pontos do corpo, usada para dor e náusea.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "acupuntura",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Use agulha descartável e profissional qualificado; evidência para dor lombar.",
+                  "collocations": [
+                    "sesión de acupuntura",
+                    "punto de acupuntura"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "Algunos pacientes prueban la acupuntura para el dolor crónico.",
+                  "answer": "acupuntura",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La clínica usa agujas estériles de un solo uso para la acupuntura.",
+                  "answer": "acupuntura",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "compression-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia de compressão",
+                  "definition": "Uso de meias, ataduras ou aparelhos que apertam a perna de forma graduada, para melhorar o retorno do sangue e reduzir o inchaço.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "terapia de compresión",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Antes, confira os pulsos para excluir doença arterial grave.",
+                  "collocations": [
+                    "terapia de compresión graduada",
+                    "vendaje de terapia de compresión"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La terapia de compresión diaria ayuda a cicatrizar las úlceras venosas.",
+                  "answer": "terapia de compresión",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Compruebe la circulación antes de iniciar la terapia de compresión.",
+                  "answer": "terapia de compresión",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "respiratory-therapy",
+              "locales": {
+                "PT": {
+                  "text": "fisioterapia respiratória",
+                  "definition": "Conjunto de exercícios, técnicas de respiração e aparelhos para limpar as vias aéreas e melhorar a função pulmonar.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "fisioterapia respiratoria",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Indicada em DPOC, fibrose cística e pós-operatório; ensine tosse eficaz.",
+                  "collocations": [
+                    "sesión de fisioterapia respiratoria",
+                    "fisioterapia respiratoria torácica"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La fisioterapia respiratoria diaria elimina el moco de los pulmones.",
+                  "answer": "fisioterapia respiratoria",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "La fisioterapia respiratoria enseña a respirar con mayor eficiencia.",
+                  "answer": "fisioterapia respiratoria",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "gait-training",
+              "locales": {
+                "PT": {
+                  "text": "treino de marcha",
+                  "definition": "Exercícios guiados para reaprender ou melhorar o modo de andar, com apoio de barras, esteira ou andador, após lesão ou doença.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "reeducación de la marcha",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Começa com apoio total e reduz aos poucos; priorize segurança.",
+                  "collocations": [
+                    "reeducación de la marcha supervisada",
+                    "reeducación de la marcha en cinta"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La reeducación de la marcha ayuda a caminar de nuevo tras un ictus.",
+                  "answer": "reeducación de la marcha",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "El fisioterapeuta inició la reeducación de la marcha con andador.",
+                  "answer": "reeducación de la marcha",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "cognitive-behavioral-therapy",
+              "locales": {
+                "PT": {
+                  "text": "terapia cognitivo-comportamental",
+                  "definition": "Psicoterapia estruturada e de curta duração que ensina a identificar e mudar pensamentos e comportamentos que mantêm o sofrimento.",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN"
+                },
+                "ES": {
+                  "text": "terapia cognitivo-conductual",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "NOUN",
+                  "usageNote": "Tem boa evidência em ansiedade, depressão e insônia; há tarefas.",
+                  "collocations": [
+                    "sesión de terapia cognitivo-conductual",
+                    "terapia cognitivo-conductual para el insomnio"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "ES",
+                  "sentence": "La terapia cognitivo-conductual reduce los ataques de pánico.",
+                  "answer": "terapia cognitivo-conductual",
+                  "documentType": "PRESCRIPTION_NOTE"
+                },
+                {
+                  "language": "ES",
+                  "sentence": "Completó doce sesiones de terapia cognitivo-conductual.",
+                  "answer": "terapia cognitivo-conductual",
+                  "documentType": "PRESCRIPTION_NOTE"
+                }
+              ],
+              "segments": {}
+            }
+          ],
+          "levels": [
+            {
+              "title": "Primeiros termos",
+              "terms": [
+                "prescription",
+                "dosage",
+                "side-effect"
+              ]
+            },
+            {
+              "title": "Termos essenciais",
+              "terms": [
+                "chemotherapy",
+                "physiotherapy",
+                "rehabilitation"
+              ]
+            },
+            {
+              "title": "Tipos de medicamento",
+              "terms": [
+                "generic-drug",
+                "brand-name-drug",
+                "over-the-counter-drug",
+                "controlled-substance"
+              ]
+            },
+            {
+              "title": "Composição e forma do medicamento",
+              "terms": [
+                "active-ingredient",
+                "excipient",
+                "drug-formulation",
+                "dosage-form"
+              ]
+            },
+            {
+              "title": "Vias de administração",
+              "terms": [
+                "route-of-administration",
+                "oral-administration",
+                "sublingual-administration",
+                "topical-administration"
+              ]
+            },
+            {
+              "title": "Outras vias de administração",
+              "terms": [
+                "rectal-administration",
+                "ophthalmic-administration",
+                "inhalation-therapy",
+                "transdermal-patch"
+              ]
+            },
+            {
+              "title": "Doses e prescrição",
+              "terms": [
+                "loading-dose",
+                "maintenance-dose",
+                "maximum-daily-dose"
+              ]
+            },
+            {
+              "title": "Receita e adesão ao tratamento",
+              "terms": [
+                "refill",
+                "prescription-validity",
+                "medication-adherence"
+              ]
+            },
+            {
+              "title": "Interações e segurança do remédio",
+              "terms": [
+                "drug-interaction",
+                "relative-contraindication",
+                "adverse-drug-reaction"
+              ]
+            },
+            {
+              "title": "Remédios para dor e febre",
+              "terms": [
+                "analgesic",
+                "nonsteroidal-anti-inflammatory-drug",
+                "opioid",
+                "antipyretic"
+              ]
+            },
+            {
+              "title": "Antibióticos e antitrombóticos",
+              "terms": [
+                "macrolide",
+                "anticoagulant",
+                "antiplatelet",
+                "fibrate"
+              ]
+            },
+            {
+              "title": "Remédios cardiovasculares",
+              "terms": [
+                "antihypertensive",
+                "diuretic",
+                "beta-blocker",
+                "ace-inhibitor"
+              ]
+            },
+            {
+              "title": "Aparelho digestivo e respiratório",
+              "terms": [
+                "h2-blocker",
+                "antispasmodic",
+                "antitussive",
+                "expectorant"
+              ]
+            },
+            {
+              "title": "Remédios para saúde mental",
+              "terms": [
+                "antidepressant",
+                "anxiolytic",
+                "antipsychotic"
+              ]
+            },
+            {
+              "title": "Imunomoduladores e hormônios",
+              "terms": [
+                "corticosteroid",
+                "immunosuppressant",
+                "insulin-therapy"
+              ]
+            },
+            {
+              "title": "Vasodilatador, relaxante e sedativo",
+              "terms": [
+                "vasodilator",
+                "muscle-relaxant",
+                "sedative"
+              ]
+            },
+            {
+              "title": "O caminho do remédio no corpo",
+              "terms": [
+                "absorption",
+                "bioavailability",
+                "half-life",
+                "drug-metabolism"
+              ]
+            },
+            {
+              "title": "Eliminação e níveis no sangue",
+              "terms": [
+                "drug-excretion",
+                "therapeutic-window",
+                "serum-drug-level",
+                "steady-state"
+              ]
+            },
+            {
+              "title": "Tolerância, dependência e intoxicação",
+              "terms": [
+                "drug-tolerance",
+                "dependence",
+                "withdrawal-syndrome",
+                "overdose"
+              ]
+            },
+            {
+              "title": "Antídotos e tratamento da intoxicação",
+              "terms": [
+                "antidote",
+                "activated-charcoal",
+                "naloxone",
+                "flumazenil"
+              ]
+            },
+            {
+              "title": "Revisão de remédios no cuidado contínuo",
+              "terms": [
+                "polypharmacy",
+                "medication-review",
+                "deprescribing"
+              ]
+            },
+            {
+              "title": "Ajuste de dose e toxicidade de órgãos",
+              "terms": [
+                "renal-dose-adjustment",
+                "hepatotoxicity",
+                "nephrotoxicity"
+              ]
+            },
+            {
+              "title": "Uso especial de medicamentos",
+              "terms": [
+                "teratogenic-drug",
+                "off-label-use",
+                "therapeutic-drug-monitoring"
+              ]
+            },
+            {
+              "title": "Terapias especializadas",
+              "terms": [
+                "occupational-therapy",
+                "speech-therapy",
+                "radiotherapy",
+                "immunotherapy"
+              ]
+            },
+            {
+              "title": "Terapias hormonal, mental e de suporte",
+              "terms": [
+                "hormone-therapy",
+                "psychotherapy",
+                "oxygen-therapy",
+                "infusion-therapy"
+              ]
+            },
+            {
+              "title": "Cuidados paliativos e curativos",
+              "terms": [
+                "palliative-care",
+                "hospice-care",
+                "wound-care",
+                "dressing-change"
+              ]
+            },
+            {
+              "title": "Suporte de órgãos e cuidados diários",
+              "terms": [
+                "dialysis",
+                "nursing-care",
+                "home-care",
+                "heat-therapy"
+              ]
+            },
+            {
+              "title": "Alta e seguimento",
+              "terms": [
+                "discharge-plan",
+                "follow-up-visit",
+                "treatment-adherence"
+              ]
+            },
+            {
+              "title": "Terapias físicas e complementares",
+              "terms": [
+                "massage-therapy",
+                "acupuncture",
+                "compression-therapy"
+              ]
+            },
+            {
+              "title": "Terapias respiratória, motora e cognitiva",
+              "terms": [
+                "respiratory-therapy",
+                "gait-training",
+                "cognitive-behavioral-therapy"
+              ]
             }
           ]
         }
