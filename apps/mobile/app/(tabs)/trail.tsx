@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Redirect, useRouter } from 'expo-router';
@@ -10,7 +10,8 @@ import { TopBar } from '@/components/TopBar';
 import { Flag } from '@/components/Flag';
 import { IntroTour } from '@/components/IntroTour';
 import { Mascot } from '@/components/Mascot';
-import { XpBar } from '@/components/XpBar';
+import { HandPointer } from '@/components/HandPointer';
+import { LevelBar } from '@/components/LevelBar';
 import { ErrorState, LoadingState } from '@/components/States';
 import { lessonsTour } from '@/lib/tour-content';
 import { useTour } from '@/lib/tour';
@@ -37,6 +38,38 @@ function Chip({ icon, label }: { icon: keyof typeof Ionicons.glyphMap; label: st
       <Ionicons name={icon} size={16} color={theme.primary} />
       <Text variant="caption" style={{ fontWeight: '600' }}>{label}</Text>
     </View>
+  );
+}
+
+/** Anel que pulsa em volta do elemento que o tutorial pede para tocar. */
+function GlowRing() {
+  const theme = useTheme();
+  const glow = useRef(new Animated.Value(0.25)).current;
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(glow, { toValue: 1, duration: 700, useNativeDriver: true }),
+        Animated.timing(glow, { toValue: 0.25, duration: 700, useNativeDriver: true }),
+      ]),
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [glow]);
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={{
+        position: 'absolute',
+        top: -5,
+        left: -5,
+        right: -5,
+        bottom: -5,
+        borderRadius: radius.lg + 5,
+        borderWidth: 3,
+        borderColor: theme.primary,
+        opacity: glow,
+      }}
+    />
   );
 }
 
@@ -91,6 +124,7 @@ export default function TrailScreen() {
   const stats = useStats();
   const [refreshing, setRefreshing] = useState(false);
   const tour = useTour('lessons');
+  const hint = useTour('dictionaryHint');
   const holding = useLoadingHold(active.isLoading || (Boolean(active.slug) && track.isPending));
 
   const refresh = async () => {
@@ -111,6 +145,7 @@ export default function TrailScreen() {
   }
 
   const summary = active.summary;
+  const pointing = tour.ready && !tour.visible && hint.visible;
 
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: theme.bg }}>
@@ -152,7 +187,42 @@ export default function TrailScreen() {
           <Chip icon="calendar-outline" label={`${stats.data?.currentStreak ?? 0} dias seguidos`} />
         </View>
 
-        <XpBar xp={stats.data?.xp ?? 0} />
+        <LevelBar memorized={stats.data?.memorizedWords ?? 0} onPress={() => router.push('/dictionary')} />
+
+        <View style={{ paddingBottom: pointing ? 40 : 0 }}>
+          <View>
+            {pointing ? <GlowRing /> : null}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Meu dicionário"
+              onPress={() => {
+                hint.dismiss();
+                router.push('/dictionary');
+              }}
+              style={({ pressed }) => ({
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 14,
+                padding: 16,
+                borderRadius: radius.lg,
+                backgroundColor: theme.primary,
+                opacity: pressed ? 0.88 : 1,
+              })}
+            >
+              <View style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF33' }}>
+                <Ionicons name="book" size={26} color={theme.onPrimary} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text variant="heading" tone="onPrimary">Meu dicionário</Text>
+                <Text variant="caption" tone="onPrimary" style={{ opacity: 0.9 }}>
+                  {`${stats.data?.memorizedWords ?? 0} palavras memorizadas`}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={theme.onPrimary} />
+            </Pressable>
+            {pointing ? <HandPointer label="Toque aqui" /> : null}
+          </View>
+        </View>
 
         <Pressable
           accessibilityRole="button"

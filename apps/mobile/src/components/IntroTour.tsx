@@ -67,17 +67,28 @@ export function IntroTour({ visible, slides, onClose }: Props) {
             >
               {slides.map((slide) => (
                 <View key={slide.title} style={{ width: width || 1, paddingHorizontal: 24, alignItems: 'center', gap: 14 }}>
-                  <View
-                    style={{
-                      width: 72,
-                      height: 72,
-                      borderRadius: 36,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      backgroundColor: theme.primarySoft,
-                    }}
-                  >
-                    <Ionicons name={slide.icon} size={34} color={theme.primary} />
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    {slide.icons.map((icon, i) => (
+                      <View key={`${icon}-${i}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                        {i > 0 ? <Ionicons name="arrow-forward" size={16} color={theme.muted} /> : null}
+                        <View
+                          style={{
+                            width: slide.icons.length > 1 ? 56 : 72,
+                            height: slide.icons.length > 1 ? 56 : 72,
+                            borderRadius: 36,
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            backgroundColor: icon === 'ribbon' ? theme.xpSoft : theme.primarySoft,
+                          }}
+                        >
+                          <Ionicons
+                            name={icon}
+                            size={slide.icons.length > 1 ? 26 : 34}
+                            color={icon === 'ribbon' ? theme.xp : theme.primary}
+                          />
+                        </View>
+                      </View>
+                    ))}
                   </View>
                   <Text variant="title" style={{ textAlign: 'center' }}>{slide.title}</Text>
                   <Text tone="muted" style={{ textAlign: 'center' }}>{slide.body}</Text>

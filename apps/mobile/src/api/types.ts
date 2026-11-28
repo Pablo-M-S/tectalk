@@ -89,6 +89,8 @@ export interface Stats {
   currentStreak: number;
   longestStreak: number;
   practicedToday?: boolean;
+  /** Palavras marcadas como memorizadas no Meu dicionário. */
+  memorizedWords?: number;
 }
 
 export interface Option {
@@ -267,6 +269,23 @@ export interface NotebookState {
   masteredCount: number;
   totalTerms: number;
   finished: boolean;
+}
+
+export interface DictionaryEntry {
+  termId: string;
+  text: string;
+  reading: string | null;
+  romanization: string | null;
+  meaning: string;
+  definition: string;
+  memorized: boolean;
+}
+
+export interface DictionaryState {
+  trackSlug: string;
+  targetLanguage: Language;
+  entries: DictionaryEntry[];
+  memorizedCount: number;
 }
 
 export interface NotebookTouchResult {

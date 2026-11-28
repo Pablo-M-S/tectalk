@@ -159,6 +159,13 @@ export function AppDrawer() {
             />
 
             <Item
+              icon="book-outline"
+              label="Meu dicionário"
+              caption="Palavras estudadas e memorizadas"
+              onPress={() => go(() => router.navigate('/dictionary'))}
+            />
+
+            <Item
               icon="create-outline"
               label="Caderno de memorização"
               caption="Poucas palavras, escritas várias vezes ao dia"

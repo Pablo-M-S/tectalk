@@ -73,7 +73,7 @@ export default function ResultScreen() {
         {xpTotal !== undefined ? (
           <View style={{ gap: 8 }}>
             <XpBar xp={xpTotal} from={Math.max(0, xpTotal - gained)} />
-            {levelUp ? <Text tone="primary" style={{ fontWeight: '600' }}>{`Você subiu para o nível ${xpProgress(xpTotal).level}!`}</Text> : null}
+            {levelUp ? <Text tone="primary" style={{ fontWeight: '600' }}>{`Seu XP subiu para o nível ${xpProgress(xpTotal).level}!`}</Text> : null}
           </View>
         ) : null}
       </View>

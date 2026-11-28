@@ -3,6 +3,7 @@ import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AuthModule } from './auth/auth.module';
 import { ContentModule } from './content/content.module';
+import { DictionaryModule } from './dictionary/dictionary.module';
 import { HealthModule } from './health/health.module';
 import { NotebookModule } from './notebook/notebook.module';
 import { PrismaModule } from './prisma/prisma.module';
@@ -20,6 +21,7 @@ import { StatsModule } from './stats/stats.module';
     ReviewModule,
     ProgressModule,
     NotebookModule,
+    DictionaryModule,
     HealthModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

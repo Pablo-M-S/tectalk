@@ -15,7 +15,7 @@ async function readSeen(userId: string): Promise<string[]> {
  * Controla se o tutorial de uma tela já foi visto neste aparelho pela conta atual.
  * Enquanto lê o que foi salvo, não mostra nada, para o pop-up não piscar.
  */
-export function useTour(id: TourId): { visible: boolean; dismiss: () => void } {
+export function useTour(id: TourId): { visible: boolean; ready: boolean; dismiss: () => void } {
   const userId = useAuth((state) => state.user?.id);
   const [state, setState] = useState<'loading' | 'show' | 'hidden'>('loading');
 
@@ -36,5 +36,5 @@ export function useTour(id: TourId): { visible: boolean; dismiss: () => void } {
     void readSeen(userId).then((seen) => SecureStore.setItemAsync(tourKey(userId), JSON.stringify(withSeen(seen, id))).catch(() => {}));
   }, [userId, id]);
 
-  return { visible: state === 'show', dismiss };
+  return { visible: state === 'show', ready: state !== 'loading', dismiss };
 }

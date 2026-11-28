@@ -62,7 +62,7 @@ export function XpBar({ xp, from }: Props) {
   return (
     <View
       accessible
-      accessibilityLabel={`Nível ${now.level}, ${now.into} de ${now.needed} XP`}
+      accessibilityLabel={`XP nível ${now.level}, ${now.into} de ${now.needed} XP`}
       style={{ flexDirection: 'row', alignItems: 'center' }}
     >
       <View style={{ width: ICON, height: ICON, zIndex: 2 }}>
@@ -74,7 +74,7 @@ export function XpBar({ xp, from }: Props) {
 
       <View style={{ flex: 1, marginLeft: -14, gap: 4 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingLeft: 20 }}>
-          <Text variant="label" style={{ color: theme.xp }}>{`Nível ${now.level}`}</Text>
+          <Text variant="label" style={{ color: theme.xp }}>{`XP nível ${now.level}`}</Text>
           <Text variant="caption" tone="muted">{`${now.into} / ${now.needed} XP`}</Text>
         </View>
         <View style={{ height: BAR, borderRadius: BAR / 2, backgroundColor: theme.xpSoft, overflow: 'hidden' }}>

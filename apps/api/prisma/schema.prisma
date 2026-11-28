@@ -79,6 +79,7 @@ model User {
   completions LessonCompletion[]
   cards       ReviewCard[]
   notebook    NotebookEntry[]
+  dictionary  DictionaryMark[]
 
   @@map("users")
 }
@@ -109,6 +110,7 @@ model Track {
   units    Unit[]
   cards    ReviewCard[]
   notebook NotebookEntry[]
+  dictionary DictionaryMark[]
 
   @@unique([profession, sourceLanguage, targetLanguage])
   @@map("tracks")
@@ -188,6 +190,7 @@ model Term {
   levels    LevelTerm[]
   cards     ReviewCard[]
   notebook  NotebookEntry[]
+  dictionary DictionaryMark[]
 
   @@index([domain, status])
   @@map("terms")
@@ -338,4 +341,20 @@ model NotebookEntry {
   @@unique([userId, termId, trackId])
   @@index([userId, trackId, status])
   @@map("notebook_entries")
+}
+
+/// Meu dicionário: termos que o usuário marcou como memorizados.
+model DictionaryMark {
+  userId      String   @db.Uuid
+  termId      String   @db.Uuid
+  trackId     String   @db.Uuid
+  memorizedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  term  Term  @relation(fields: [termId], references: [id], onDelete: Cascade)
+  track Track @relation(fields: [trackId], references: [id], onDelete: Cascade)
+
+  @@id([userId, termId, trackId])
+  @@index([userId])
+  @@map("dictionary_marks")
 }

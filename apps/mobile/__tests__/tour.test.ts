@@ -1,5 +1,5 @@
 import { parseSeen, tourKey, withSeen } from '../src/lib/tour-seen';
-import { lessonsTour, notebookTour } from '../src/lib/tour-content';
+import { dictionaryTour, lessonsTour, notebookTour } from '../src/lib/tour-content';
 
 describe('tutorial de primeira vez', () => {
   it('usa uma chave válida para o SecureStore', () => {
@@ -10,7 +10,7 @@ describe('tutorial de primeira vez', () => {
     expect(parseSeen(null)).toEqual([]);
     expect(parseSeen('{oops')).toEqual([]);
     expect(parseSeen('{"a":1}')).toEqual([]);
-    expect(parseSeen('["lessons","x",3,"notebook"]')).toEqual(['lessons', 'notebook']);
+    expect(parseSeen('["lessons","x",3,"notebook","dictionaryHint"]')).toEqual(['lessons', 'notebook', 'dictionaryHint']);
   });
 
   it('marca como visto sem duplicar', () => {
@@ -20,9 +20,9 @@ describe('tutorial de primeira vez', () => {
   });
 
   it('cada página tem título único e texto', () => {
-    for (const slides of [lessonsTour, notebookTour(3)]) {
+    for (const slides of [lessonsTour, notebookTour(3), dictionaryTour]) {
       expect(new Set(slides.map((s) => s.title)).size).toBe(slides.length);
-      expect(slides.every((s) => s.body.length > 30)).toBe(true);
+      expect(slides.every((s) => s.body.length > 30 && s.icons.length > 0)).toBe(true);
     }
     expect(notebookTour(3)[1].body).toContain('3 vezes');
   });

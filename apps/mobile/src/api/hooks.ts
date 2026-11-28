@@ -5,6 +5,7 @@ import { currentBasicAccuracy } from '@/lib/basic-stats';
 import { request } from './client';
 import type {
   CompleteResponse,
+  DictionaryState,
   DueResponse,
   ExerciseResult,
   LessonSession,
@@ -191,6 +192,48 @@ export function useNotebookMaster(slug: string | undefined) {
     onSuccess: (state) => {
       client.setQueryData(['notebook', slug ?? ''], state);
       void client.invalidateQueries({ queryKey: ['due-count'] });
+      void client.invalidateQueries({ queryKey: ['dictionary'] });
+      void client.invalidateQueries({ queryKey: queryKeys.stats });
+    },
+  });
+}
+
+export function useDictionary(slug: string | undefined) {
+  return useQuery({
+    queryKey: ['dictionary', slug ?? ''] as const,
+    queryFn: () => request<DictionaryState>(`/v1/dictionary/${slug}`),
+    enabled: Boolean(slug),
+  });
+}
+
+/** Marca ou desmarca uma palavra. A lista muda na hora; se o servidor recusar, volta ao que estava. */
+export function useDictionaryMark(slug: string | undefined) {
+  const client = useQueryClient();
+  const key = ['dictionary', slug ?? ''] as const;
+  return useMutation({
+    mutationFn: (input: { termId: string; memorized: boolean }) =>
+      request<{ termId: string; memorized: boolean; total: number }>(`/v1/dictionary/${slug}/mark`, {
+        method: 'POST',
+        body: input,
+      }),
+    onMutate: async (input) => {
+      await client.cancelQueries({ queryKey: key });
+      const previous = client.getQueryData<DictionaryState>(key);
+      if (previous) {
+        const entries = previous.entries.map((e) => (e.termId === input.termId ? { ...e, memorized: input.memorized } : e));
+        client.setQueryData<DictionaryState>(key, {
+          ...previous,
+          entries,
+          memorizedCount: entries.filter((e) => e.memorized).length,
+        });
+      }
+      return { previous };
+    },
+    onError: (_error, _input, context) => {
+      if (context?.previous) client.setQueryData(key, context.previous);
+    },
+    onSettled: () => {
+      void client.invalidateQueries({ queryKey: queryKeys.stats });
     },
   });
 }

@@ -120,6 +120,11 @@ export class NotebookService {
         results: [{ termId, correct: true }],
         now: new Date(),
       });
+      await tx.dictionaryMark.upsert({
+        where: { userId_termId_trackId: { userId, termId, trackId: track.id } },
+        create: { userId, termId, trackId: track.id },
+        update: {},
+      });
     });
     return this.state(userId, trackSlug);
   }

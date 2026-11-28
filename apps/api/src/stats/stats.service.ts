@@ -53,12 +53,13 @@ export class StatsService {
     };
   }
 
-  async get(userId: string): Promise<StatsSnapshot & { practicedToday: boolean }> {
+  async get(userId: string): Promise<StatsSnapshot & { practicedToday: boolean; memorizedWords: number }> {
     const user = await this.prisma.user.findUniqueOrThrow({
       where: { id: userId },
       select: { timezone: true, stats: true },
     });
 
+    const memorizedWords = await this.prisma.dictionaryMark.count({ where: { userId } });
     const today = localDate(new Date(), user.timezone);
     const stats = user.stats;
     const lastActiveOn = stats?.lastActiveOn ?? null;
@@ -69,6 +70,7 @@ export class StatsService {
       currentStreak: alive ? (stats?.currentStreak ?? 0) : 0,
       longestStreak: stats?.longestStreak ?? 0,
       practicedToday: lastActiveOn === today,
+      memorizedWords,
     };
   }
 }
