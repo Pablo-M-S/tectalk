@@ -19,6 +19,18 @@ async function withRetry<T>(operation: () => Promise<T>, attempts = 6): Promise<
   }
 }
 
+// SEED_LESSONS="unidade/licao,unidade/licao" limita o seed às lições listadas; sem a variável, tudo.
+function lessonFilter(): Set<string> | null {
+  const raw = process.env.SEED_LESSONS?.trim();
+  if (!raw) return null;
+  return new Set(
+    raw
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean),
+  );
+}
+
 async function main(): Promise<void> {
   const contentDir = join(__dirname, 'content');
   const files = process.argv[2]
@@ -65,8 +77,11 @@ async function seedFile(prisma: PrismaClient, file: string): Promise<void> {
           morphemeIds.set(m.form, row.id);
         }
 
+        const only = lessonFilter();
         let termCount = 0;
         for (const unitInput of content.units) {
+          const selected = unitInput.lessons.filter((l) => !only || only.has(`${unitInput.slug}/${l.slug}`));
+          if (selected.length === 0) continue;
           const unit = await tx.unit.upsert({
             where: { trackId_slug: { trackId: track.id, slug: unitInput.slug } },
             create: {
@@ -78,7 +93,7 @@ async function seedFile(prisma: PrismaClient, file: string): Promise<void> {
             update: { title: unitInput.title, position: unitInput.position },
           });
 
-          for (const lessonInput of unitInput.lessons) {
+          for (const lessonInput of selected) {
             const lesson = await tx.lesson.upsert({
               where: { unitId_slug: { unitId: unit.id, slug: lessonInput.slug } },
               create: {
