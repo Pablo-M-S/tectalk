@@ -1,0 +1,1816 @@
+{
+  "status": "PUBLISHED",
+  "track": {
+    "slug": "particulas-pt-ja",
+    "profession": "particulas",
+    "sourceLanguage": "PT",
+    "targetLanguage": "JA",
+    "title": "Partículas",
+    "description": "As partículas do japonês, uma de cada vez, em um ciclo de revisão.",
+    "position": 30
+  },
+  "morphemes": [],
+  "units": [
+    {
+      "slug": "particulas-japonesas",
+      "title": "Partículas japonesas",
+      "position": 1,
+      "lessons": [
+        {
+          "slug": "particulas-1",
+          "title": "Básicas",
+          "position": 1,
+          "terms": [
+            {
+              "slug": "particle-topic-wa",
+              "locales": {
+                "PT": {
+                  "text": "tópico da frase",
+                  "definition": "Marca o tópico: aquilo sobre o que se fala. Escreve-se は, mas lê-se “wa”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "は",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "wa",
+                  "usageNote": "Vem depois do assunto da conversa e equivale a “quanto a…”. Não indica quem faz a ação, papel que cabe ao が. Como partícula, は soa “wa” e não “ha”.",
+                  "collocations": [
+                    "私は〜です",
+                    "これは〜です",
+                    "〜は何ですか"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "私は学生です。",
+                  "answer": "は",
+                  "translation": "Eu sou estudante.",
+                  "reading": "わたしはがくせいです。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "これは本です。",
+                  "answer": "は",
+                  "translation": "Isto é um livro.",
+                  "reading": "これはほんです。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-subject-ga",
+              "locales": {
+                "PT": {
+                  "text": "sujeito da frase",
+                  "definition": "Marca o sujeito, quem faz ou é algo, sobretudo quando é informação nova ou se quer destacá-lo.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "が",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "ga",
+                  "usageNote": "Usa-se com o sujeito novo na conversa, em perguntas com palavras interrogativas (誰が, 何が) e com 好き, 嫌い, できる e わかる. Compare: 私は猫が好きです, em que は marca o tópico e が marca o objeto do gosto.",
+                  "collocations": [
+                    "誰が〜",
+                    "〜が好きです",
+                    "〜ができます"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "誰が来ましたか。",
+                  "answer": "が",
+                  "translation": "Quem veio?",
+                  "reading": "だれがきましたか。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "猫が好きです。",
+                  "answer": "が",
+                  "translation": "Eu gosto de gatos.",
+                  "reading": "ねこがすきです。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-object-wo",
+              "locales": {
+                "PT": {
+                  "text": "objeto direto",
+                  "definition": "Marca o objeto direto: aquilo sobre o que a ação recai. Escreve-se を, mas lê-se “o”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "を",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "o",
+                  "usageNote": "Fica entre o objeto e o verbo, como em 水を飲みます. Também marca o lugar por onde se passa, como em 道を歩く. Só existe como partícula e nunca começa uma palavra.",
+                  "collocations": [
+                    "〜を食べる",
+                    "〜を飲む",
+                    "〜を読む"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "水を飲みます。",
+                  "answer": "を",
+                  "translation": "Eu bebo água.",
+                  "reading": "みずをのみます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "本を読みます。",
+                  "answer": "を",
+                  "translation": "Eu leio um livro.",
+                  "reading": "ほんをよみます。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-target-ni",
+              "locales": {
+                "PT": {
+                  "text": "destino, tempo e lugar de existência",
+                  "definition": "Indica o ponto de chegada, o horário, o lugar onde algo existe e quem recebe a ação.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "に",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "ni",
+                  "usageNote": "Usos principais: horário (七時に), destino (学校に行く), lugar onde algo está (机の上にある) e destinatário (友達にあげる). Com ir e voltar, に e へ são quase intercambiáveis.",
+                  "collocations": [
+                    "七時に",
+                    "〜に行く",
+                    "〜に住む"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "七時に起きます。",
+                  "answer": "に",
+                  "translation": "Eu acordo às sete horas.",
+                  "reading": "しちじにおきます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "学校に行きます。",
+                  "answer": "に",
+                  "translation": "Eu vou à escola.",
+                  "reading": "がっこうにいきます。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-means-de",
+              "locales": {
+                "PT": {
+                  "text": "local da ação e meio",
+                  "definition": "Indica onde a ação acontece e o meio ou o instrumento usado.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "で",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "de",
+                  "usageNote": "Compare に e で: に mostra onde algo está e で mostra onde algo acontece. Também indica o meio de transporte (バスで), o material e, em alguns casos, a causa.",
+                  "collocations": [
+                    "バスで",
+                    "図書館で",
+                    "日本語で"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "図書館で勉強します。",
+                  "answer": "で",
+                  "translation": "Eu estudo na biblioteca.",
+                  "reading": "としょかんでべんきょうします。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "バスで行きます。",
+                  "answer": "で",
+                  "translation": "Eu vou de ônibus.",
+                  "reading": "バスでいきます。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-possessive-no",
+              "locales": {
+                "PT": {
+                  "text": "posse e ligação entre substantivos",
+                  "definition": "Liga dois substantivos para indicar posse, origem, tipo ou assunto. Equivale a “de”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "の",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "no",
+                  "usageNote": "A ordem é inversa à do português: 私の本 é, literalmente, “o livro de mim”, ou seja, “meu livro”. O possuidor ou o modificador vem sempre antes de の.",
+                  "collocations": [
+                    "私の〜",
+                    "日本の〜",
+                    "〜の中"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "私の本です。",
+                  "answer": "の",
+                  "translation": "É o meu livro.",
+                  "reading": "わたしのほんです。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "日本の車です。",
+                  "answer": "の",
+                  "translation": "É um carro japonês.",
+                  "reading": "にほんのくるまです。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-with-to",
+              "locales": {
+                "PT": {
+                  "text": "e, com e citação",
+                  "definition": "Liga substantivos como “e” (lista completa), indica companhia (“com”) e marca o que se diz ou pensa.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "と",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "to",
+                  "usageNote": "Como “e”, só liga substantivos e fecha a lista; para listas abertas use や. Também indica com quem se faz algo (友達と行く) e abre citações (〜と言う).",
+                  "collocations": [
+                    "AとB",
+                    "友達と",
+                    "〜と言う"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "友達と映画を見ます。",
+                  "answer": "と",
+                  "translation": "Eu vejo um filme com um amigo.",
+                  "reading": "ともだちとえいがをみます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "パンと牛乳を買います。",
+                  "answer": "と",
+                  "translation": "Eu compro pão e leite.",
+                  "reading": "パンとぎゅうにゅうをかいます。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-also-mo",
+              "locales": {
+                "PT": {
+                  "text": "também",
+                  "definition": "Significa “também”: substitui は ou が quando o mesmo vale para outro tópico.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "も",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "mo",
+                  "usageNote": "Não se junta a は nem a が: diz-se 私も学生です. Com palavras como 何 e 誰 e um verbo negativo, significa “nem”: 何も食べません.",
+                  "collocations": [
+                    "私も〜",
+                    "AもBも",
+                    "何も〜ない"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "私も学生です。",
+                  "answer": "も",
+                  "translation": "Eu também sou estudante.",
+                  "reading": "わたしもがくせいです。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "これも本です。",
+                  "answer": "も",
+                  "translation": "Isto também é um livro.",
+                  "reading": "これもほんです。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-direction-e",
+              "locales": {
+                "PT": {
+                  "text": "direção",
+                  "definition": "Indica a direção do movimento. Escreve-se へ, mas lê-se “e”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "へ",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "e",
+                  "usageNote": "Com ir, voltar e vir, へ pode ser trocada por に: へ enfatiza a direção e に, o ponto de chegada. Como partícula, へ soa “e”.",
+                  "collocations": [
+                    "〜へ行く",
+                    "〜へ帰る",
+                    "〜へようこそ"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "東京へ行きます。",
+                  "answer": "へ",
+                  "translation": "Eu vou a Tóquio.",
+                  "reading": "とうきょうへいきます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "家へ帰ります。",
+                  "answer": "へ",
+                  "translation": "Eu volto para casa.",
+                  "reading": "いえへかえります。"
+                }
+              ],
+              "segments": {}
+            }
+          ]
+        },
+        {
+          "slug": "particulas-2",
+          "title": "Origem, limite e lista",
+          "position": 2,
+          "terms": [
+            {
+              "slug": "particle-from-kara",
+              "locales": {
+                "PT": {
+                  "text": "de, desde e porque",
+                  "definition": "Indica o ponto de partida no espaço ou no tempo (“de”, “desde”) e também o motivo (“porque”).",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "から",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "kara",
+                  "usageNote": "Forma par com まで: 九時から五時まで. Depois de uma frase, から dá a razão, como em 暑いから、窓を開けます.",
+                  "collocations": [
+                    "〜から〜まで",
+                    "駅から",
+                    "〜ですから"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "九時から働きます。",
+                  "answer": "から",
+                  "translation": "Eu trabalho a partir das nove.",
+                  "reading": "くじからはたらきます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "友達から手紙が来ました。",
+                  "answer": "から",
+                  "translation": "Chegou uma carta de um amigo.",
+                  "reading": "ともだちからてがみがきました。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-until-made",
+              "locales": {
+                "PT": {
+                  "text": "até",
+                  "definition": "Indica o limite no espaço ou no tempo: “até”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "まで",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "made",
+                  "usageNote": "Forma par com から (de… até…). Com まで, a ação continua até o limite. Não confunda com までに, que indica um prazo final.",
+                  "collocations": [
+                    "〜まで",
+                    "〜から〜まで",
+                    "駅まで"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "五時まで働きます。",
+                  "answer": "まで",
+                  "translation": "Eu trabalho até as cinco.",
+                  "reading": "ごじまではたらきます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "駅まで歩きます。",
+                  "answer": "まで",
+                  "translation": "Eu caminho até a estação.",
+                  "reading": "えきまであるきます。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-than-yori",
+              "locales": {
+                "PT": {
+                  "text": "comparação (do que)",
+                  "definition": "Indica o ponto de comparação: “do que”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "より",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "yori",
+                  "usageNote": "Em AはBより〜, A é mais “…” do que B. A coisa com a qual se compara vem antes de より.",
+                  "collocations": [
+                    "AはBより〜",
+                    "〜より〜ほうが",
+                    "思ったより"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "電車はバスより速いです。",
+                  "answer": "より",
+                  "translation": "O trem é mais rápido que o ônibus.",
+                  "reading": "でんしゃはバスよりはやいです。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "今日は昨日より暑いです。",
+                  "answer": "より",
+                  "translation": "Hoje está mais quente que ontem.",
+                  "reading": "きょうはきのうよりあついです。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-and-ya",
+              "locales": {
+                "PT": {
+                  "text": "e (lista aberta)",
+                  "definition": "Liga substantivos numa lista incompleta: “e… e outros”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "や",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "ya",
+                  "usageNote": "Ao contrário de と, que fecha a lista, や sugere que há mais itens além dos citados. Costuma vir com など no fim.",
+                  "collocations": [
+                    "AやB",
+                    "AやBなど",
+                    "本や雑誌"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "本や雑誌を読みます。",
+                  "answer": "や",
+                  "translation": "Eu leio livros, revistas e outros.",
+                  "reading": "ほんやざっしをよみます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "机の上にペンやノートがあります。",
+                  "answer": "や",
+                  "translation": "Sobre a mesa há canetas, cadernos e outros itens.",
+                  "reading": "つくえのうえにペンやノートがあります。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-question-ka",
+              "locales": {
+                "PT": {
+                  "text": "pergunta e alternativa",
+                  "definition": "No fim da frase, faz uma pergunta. Entre duas palavras, indica alternativa: “ou”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "か",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "ka",
+                  "usageNote": "Em frases educadas, basta acrescentar か ao fim: 学生ですか. Entre dois itens, dá a ideia de “um ou outro”. Na escrita, か dispensa o ponto de interrogação.",
+                  "collocations": [
+                    "〜ですか",
+                    "〜ますか",
+                    "AかB"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "あなたは学生ですか。",
+                  "answer": "か",
+                  "translation": "Você é estudante?",
+                  "reading": "あなたはがくせいですか。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "コーヒーか紅茶を飲みます。",
+                  "answer": "か",
+                  "translation": "Eu bebo café ou chá.",
+                  "reading": "コーヒーかこうちゃをのみます。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-such-as-toka",
+              "locales": {
+                "PT": {
+                  "text": "exemplos informais",
+                  "definition": "Cita exemplos de forma informal: “tipo”, “coisas como”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "とか",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "toka",
+                  "usageNote": "Parecida com や, mas mais coloquial. Em geral se repete depois de cada item (寿司とかラーメンとか) e também suaviza afirmações.",
+                  "collocations": [
+                    "AとかB",
+                    "〜とか〜とか",
+                    "映画とか"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "休みの日は映画とか見ます。",
+                  "answer": "とか",
+                  "translation": "Nos dias de folga, eu vejo filmes e coisas assim.",
+                  "reading": "やすみのひはえいがとかみます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "寿司とかが好きです。",
+                  "answer": "とか",
+                  "translation": "Eu gosto de coisas como sushi.",
+                  "reading": "すしとかがすきです。"
+                }
+              ],
+              "segments": {}
+            }
+          ]
+        },
+        {
+          "slug": "particulas-3",
+          "title": "Fim de frase",
+          "position": 3,
+          "terms": [
+            {
+              "slug": "particle-final-ne",
+              "locales": {
+                "PT": {
+                  "text": "pedir concordância",
+                  "definition": "No fim da frase, busca concordância ou confirma algo: “né?”, “não é?”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "ね",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "ne",
+                  "usageNote": "Suaviza a frase e cria cumplicidade com quem ouve. Com entonação descendente, concorda; com entonação ascendente, pede confirmação.",
+                  "collocations": [
+                    "いい天気ですね",
+                    "そうですね",
+                    "〜ですよね"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "いい天気ですね。",
+                  "answer": "ね",
+                  "translation": "Que tempo bom, né?",
+                  "reading": "いいてんきですね。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "今日は寒いですね。",
+                  "answer": "ね",
+                  "translation": "Hoje está frio, né?",
+                  "reading": "きょうはさむいですね。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-final-yo",
+              "locales": {
+                "PT": {
+                  "text": "dar uma informação nova",
+                  "definition": "No fim da frase, afirma ou avisa algo que a outra pessoa talvez não saiba.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "よ",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "yo",
+                  "usageNote": "Dá ênfase e transmite “fique sabendo”. Em tom forte pode soar insistente. Combinada com ね (よね), mistura aviso e confirmação.",
+                  "collocations": [
+                    "〜ですよ",
+                    "〜ますよ",
+                    "そうですよ"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "これは私の本ですよ。",
+                  "answer": "よ",
+                  "translation": "Este é o meu livro, viu?",
+                  "reading": "これはわたしのほんですよ。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "もう行きますよ。",
+                  "answer": "よ",
+                  "translation": "Já estou indo, viu?",
+                  "reading": "もういきますよ。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-final-kana",
+              "locales": {
+                "PT": {
+                  "text": "dúvida para si mesmo",
+                  "definition": "No fim da frase, expressa dúvida ou uma pergunta feita a si mesmo: “será que…?”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "かな",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "kana",
+                  "usageNote": "É informal e aparece entre amigos ou quando se fala consigo. Na fala feminina tradicional, também se usa かしら.",
+                  "collocations": [
+                    "〜かな",
+                    "いいかな",
+                    "大丈夫かな"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "明日は雨かな。",
+                  "answer": "かな",
+                  "translation": "Será que amanhã vai chover?",
+                  "reading": "あしたはあめかな。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "これでいいかな。",
+                  "answer": "かな",
+                  "translation": "Será que assim está bom?"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-final-kashira",
+              "locales": {
+                "PT": {
+                  "text": "dúvida (fala feminina)",
+                  "definition": "Equivale a かな na fala feminina tradicional: “será que…?”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "かしら",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "kashira",
+                  "usageNote": "Soa delicado e é mais comum na fala feminina, na ficção e na fala de pessoas mais velhas. Homens costumam usar かな.",
+                  "collocations": [
+                    "〜かしら",
+                    "どうしたのかしら",
+                    "いいかしら"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "明日は雨かしら。",
+                  "answer": "かしら",
+                  "translation": "Será que amanhã vai chover?",
+                  "reading": "あしたはあめかしら。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "これでいいかしら。",
+                  "answer": "かしら",
+                  "translation": "Será que assim está bom?"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-final-wa",
+              "locales": {
+                "PT": {
+                  "text": "ênfase suave (fala feminina)",
+                  "definition": "No fim da frase, suaviza ou enfatiza, na fala feminina tradicional.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "わ",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "wa",
+                  "usageNote": "Hoje aparece mais na ficção e na fala educada feminina. Não confunda com は, que também soa “wa”, mas marca o tópico e fica no meio da frase.",
+                  "collocations": [
+                    "〜わ",
+                    "きれいだわ",
+                    "行くわ"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "とてもきれいだわ。",
+                  "answer": "わ",
+                  "translation": "Que lindo!"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "私も行くわ。",
+                  "answer": "わ",
+                  "translation": "Eu também vou.",
+                  "reading": "わたしもいくわ。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-final-zo",
+              "locales": {
+                "PT": {
+                  "text": "ênfase masculina",
+                  "definition": "No fim da frase, dá ênfase forte ou chama a atenção, na fala masculina informal.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "ぞ",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "zo",
+                  "usageNote": "Soa brusca. Evite com superiores e em situações formais. Aparece em avisos (危ないぞ) e para animar a si mesmo (行くぞ).",
+                  "collocations": [
+                    "行くぞ",
+                    "危ないぞ",
+                    "やるぞ"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "行くぞ。",
+                  "answer": "ぞ",
+                  "translation": "Vamos lá!",
+                  "reading": "いくぞ。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "危ないぞ。",
+                  "answer": "ぞ",
+                  "translation": "Cuidado, é perigoso!",
+                  "reading": "あぶないぞ。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-final-ze",
+              "locales": {
+                "PT": {
+                  "text": "convite ou ênfase masculina",
+                  "definition": "No fim da frase, convida ou enfatiza com ar de camaradagem, na fala masculina informal.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "ぜ",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "ze",
+                  "usageNote": "Costuma vir com a forma volitiva (行こうぜ) para convidar. É coloquial e comum entre amigos.",
+                  "collocations": [
+                    "〜ようぜ",
+                    "行こうぜ",
+                    "やろうぜ"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "行こうぜ。",
+                  "answer": "ぜ",
+                  "translation": "Vamos!",
+                  "reading": "いこうぜ。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "さあ、始めようぜ。",
+                  "answer": "ぜ",
+                  "translation": "Vamos, vamos começar!",
+                  "reading": "さあ、はじめようぜ。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-final-na",
+              "locales": {
+                "PT": {
+                  "text": "proibição",
+                  "definition": "Depois do verbo na forma do dicionário, proíbe: “não faça…”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "な",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "na",
+                  "usageNote": "Verbo na forma do dicionário mais な forma uma ordem negativa direta e dura, como em 行くな. É informal e soa brusca; em frases educadas usa-se 〜ないでください.",
+                  "collocations": [
+                    "行くな",
+                    "忘れるな",
+                    "触るな"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "行くな。",
+                  "answer": "な",
+                  "translation": "Não vá.",
+                  "reading": "いくな。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "忘れるな。",
+                  "answer": "な",
+                  "translation": "Não esqueça.",
+                  "reading": "わすれるな。"
+                }
+              ],
+              "segments": {}
+            }
+          ]
+        },
+        {
+          "slug": "particulas-4",
+          "title": "Limitar e enfatizar",
+          "position": 4,
+          "terms": [
+            {
+              "slug": "particle-only-dake",
+              "locales": {
+                "PT": {
+                  "text": "apenas",
+                  "definition": "Limita a uma só coisa ou quantidade: “apenas”, “somente”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "だけ",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "dake",
+                  "usageNote": "Pode vir com verbo afirmativo: 水だけ飲みます. Compare com しか, que exige verbo negativo.",
+                  "collocations": [
+                    "〜だけ",
+                    "一つだけ",
+                    "それだけ"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "水だけ飲みます。",
+                  "answer": "だけ",
+                  "translation": "Eu bebo apenas água.",
+                  "reading": "みずだけのみます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "一つだけ買いました。",
+                  "answer": "だけ",
+                  "translation": "Eu comprei apenas um.",
+                  "reading": "ひとつだけかいました。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-nothing-but-shika",
+              "locales": {
+                "PT": {
+                  "text": "só (com verbo negativo)",
+                  "definition": "Significa “só”, mas exige verbo negativo: “não… senão”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "しか",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "shika",
+                  "usageNote": "A frase é negativa na forma e positiva no sentido: 百円しかありません quer dizer “só tenho cem ienes” e enfatiza que é pouco.",
+                  "collocations": [
+                    "〜しかない",
+                    "〜しか〜ません",
+                    "一つしか"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "百円しかありません。",
+                  "answer": "しか",
+                  "translation": "Eu só tenho cem ienes.",
+                  "reading": "ひゃくえんしかありません。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "水しか飲みません。",
+                  "answer": "しか",
+                  "translation": "Eu só bebo água.",
+                  "reading": "みずしかのみません。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-nothing-but-bakari",
+              "locales": {
+                "PT": {
+                  "text": "só, sempre a mesma coisa",
+                  "definition": "Indica que só ou quase só se faz ou se tem algo; depois de た, também significa “acabou de”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "ばかり",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "bakari",
+                  "usageNote": "Costuma ter um tom de crítica: ゲームばかりしている. Depois do verbo em た, indica algo recém-feito: 食べたばかり.",
+                  "collocations": [
+                    "〜ばかり",
+                    "〜てばかり",
+                    "〜たばかり"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "肉ばかり食べます。",
+                  "answer": "ばかり",
+                  "translation": "Eu só como carne.",
+                  "reading": "にくばかりたべます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "彼はゲームばかりしています。",
+                  "answer": "ばかり",
+                  "translation": "Ele só fica jogando.",
+                  "reading": "かれはゲームばかりしています。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-extent-hodo",
+              "locales": {
+                "PT": {
+                  "text": "quantidade aproximada e grau",
+                  "definition": "Indica quantidade aproximada (“cerca de”) e grau (“tanto quanto”).",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "ほど",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "hodo",
+                  "usageNote": "Em frases negativas compara: AはBほど〜ない quer dizer “A não é tão… quanto B”. Com quantidades, dá a ideia de aproximação.",
+                  "collocations": [
+                    "〜ほど〜ない",
+                    "三時間ほど",
+                    "それほど"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "三時間ほど待ちました。",
+                  "answer": "ほど",
+                  "translation": "Eu esperei umas três horas.",
+                  "reading": "さんじかんほどまちました。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "今日は昨日ほど寒くないです。",
+                  "answer": "ほど",
+                  "translation": "Hoje não está tão frio quanto ontem.",
+                  "reading": "きょうはきのうほどさむくないです。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-about-kurai",
+              "locales": {
+                "PT": {
+                  "text": "aproximação",
+                  "definition": "Indica quantidade aproximada ou grau: “cerca de”, “mais ou menos”. Também se escreve ぐらい.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "くらい",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "kurai",
+                  "usageNote": "É muito comum com tempo, dinheiro e distância. A variante ぐらい tem o mesmo sentido, e a escolha é questão de costume.",
+                  "collocations": [
+                    "十分くらい",
+                    "どのくらい",
+                    "〜くらい"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "駅まで十分くらいです。",
+                  "answer": "くらい",
+                  "translation": "Até a estação são uns dez minutos.",
+                  "reading": "えきまでじゅっぷんくらいです。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "千円くらいかかります。",
+                  "answer": "くらい",
+                  "translation": "Custa cerca de mil ienes.",
+                  "reading": "せんえんくらいかかります。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-etcetera-nado",
+              "locales": {
+                "PT": {
+                  "text": "etc., entre outros",
+                  "definition": "Cita exemplos e sugere que há mais: “etc.”, “e outros”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "など",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "nado",
+                  "usageNote": "É um pouco mais formal que とか. Também suaviza a fala: コーヒーなどいかがですか significa “que tal um café, por exemplo?”.",
+                  "collocations": [
+                    "AやBなど",
+                    "本など",
+                    "〜などを"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "本やノートなどを買いました。",
+                  "answer": "など",
+                  "translation": "Eu comprei livros, cadernos e outros itens.",
+                  "reading": "ほんやノートなどをかいました。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "犬や猫などが好きです。",
+                  "answer": "など",
+                  "translation": "Eu gosto de cães, gatos e outros animais.",
+                  "reading": "いぬやねこなどがすきです。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-each-zutsu",
+              "locales": {
+                "PT": {
+                  "text": "cada, por vez",
+                  "definition": "Indica distribuição igual: “cada”, “por vez”, “aos poucos”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "ずつ",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "zutsu",
+                  "usageNote": "Vem depois de uma quantidade: 一人ずつ, 少しずつ. Mostra que a mesma quantidade se repete a cada vez ou para cada pessoa.",
+                  "collocations": [
+                    "一つずつ",
+                    "少しずつ",
+                    "二人ずつ"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "毎日、漢字を五つずつ覚えます。",
+                  "answer": "ずつ",
+                  "translation": "Eu memorizo cinco kanji por dia.",
+                  "reading": "まいにち、かんじをいつつずつおぼえます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "一人ずつ入ってください。",
+                  "answer": "ずつ",
+                  "translation": "Entrem um de cada vez, por favor.",
+                  "reading": "ひとりずつはいってください。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-even-demo",
+              "locales": {
+                "PT": {
+                  "text": "até mesmo e sugestão",
+                  "definition": "Dá o sentido de “até” ou “mesmo” e, em convites, sugere algo: “ou algo assim”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "でも",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "demo",
+                  "usageNote": "Em 子供でもできます, significa “até criança consegue”. Em お茶でも飲みませんか, suaviza o convite. No início da frase, でも funciona como conjunção e significa “mas”.",
+                  "collocations": [
+                    "お茶でも",
+                    "子供でも",
+                    "誰でも"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "お茶でも飲みませんか。",
+                  "answer": "でも",
+                  "translation": "Que tal tomarmos um chá ou algo assim?",
+                  "reading": "おちゃでものみませんか。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "子供でもできます。",
+                  "answer": "でも",
+                  "translation": "Até uma criança consegue.",
+                  "reading": "こどもでもできます。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-even-sae",
+              "locales": {
+                "PT": {
+                  "text": "até mesmo (ênfase)",
+                  "definition": "Destaca um extremo: “até mesmo”, “nem”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "さえ",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "sae",
+                  "usageNote": "Com verbo negativo, significa “nem”: 名前さえ知りません. Em 〜さえ〜ば, indica a condição mínima: 薬さえ飲めば治ります.",
+                  "collocations": [
+                    "〜さえ",
+                    "〜さえ〜ば",
+                    "名前さえ"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "名前さえ知りません。",
+                  "answer": "さえ",
+                  "translation": "Eu não sei nem o nome.",
+                  "reading": "なまえさえしりません。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "水さえ飲めません。",
+                  "answer": "さえ",
+                  "translation": "Não consigo beber nem água.",
+                  "reading": "みずさえのめません。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-even-sura",
+              "locales": {
+                "PT": {
+                  "text": "nem mesmo (formal)",
+                  "definition": "Como さえ, destaca um extremo: “nem mesmo”. Soa mais formal e literário.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "すら",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "sura",
+                  "usageNote": "Quase sempre vem com negação ou com um exemplo extremo. É menos comum na conversa do dia a dia do que さえ.",
+                  "collocations": [
+                    "〜すら",
+                    "〜ですら",
+                    "名前すら"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "漢字すら読めません。",
+                  "answer": "すら",
+                  "translation": "Não consigo ler nem kanji.",
+                  "reading": "かんじすらよめません。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "彼は自分の名前すら忘れました。",
+                  "answer": "すら",
+                  "translation": "Ele esqueceu até o próprio nome.",
+                  "reading": "かれはじぶんのなまえすらわすれました。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-emphasis-koso",
+              "locales": {
+                "PT": {
+                  "text": "justamente",
+                  "definition": "Enfatiza o elemento marcado: “justamente”, “é que”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "こそ",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "koso",
+                  "usageNote": "Aparece em respostas a agradecimentos e a cumprimentos (こちらこそ, “eu é que agradeço”) e em promessas (今度こそ, “desta vez, com certeza”).",
+                  "collocations": [
+                    "こちらこそ",
+                    "今度こそ",
+                    "今こそ"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "今度こそ頑張ります。",
+                  "answer": "こそ",
+                  "translation": "Desta vez, com certeza, vou me esforçar.",
+                  "reading": "こんどこそがんばります。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "こちらこそ、ありがとうございます。",
+                  "answer": "こそ",
+                  "translation": "Eu é que agradeço."
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-quote-tte",
+              "locales": {
+                "PT": {
+                  "text": "citação e tópico informal",
+                  "definition": "Em fala informal, cita o que alguém disse (“disse que…”) ou introduz o tópico (“quanto a…”).",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "って",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "tte",
+                  "usageNote": "É a forma coloquial de と (citação) e de というのは (tópico). É muito comum entre amigos, mas deve ser evitada em textos formais.",
+                  "collocations": [
+                    "〜って言う",
+                    "〜ってなに",
+                    "〜ってこと"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "田中さんって誰ですか。",
+                  "answer": "って",
+                  "translation": "Quem é esse Tanaka?",
+                  "reading": "たなかさんってだれですか。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "明日行くって言いました。",
+                  "answer": "って",
+                  "translation": "Eu disse que vou amanhã.",
+                  "reading": "あしたいくっていいました。"
+                }
+              ],
+              "segments": {}
+            }
+          ]
+        },
+        {
+          "slug": "particulas-5",
+          "title": "Conectar frases",
+          "position": 5,
+          "terms": [
+            {
+              "slug": "particle-because-node",
+              "locales": {
+                "PT": {
+                  "text": "porque (razão objetiva)",
+                  "definition": "Liga uma razão ao resultado, de forma objetiva e educada: “como”, “porque”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "ので",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "node",
+                  "usageNote": "Soa mais objetivo e educado que から: 雨なので、行きません. Depois de substantivo e de adjetivo com な, usa-se なので.",
+                  "collocations": [
+                    "〜なので",
+                    "〜ので",
+                    "忙しいので"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "雨なので、家にいます。",
+                  "answer": "ので",
+                  "translation": "Como está chovendo, eu fico em casa.",
+                  "reading": "あめなので、いえにいます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "疲れたので、早く寝ます。",
+                  "answer": "ので",
+                  "translation": "Como estou cansado, vou dormir cedo.",
+                  "reading": "つかれたので、はやくねます。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-although-noni",
+              "locales": {
+                "PT": {
+                  "text": "apesar de",
+                  "definition": "Liga uma situação a um resultado inesperado: “apesar de”, “embora”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "のに",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "noni",
+                  "usageNote": "Expressa surpresa ou queixa: 勉強したのに、わかりません. Depois de substantivo e de adjetivo com な, usa-se なのに.",
+                  "collocations": [
+                    "〜のに",
+                    "〜なのに",
+                    "せっかく〜のに"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "勉強したのに、わかりません。",
+                  "answer": "のに",
+                  "translation": "Apesar de ter estudado, eu não entendo.",
+                  "reading": "べんきょうしたのに、わかりません。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "春なのに、まだ寒いです。",
+                  "answer": "のに",
+                  "translation": "Embora seja primavera, ainda faz frio.",
+                  "reading": "はるなのに、まださむいです。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-but-kedo",
+              "locales": {
+                "PT": {
+                  "text": "mas (informal)",
+                  "definition": "Liga duas frases em contraste: “mas”, “porém”, em tom informal.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "けど",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "kedo",
+                  "usageNote": "É a forma curta de けれど e けれども. Também serve para abrir uma conversa com suavidade: すみませんけど…",
+                  "collocations": [
+                    "〜けど",
+                    "〜けれど",
+                    "すみませんけど"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "高いけど、買います。",
+                  "answer": "けど",
+                  "translation": "É caro, mas eu vou comprar.",
+                  "reading": "たかいけど、かいます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "行きたいけど、時間がありません。",
+                  "answer": "けど",
+                  "translation": "Eu quero ir, mas não tenho tempo.",
+                  "reading": "いきたいけど、じかんがありません。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-and-also-shi",
+              "locales": {
+                "PT": {
+                  "text": "listar razões",
+                  "definition": "Enumera motivos ou qualidades: “e além disso”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "し",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "shi",
+                  "usageNote": "Soma razões que levam a uma conclusão: 安いし、便利です. Costuma haver dois ou mais motivos, e a conclusão vem no fim.",
+                  "collocations": [
+                    "〜し〜し",
+                    "安いし",
+                    "天気もいいし"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "安いし、便利です。",
+                  "answer": "し",
+                  "translation": "É barato e, além disso, prático.",
+                  "reading": "やすいし、べんりです。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "天気もいいし、散歩に行きます。",
+                  "answer": "し",
+                  "translation": "O tempo está bom e, além disso, vou passear.",
+                  "reading": "てんきもいいし、さんぽにいきます。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-if-ba",
+              "locales": {
+                "PT": {
+                  "text": "se (condição)",
+                  "definition": "Forma a condição: “se”. Liga-se ao verbo ou ao adjetivo na forma ba.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "ば",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "ba",
+                  "usageNote": "A forma em ば (行けば, 安ければ) indica uma condição da qual depende o resultado: 急げば、間に合います. Em 〜ば〜ほど, expressa “quanto mais… mais…”.",
+                  "collocations": [
+                    "〜ば",
+                    "〜ば〜ほど",
+                    "安ければ"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "安ければ、買います。",
+                  "answer": "ば",
+                  "translation": "Se for barato, eu compro.",
+                  "reading": "やすければ、かいます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "急げば、間に合います。",
+                  "answer": "ば",
+                  "translation": "Se você se apressar, chega a tempo.",
+                  "reading": "いそげば、まにあいます。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-things-like-tari",
+              "locales": {
+                "PT": {
+                  "text": "ações como exemplos",
+                  "definition": "Cita ações como exemplos de uma lista: “fazer coisas como…”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "たり",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "tari",
+                  "usageNote": "Costuma aparecer em par: 見たり、聞いたりします. Mostra exemplos e não esgota a lista. Com um só たり, como em 寝たりします, sugere que há outras ações. Depois de verbos como 読む e 遊ぶ, vira だり: 読んだり.",
+                  "collocations": [
+                    "〜たり〜たり",
+                    "寝たり",
+                    "食べたり"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "休みの日は寝たりします。",
+                  "answer": "たり",
+                  "translation": "Nos dias de folga, faço coisas como dormir.",
+                  "reading": "やすみのひはねたりします。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "家で映画を見たりします。",
+                  "answer": "たり",
+                  "translation": "Em casa, faço coisas como ver filmes.",
+                  "reading": "いえでえいがをみたりします。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-while-nagara",
+              "locales": {
+                "PT": {
+                  "text": "enquanto",
+                  "definition": "Liga duas ações simultâneas feitas pela mesma pessoa: “enquanto”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "ながら",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "nagara",
+                  "usageNote": "Usa-se a raiz do verbo (a forma masu sem ます) mais ながら. A ação principal fica no fim da frase: 音楽を聞きながら勉強します.",
+                  "collocations": [
+                    "〜ながら",
+                    "歩きながら",
+                    "食べながら"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "音楽を聞きながら勉強します。",
+                  "answer": "ながら",
+                  "translation": "Eu estudo ouvindo música.",
+                  "reading": "おんがくをききながらべんきょうします。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "歩きながら話します。",
+                  "answer": "ながら",
+                  "translation": "Eu falo enquanto caminho.",
+                  "reading": "あるきながらはなします。"
+                }
+              ],
+              "segments": {}
+            },
+            {
+              "slug": "particle-even-if-temo",
+              "locales": {
+                "PT": {
+                  "text": "mesmo que",
+                  "definition": "Liga uma condição a um resultado que não muda: “mesmo que”, “ainda que”.",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE"
+                },
+                "JA": {
+                  "text": "ても",
+                  "definition": "",
+                  "informalForms": [],
+                  "partOfSpeech": "PHRASE",
+                  "romanization": "temo",
+                  "usageNote": "Usa-se a forma te do verbo mais も: 雨が降っても行きます. Com adjetivo em い, fica 高くても. Em 〜てもいいですか, pede permissão.",
+                  "collocations": [
+                    "〜ても",
+                    "〜てもいいですか",
+                    "高くても"
+                  ]
+                }
+              },
+              "examples": [
+                {
+                  "language": "JA",
+                  "sentence": "雨が降っても行きます。",
+                  "answer": "ても",
+                  "translation": "Eu vou mesmo que chova.",
+                  "reading": "あめがふってもいきます。"
+                },
+                {
+                  "language": "JA",
+                  "sentence": "高くても買います。",
+                  "answer": "ても",
+                  "translation": "Eu compro mesmo que seja caro.",
+                  "reading": "たかくてもかいます。"
+                }
+              ],
+              "segments": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

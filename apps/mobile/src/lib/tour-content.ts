@@ -83,3 +83,49 @@ export const dictionaryTour: TourSlide[] = [
     body: `Cada palavra com ✓ enche a barra de Level. Para sair do Level 1 você precisa de ${FIRST_LEVEL_WORDS} palavras, e cada Level seguinte pede um pouco mais. Use a busca e os filtros para achar uma palavra.`,
   },
 ];
+
+export const alphabetsTour: TourSlide[] = [
+  {
+    icons: ['language-outline'],
+    title: 'Três escritas em uma frase',
+    body: 'O japonês mistura hiragana, katakana e kanji na mesma frase. Hiragana e katakana são alfabetos de sons: cada letra vale uma sílaba, como あ = a e か = ka. Cada um tem 46 caracteres básicos.',
+  },
+  {
+    icons: ['text-outline'],
+    title: 'Hiragana: a base',
+    body: 'Escreve as palavras japonesas e toda a gramática: partículas, terminações de verbos e adjetivos. Quase toda frase tem hiragana, por isso ele vem primeiro. Exemplo: ありがとう.',
+  },
+  {
+    icons: ['globe-outline'],
+    title: 'Katakana: palavras de fora',
+    body: 'Escreve palavras estrangeiras, nomes e termos técnicos, como ソフトウェア (software) e カテーテル (cateter). Como o TecTalk ensina o vocabulário da sua profissão, você vai encontrar muito katakana.',
+  },
+  {
+    icons: ['link-outline'],
+    title: 'Por que aprender os dois',
+    body: 'Uma frase comum usa tudo junto: 私はソフトウェアを使います (“eu uso software”). Sem os dois alfabetos você não lê nem a frase mais simples. Comece pelo hiragana, uma lição por dia.',
+  },
+];
+
+export const particlesTour: TourSlide[] = [
+  {
+    icons: ['chatbubble-ellipses-outline'],
+    title: 'O que são as partículas',
+    body: 'Partículas (助詞) são palavrinhas que vêm depois de outra palavra e mostram o papel dela na frase. O japonês não tem preposições como “de”, “em” e “para”: quem faz esse trabalho são elas. Em 私は学生です, a partícula は marca o tópico.',
+  },
+  {
+    icons: ['lock-open-outline', 'checkmark-circle'],
+    title: 'Uma de cada vez',
+    body: 'Você começa pela primeira partícula. Quando marcar ✓ a atual como memorizada, a próxima é liberada. Cada partícula memorizada conta como uma palavra na barra de Level.',
+  },
+  {
+    icons: ['repeat-outline'],
+    title: 'O exercício é um ciclo',
+    body: 'Ao tocar em Praticar, o exercício sempre começa pela primeira partícula que você aprendeu e segue em ordem até a última liberada. Não dá para começar do meio: o que você já aprendeu nunca fica para trás.',
+  },
+  {
+    icons: ['create-outline'],
+    title: 'Como responder',
+    body: 'Cada frase vem com uma partícula faltando (＿) e a tradução. Digite a partícula em hiragana ou em romaji, como wa para は. Errou? O app mostra a resposta e a explicação, e você segue em frente.',
+  },
+];

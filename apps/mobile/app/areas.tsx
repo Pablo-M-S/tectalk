@@ -110,7 +110,8 @@ export default function AreasScreen() {
 
   // Uma carta por profissão; os idiomas disponíveis ficam agrupados nela.
   const grouped = new Map<string, TrackSummary[]>();
-  for (const t of tracks.data) grouped.set(t.profession, [...(grouped.get(t.profession) ?? []), t]);
+  // As partículas têm tela própria, dentro das lições de japonês.
+  for (const t of tracks.data.filter((track) => track.profession !== 'particulas')) grouped.set(t.profession, [...(grouped.get(t.profession) ?? []), t]);
   const groups = [...grouped.values()];
   const order = LANGUAGES.map((l) => l.code as string);
   const byLanguage = (list: TrackSummary[]) =>

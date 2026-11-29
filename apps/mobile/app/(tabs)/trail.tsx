@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Pressable, RefreshControl, ScrollView, View } from 'react-native';
+import { ActivityIndicator, Animated, Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Redirect, useRouter } from 'expo-router';
-import { useActiveTrack, useStats, useTrack, useTracks } from '@/api/hooks';
+import { useActiveTrack, useParticles, useStats, useTrack, useTracks } from '@/api/hooks';
 import { useAuth } from '@/auth/store';
 import { useSelection } from '@/state/selection';
-import type { LessonNode } from '@/api/types';
+import type { LessonNode, TrackSummary } from '@/api/types';
 import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
 import { Flag } from '@/components/Flag';
@@ -15,7 +15,7 @@ import { Mascot } from '@/components/Mascot';
 import { HandPointer } from '@/components/HandPointer';
 import { LevelBar } from '@/components/LevelBar';
 import { ErrorState, LoadingState } from '@/components/States';
-import { lessonsTour } from '@/lib/tour-content';
+import { alphabetsTour, lessonsTour } from '@/lib/tour-content';
 import { useTour } from '@/lib/tour';
 import { useLoadingHold } from '@/lib/useLoadingHold';
 import { formatPercent } from '@/lib/text';
@@ -39,6 +39,65 @@ function Chip({ icon, label }: { icon: keyof typeof Ionicons.glyphMap; label: st
     >
       <Ionicons name={icon} size={16} color={theme.primary} />
       <Text variant="caption" style={{ fontWeight: '600' }}>{label}</Text>
+    </View>
+  );
+}
+
+const KANA = [
+  { slug: 'hiragana-pt-ja', sample: 'あ' },
+  { slug: 'katakana-pt-ja', sample: 'ア' },
+] as const;
+
+/** Alfabeto japonês dentro das lições: mostra o progresso e abre a lista de lições ao tocar. */
+function AlphabetCard({
+  summary,
+  sample,
+  defaultOpen,
+  onLesson,
+}: {
+  summary: TrackSummary;
+  sample: string;
+  defaultOpen: boolean;
+  onLesson: (lesson: LessonNode) => void;
+}) {
+  const theme = useTheme();
+  const [open, setOpen] = useState(defaultOpen);
+  const detail = useTrack(open ? summary.slug : undefined);
+  const done = summary.lessonCount > 0 && summary.completedCount >= summary.lessonCount;
+
+  return (
+    <View style={{ borderRadius: radius.lg, backgroundColor: theme.surface, borderWidth: 1, borderColor: theme.border, overflow: 'hidden' }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        onPress={() => setOpen((value) => !value)}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, opacity: pressed ? 0.85 : 1 })}
+      >
+        <View style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.primarySoft }}>
+          <Text variant="title" tone="primary">{sample}</Text>
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text variant="heading">{summary.title}</Text>
+          <Text variant="caption" tone="muted">
+            {done ? 'Concluído' : `${summary.completedCount} de ${summary.lessonCount} lições`}
+          </Text>
+        </View>
+        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={20} color={theme.muted} />
+      </Pressable>
+
+      {open ? (
+        <View style={{ gap: 10, padding: 14, paddingTop: 2 }}>
+          {detail.isPending ? <ActivityIndicator color={theme.primary} /> : null}
+          {detail.data?.units.map((unit) => (
+            <View key={unit.id} style={{ gap: 8 }}>
+              <Text variant="label" tone="muted">{unit.title}</Text>
+              {unit.lessons.map((lesson) => (
+                <LessonRow key={lesson.id} lesson={lesson} onPress={() => onLesson(lesson)} />
+              ))}
+            </View>
+          ))}
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -135,6 +194,9 @@ export default function TrailScreen() {
   }, [fallback, select]);
   const tour = useTour('lessons');
   const hint = useTour('dictionaryHint');
+  const kanaTour = useTour('alphabets');
+  const particles = useParticles(active.summary?.targetLanguage === 'JA');
+  const [kanaInfo, setKanaInfo] = useState(false);
   const holding = useLoadingHold(active.isLoading || Boolean(fallback) || (Boolean(active.slug) && track.isPending));
 
   const refresh = async () => {
@@ -156,6 +218,21 @@ export default function TrailScreen() {
 
   const summary = active.summary;
   const pointing = tour.ready && !tour.visible && hint.visible;
+
+  // Quem estuda japonês vê os alfabetos no topo das lições, antes das unidades da profissão.
+  const isAlphabet = summary?.profession === 'hiragana' || summary?.profession === 'katakana';
+  const kana =
+    summary?.targetLanguage === 'JA' && !isAlphabet
+      ? KANA.flatMap((k) => {
+          const found = tracks.data?.find((t) => t.slug === k.slug);
+          return found ? [{ ...k, summary: found }] : [];
+        })
+      : [];
+  const japanese = summary?.targetLanguage === 'JA' && !isAlphabet;
+  const particleTotal = particles.data?.total ?? 0;
+  const firstOpen = kana.find((k) => k.summary.completedCount < k.summary.lessonCount)?.slug;
+  const kanaIntro =
+    kana.length > 0 && kanaTour.ready && kanaTour.visible && tour.ready && !tour.visible && hint.ready && !hint.visible;
 
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: theme.bg }}>
@@ -257,6 +334,57 @@ export default function TrailScreen() {
           <Ionicons name="chevron-forward" size={18} color={theme.muted} />
         </Pressable>
 
+        {japanese && (kana.length > 0 || particleTotal > 0) ? (
+          <View style={{ gap: 10 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+              <Text variant="label" tone="muted">Fundamentos do japonês</Text>
+              {kana.length > 0 ? (
+                <Pressable accessibilityRole="button" hitSlop={10} onPress={() => setKanaInfo(true)} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                  <Ionicons name="help-circle-outline" size={16} color={theme.primary} />
+                  <Text variant="caption" tone="primary" style={{ fontWeight: '600' }}>Por que dois alfabetos?</Text>
+                </Pressable>
+              ) : null}
+            </View>
+            {kana.map((k) => (
+              <AlphabetCard
+                key={k.slug}
+                summary={k.summary}
+                sample={k.sample}
+                defaultOpen={k.slug === firstOpen}
+                onLesson={(lesson) => router.push(`/levels/${lesson.id}`)}
+              />
+            ))}
+            {particleTotal > 0 ? (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push('/particles')}
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 14,
+                  padding: 14,
+                  borderRadius: radius.lg,
+                  backgroundColor: theme.surface,
+                  borderWidth: 1,
+                  borderColor: theme.border,
+                  opacity: pressed ? 0.85 : 1,
+                })}
+              >
+                <View style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.primarySoft }}>
+                  <Text variant="title" tone="primary">は</Text>
+                </View>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text variant="heading">Partículas</Text>
+                  <Text variant="caption" tone="muted">
+                    {`${particles.data?.memorizedCount ?? 0} de ${particleTotal} memorizadas`}
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={18} color={theme.muted} />
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+
         {track.data.units.map((unit, index) => (
           <View key={unit.id} style={{ gap: 10 }}>
             <Text variant="label" tone="muted">{`Unidade ${index + 1} · ${unit.title}`}</Text>
@@ -267,6 +395,14 @@ export default function TrailScreen() {
         ))}
       </ScrollView>
       <IntroTour visible={tour.visible} slides={lessonsTour} onClose={tour.dismiss} />
+      <IntroTour
+        visible={kanaIntro || kanaInfo}
+        slides={alphabetsTour}
+        onClose={() => {
+          setKanaInfo(false);
+          kanaTour.dismiss();
+        }}
+      />
     </SafeAreaView>
   );
 }

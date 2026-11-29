@@ -288,6 +288,33 @@ export interface DictionaryState {
   memorizedCount: number;
 }
 
+export interface ParticleExample {
+  sentence: string;
+  reading: string | null;
+  translation: string | null;
+}
+
+export interface ParticleItem {
+  termId: string;
+  order: number;
+  text: string;
+  romanization: string | null;
+  role: string;
+  explanation: string;
+  usageNote: string | null;
+  collocations: string[];
+  examples: ParticleExample[];
+  memorized: boolean;
+}
+
+export interface ParticleState {
+  total: number;
+  memorizedCount: number;
+  currentId: string | null;
+  lockedCount: number;
+  items: ParticleItem[];
+}
+
 export interface NotebookTouchResult {
   correct: boolean;
   accentsOff: boolean;

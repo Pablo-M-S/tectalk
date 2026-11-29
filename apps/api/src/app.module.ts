@@ -6,6 +6,7 @@ import { ContentModule } from './content/content.module';
 import { DictionaryModule } from './dictionary/dictionary.module';
 import { HealthModule } from './health/health.module';
 import { NotebookModule } from './notebook/notebook.module';
+import { ParticlesModule } from './particles/particles.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ProgressModule } from './progress/progress.module';
 import { ReviewModule } from './review/review.module';
@@ -22,6 +23,7 @@ import { StatsModule } from './stats/stats.module';
     ProgressModule,
     NotebookModule,
     DictionaryModule,
+    ParticlesModule,
     HealthModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

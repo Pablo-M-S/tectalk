@@ -11,6 +11,7 @@ import type {
   LessonSession,
   NotebookState,
   NotebookTouchResult,
+  ParticleState,
   ProfileUpdate,
   User,
   PracticeSession,
@@ -233,6 +234,40 @@ export function useDictionaryMark(slug: string | undefined) {
       if (context?.previous) client.setQueryData(key, context.previous);
     },
     onSettled: () => {
+      void client.invalidateQueries({ queryKey: queryKeys.stats });
+    },
+  });
+}
+
+export function useParticles(enabled = true) {
+  return useQuery({
+    queryKey: ['particles'] as const,
+    queryFn: () => request<ParticleState>('/v1/particles'),
+    enabled,
+  });
+}
+
+export function useParticleMemorize() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (termId: string) => request<ParticleState>('/v1/particles/memorize', { method: 'POST', body: { termId } }),
+    onSuccess: (state) => {
+      client.setQueryData(['particles'], state);
+      void client.invalidateQueries({ queryKey: queryKeys.stats });
+    },
+  });
+}
+
+/** Registra um ciclo de prática das partículas (sequência de dias e XP). */
+export function useParticlePractice() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { correct: number; total: number }) =>
+      request<{ correct: number; total: number; xpEarned: number; stats: Stats }>('/v1/particles/practice', {
+        method: 'POST',
+        body: input,
+      }),
+    onSuccess: () => {
       void client.invalidateQueries({ queryKey: queryKeys.stats });
     },
   });

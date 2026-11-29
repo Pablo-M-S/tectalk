@@ -225,6 +225,10 @@ model Example {
   sentence     String   @db.Text
   answer       String
   documentType String?
+  /// Tradução da frase para o idioma de origem do curso.
+  translation  String?
+  /// Leitura em hiragana, para frases com kanji.
+  reading      String?
 
   term Term @relation(fields: [termId], references: [id], onDelete: Cascade)
 

@@ -30,6 +30,8 @@ const termSchema = z.object({
         sentence: z.string().min(1),
         answer: z.string().min(1),
         documentType: z.string().optional(),
+        translation: z.string().optional(),
+        reading: z.string().optional(),
       }),
     )
     .default([]),
