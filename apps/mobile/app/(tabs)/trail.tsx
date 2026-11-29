@@ -3,7 +3,9 @@ import { Animated, Pressable, RefreshControl, ScrollView, View } from 'react-nat
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Redirect, useRouter } from 'expo-router';
-import { useActiveTrack, useStats, useTrack } from '@/api/hooks';
+import { useActiveTrack, useStats, useTrack, useTracks } from '@/api/hooks';
+import { useAuth } from '@/auth/store';
+import { useSelection } from '@/state/selection';
 import type { LessonNode } from '@/api/types';
 import { Text } from '@/components/Text';
 import { TopBar } from '@/components/TopBar';
@@ -123,9 +125,17 @@ export default function TrailScreen() {
   const track = useTrack(active.slug);
   const stats = useStats();
   const [refreshing, setRefreshing] = useState(false);
+  const user = useAuth((state) => state.user);
+  const select = useSelection((state) => state.select);
+  const tracks = useTracks();
+  // Sem trilha selecionada, mas com a profissão do perfil disponível no idioma: abre essa, sem passar pela escolha de áreas.
+  const fallback = !active.slug ? tracks.data?.find((t) => t.profession === user?.profession) : undefined;
+  useEffect(() => {
+    if (fallback) select(fallback.slug);
+  }, [fallback, select]);
   const tour = useTour('lessons');
   const hint = useTour('dictionaryHint');
-  const holding = useLoadingHold(active.isLoading || (Boolean(active.slug) && track.isPending));
+  const holding = useLoadingHold(active.isLoading || Boolean(fallback) || (Boolean(active.slug) && track.isPending));
 
   const refresh = async () => {
     setRefreshing(true);
@@ -133,7 +143,7 @@ export default function TrailScreen() {
     setRefreshing(false);
   };
 
-  if (!active.isLoading && !active.error && !active.slug) return <Redirect href="/areas" />;
+  if (!active.isLoading && !active.error && !active.slug && !fallback) return <Redirect href="/areas" />;
 
   if (holding && !(active.error ?? track.error)) {
     return <LoadingState label="Conectando ao servidor…" />;
