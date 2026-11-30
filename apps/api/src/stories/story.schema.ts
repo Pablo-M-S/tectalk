@@ -39,6 +39,8 @@ export const storyBodySchema = z.object({
   spaced: z.boolean().default(true),
   characters: z.array(characterSchema).min(2).max(4),
   lines: z.array(lineSchema).min(6),
+  /** Aparece na lição depois deste nível (a cada 2 ou 3 níveis). */
+  afterLevel: z.number().int().min(2).optional(),
 });
 
 const storyEntrySchema = storyBodySchema.extend({
@@ -47,6 +49,7 @@ const storyEntrySchema = storyBodySchema.extend({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
   position: z.number().int().min(1).default(1),
+  afterLevel: z.number().int().min(2),
 });
 
 export const storyFileSchema = z.object({

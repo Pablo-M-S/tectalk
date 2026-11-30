@@ -55,6 +55,15 @@ export interface LevelNode {
   bestScore: number | null;
 }
 
+export interface StoryEvent {
+  id: string;
+  title: string;
+  /** Posição do nível depois do qual a história aparece. */
+  afterLevel: number;
+  completed: boolean;
+  bestScore: number | null;
+}
+
 export interface LessonNode {
   id: string;
   slug: string;
@@ -67,8 +76,8 @@ export interface LessonNode {
   /** Níveis a concluir para liberar a próxima lição. */
   requiredLevels: number;
   levels: LevelNode[];
-  /** História que aparece na trilha depois desta lição; abre quando a lição é concluída. */
-  event?: { title: string; completed: boolean; bestScore: number | null } | null;
+  /** Histórias que aparecem entre os níveis; cada uma abre quando o nível anterior é concluído. */
+  events?: StoryEvent[];
 }
 
 export interface UnitNode {

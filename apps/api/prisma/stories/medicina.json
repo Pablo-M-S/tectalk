@@ -3,7 +3,8 @@
  "status": "PUBLISHED",
  "stories": [
   {
-   "lesson": "cardiologia/condicoes-cardiacas",
+   "lesson": "cardiologia/anatomia-cardiaca",
+   "afterLevel": 2,
    "slug": "morning-on-the-ward",
    "title": "Morning on the Ward",
    "titlePt": "Manhã na ala de cardiologia",

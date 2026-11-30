@@ -66,7 +66,7 @@ export class ContentService {
               orderBy: { position: 'asc' },
               include: {
                 _count: { select: { terms: true } },
-                stories: { where: { status: 'PUBLISHED' }, orderBy: { position: 'asc' }, take: 1, select: { id: true, title: true } },
+                stories: { where: { status: 'PUBLISHED' }, orderBy: { position: 'asc' }, select: { id: true, title: true, content: true } },
                 levels: {
                   orderBy: { position: 'asc' },
                   include: { _count: { select: { terms: true } } },
@@ -143,13 +143,19 @@ export class ContentService {
             levelsCompleted: levels.filter((l) => l.completed).length,
             requiredLevels: gate.required,
             levels,
-            event: lesson.stories[0]
-              ? {
-                  title: lesson.stories[0].title,
-                  completed: bestRun.has(lesson.stories[0].id),
-                  bestScore: bestRun.get(lesson.stories[0].id) ?? null,
-                }
-              : null,
+            events: lesson.stories.flatMap((story) => {
+              const afterLevel = (story.content as { afterLevel?: unknown } | null)?.afterLevel;
+              if (typeof afterLevel !== 'number') return [];
+              return [
+                {
+                  id: story.id,
+                  title: story.title,
+                  afterLevel,
+                  completed: bestRun.has(story.id),
+                  bestScore: bestRun.get(story.id) ?? null,
+                },
+              ];
+            }),
           };
         }),
       })),

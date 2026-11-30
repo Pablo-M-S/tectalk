@@ -3,7 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useActiveTrack, useTrack } from '@/api/hooks';
-import type { LevelNode } from '@/api/types';
+import type { LevelNode, StoryEvent } from '@/api/types';
 import { ErrorState, LoadingState } from '@/components/States';
 import { Text } from '@/components/Text';
 import { formatPercent } from '@/lib/text';
@@ -59,6 +59,46 @@ function LevelRow({
   );
 }
 
+/** História que aparece entre os níveis; abre quando o nível anterior é concluído e não trava os seguintes. */
+function EventRow({ event, locked, onPress }: { event: StoryEvent; locked: boolean; onPress: () => void }) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      disabled={locked}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 14,
+        padding: 14,
+        borderRadius: radius.lg,
+        backgroundColor: locked ? theme.surfaceAlt : theme.primarySoft,
+        borderWidth: 1.5,
+        borderStyle: 'dashed',
+        borderColor: locked ? theme.border : theme.primary,
+        opacity: locked ? 0.6 : pressed ? 0.85 : 1,
+      })}
+    >
+      <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface }}>
+        <Ionicons name={locked ? 'lock-closed' : 'chatbubbles'} size={20} color={locked ? theme.muted : theme.primary} />
+      </View>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text variant="label" tone={locked ? 'muted' : 'primary'}>Evento · História</Text>
+        <Text variant="heading">{event.title}</Text>
+        <Text variant="caption" tone="muted">
+          {locked ? 'Conclua o nível acima para liberar' : event.completed ? 'Ler de novo' : 'Uma conversa curta com o vocabulário dos últimos níveis'}
+        </Text>
+      </View>
+      <Ionicons
+        name={event.completed ? 'checkmark-circle' : 'chevron-forward'}
+        size={22}
+        color={event.completed ? theme.success : theme.muted}
+      />
+    </Pressable>
+  );
+}
+
 export default function LevelsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const theme = useTheme();
@@ -98,13 +138,24 @@ export default function LevelsScreen() {
             const phase: Phase = level.completed ? 'DONE' : index === firstOpen ? 'NEXT' : 'LOCKED';
             const tag = index + 1 === required ? 'libera a próxima lição' : index + 1 > required ? 'opcional' : null;
             return (
-              <LevelRow
-                key={level.id}
-                level={level}
-                phase={phase}
-                tag={tag}
-                onPress={() => router.push({ pathname: '/lesson/[id]', params: { id: level.id, lessonId: lesson.id } })}
-              />
+              <View key={level.id} style={{ gap: 10 }}>
+                <LevelRow
+                  level={level}
+                  phase={phase}
+                  tag={tag}
+                  onPress={() => router.push({ pathname: '/lesson/[id]', params: { id: level.id, lessonId: lesson.id } })}
+                />
+                {(lesson.events ?? [])
+                  .filter((event) => event.afterLevel === level.position)
+                  .map((event) => (
+                    <EventRow
+                      key={event.id}
+                      event={event}
+                      locked={!level.completed}
+                      onPress={() => router.push({ pathname: '/story/[id]', params: { id: event.id, lessonId: lesson.id } })}
+                    />
+                  ))}
+              </View>
             );
           })}
         </View>

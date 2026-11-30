@@ -26,28 +26,36 @@ describe('histórias (conteúdo)', () => {
   });
 });
 
-describe('histórias como eventos da trilha', () => {
+describe('histórias como eventos entre os níveis', () => {
   const contentDir = join(__dirname, '..', 'prisma', 'content');
-  const lessonOrder = (trackSlug: string): string[] => {
+  const levelCounts = (trackSlug: string): Map<string, number> => {
+    const counts = new Map<string, number>();
     for (const name of readdirSync(contentDir).filter((n) => n.endsWith('.json'))) {
       const data = JSON.parse(readFileSync(join(contentDir, name), 'utf-8')) as {
         track?: { slug?: string };
-        units?: { slug: string; lessons: { slug: string }[] }[];
+        units?: { slug: string; lessons: { slug: string; levels?: unknown[] }[] }[];
       };
-      if (data.track?.slug === trackSlug) return (data.units ?? []).flatMap((u) => u.lessons.map((l) => `${u.slug}/${l.slug}`));
+      if (data.track?.slug !== trackSlug) continue;
+      for (const unit of data.units ?? []) for (const lesson of unit.lessons) counts.set(`${unit.slug}/${lesson.slug}`, lesson.levels?.length ?? 0);
     }
-    return [];
+    return counts;
   };
 
-  it.each(files)('$name: aparece a cada 2 ou 3 lições', ({ data }) => {
-    const order = lessonOrder(data.trackSlug);
-    expect(order.length).toBeGreaterThan(0);
-    const positions = [...new Set(data.stories.map((s) => order.indexOf(s.lesson) + 1))].sort((a, b) => a - b);
-    expect(positions.every((p) => p > 0)).toBe(true);
-    let previous = 0;
-    for (const position of positions) {
-      expect([2, 3]).toContain(position - previous);
-      previous = position;
+  it.each(files)('$name: aparece a cada 2 ou 3 níveis dentro da lição', ({ data }) => {
+    const counts = levelCounts(data.trackSlug);
+    const byLesson = new Map<string, number[]>();
+    for (const entry of data.stories) byLesson.set(entry.lesson, [...(byLesson.get(entry.lesson) ?? []), entry.afterLevel]);
+
+    for (const [lesson, after] of byLesson) {
+      const total = counts.get(lesson);
+      expect(total).toBeGreaterThan(0);
+      const sorted = [...after].sort((a, b) => a - b);
+      let previous = 0;
+      for (const level of sorted) {
+        expect([2, 3]).toContain(level - previous);
+        expect(level).toBeLessThanOrEqual(total as number);
+        previous = level;
+      }
     }
   });
 });

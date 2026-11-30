@@ -12,11 +12,10 @@ export class StoryService {
     private readonly stats: StatsService,
   ) {}
 
-  /** A história da lição, ou `null` quando a lição ainda não tem uma. */
-  async forLesson(userId: string, lessonId: string) {
+  /** A história pelo id, ou `null` quando ela não existe (ou saiu do ar). */
+  async byId(userId: string, storyId: string) {
     const story = await this.prisma.story.findFirst({
-      where: { lessonId, status: 'PUBLISHED', lesson: { status: 'PUBLISHED' } },
-      orderBy: { position: 'asc' },
+      where: { id: storyId, status: 'PUBLISHED', lesson: { status: 'PUBLISHED' } },
       select: { id: true, title: true, content: true },
     });
     if (!story) return { story: null };

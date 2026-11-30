@@ -34,8 +34,8 @@ async function main(): Promise<void> {
           continue;
         }
         const { slug, title, position } = entry;
-        const { titlePt, spaced, characters, lines } = entry;
-        const content = { titlePt, spaced, characters, lines } as unknown as Prisma.InputJsonValue;
+        const { titlePt, spaced, characters, lines, afterLevel } = entry;
+        const content = { titlePt, spaced, characters, lines, afterLevel } as unknown as Prisma.InputJsonValue;
         const saved = await prisma.story.upsert({
           where: { lessonId_slug: { lessonId: lesson.id, slug } },
           create: { lessonId: lesson.id, slug, title, position, content, status: parsed.status },

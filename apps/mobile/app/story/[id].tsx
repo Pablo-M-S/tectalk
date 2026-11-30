@@ -3,7 +3,7 @@ import { Alert, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useCompleteStory, useLessonStory } from '@/api/hooks';
+import { useCompleteStory, useStory } from '@/api/hooks';
 import type { Story, StoryCharacter, StoryChunk, StoryLine } from '@/api/types';
 import { Button } from '@/components/Button';
 import { ProgressBar } from '@/components/ProgressBar';
@@ -101,11 +101,11 @@ function Sentence({ chunks, spaced, answer, tip, onTip }: SentenceProps) {
 }
 
 export default function StoryScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, lessonId } = useLocalSearchParams<{ id: string; lessonId?: string }>();
   const theme = useTheme();
   const router = useRouter();
-  const query = useLessonStory(id);
-  const complete = useCompleteStory(id);
+  const query = useStory(id);
+  const complete = useCompleteStory();
   const autoPlay = useSpeech((state) => state.autoPlay);
 
   const [visible, setVisible] = useState(1);
@@ -157,7 +157,7 @@ export default function StoryScreen() {
 
   if (query.isPending) return <LoadingState label="Abrindo a história…" />;
   if (query.isError) return <ErrorState message={query.error.message} onRetry={() => void query.refetch()} />;
-  if (!story) return <ErrorState message="Esta lição ainda não tem história." onRetry={() => router.back()} />;
+  if (!story) return <ErrorState message="Esta história não está mais disponível." onRetry={() => router.back()} />;
 
   const lines = story.lines;
   const index = visible - 1;
@@ -206,6 +206,7 @@ export default function StoryScreen() {
             pathname: '/result',
             params: {
               kind: 'story',
+              ...(lessonId ? { lessonId } : {}),
               correct: String(data.correct),
               total: String(data.total),
               xp: String(data.xpEarned),

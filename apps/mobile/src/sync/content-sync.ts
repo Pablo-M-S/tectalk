@@ -60,13 +60,11 @@ export function useContentSync(enabled: boolean): void {
       const now = Date.now();
       if (now - last < MIN_GAP_MS) return;
       last = now;
-      // O progresso é leve e deixa as telas corretas logo; o conteúdo pode demorar mais.
-      syncProgress()
-        .catch(() => {})
-        .then(() => syncContent())
-        .catch(() => {
-          last = 0;
-        });
+      // Um não espera o outro: com o servidor acordando, o progresso pode demorar e o conteúdo não deve esperar por ele.
+      syncProgress().catch(() => {});
+      syncContent().catch(() => {
+        last = 0;
+      });
     };
     start();
     const subscription = AppState.addEventListener('change', (state) => {

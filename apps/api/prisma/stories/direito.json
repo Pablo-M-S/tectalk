@@ -3,7 +3,8 @@
  "status": "PUBLISHED",
  "stories": [
   {
-   "lesson": "contratos/clausulas-e-obrigacoes",
+   "lesson": "fundamentos-do-direito/conceitos-basicos",
+   "afterLevel": 2,
    "slug": "first-meeting",
    "title": "First Meeting",
    "titlePt": "Primeira reunião",

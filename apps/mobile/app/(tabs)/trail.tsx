@@ -5,6 +5,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Redirect, useRouter } from 'expo-router';
 import { useActiveTrack, useParticles, useStats, useTrack, useTracks } from '@/api/hooks';
 import { useAuth } from '@/auth/store';
+import { syncContent } from '@/sync/content-sync';
+import { syncProgress } from '@/sync/progress-sync';
 import { useSelection } from '@/state/selection';
 import type { LessonNode, TrackSummary } from '@/api/types';
 import { Text } from '@/components/Text';
@@ -177,50 +179,6 @@ function LessonRow({ lesson, onPress }: { lesson: LessonNode; onPress: () => voi
   );
 }
 
-/** História que aparece na trilha depois de algumas lições; abre quando a lição anterior é concluída. */
-function EventRow({ lesson, onPress }: { lesson: LessonNode; onPress: () => void }) {
-  const theme = useTheme();
-  const event = lesson.event;
-  if (!event) return null;
-  const locked = lesson.status !== 'COMPLETED';
-
-  return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={locked}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 14,
-        padding: 14,
-        borderRadius: radius.lg,
-        backgroundColor: locked ? theme.surfaceAlt : theme.primarySoft,
-        borderWidth: 1.5,
-        borderStyle: 'dashed',
-        borderColor: locked ? theme.border : theme.primary,
-        opacity: locked ? 0.6 : pressed ? 0.85 : 1,
-      })}
-    >
-      <View style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.surface }}>
-        <Ionicons name={locked ? 'lock-closed' : 'chatbubbles'} size={20} color={locked ? theme.muted : theme.primary} />
-      </View>
-      <View style={{ flex: 1, gap: 2 }}>
-        <Text variant="label" tone={locked ? 'muted' : 'primary'}>Evento · História</Text>
-        <Text variant="heading">{event.title}</Text>
-        <Text variant="caption" tone="muted">
-          {locked ? 'Conclua a lição acima para liberar' : event.completed ? 'Ler de novo' : 'Uma conversa curta com o vocabulário das últimas lições'}
-        </Text>
-      </View>
-      <Ionicons
-        name={event.completed ? 'checkmark-circle' : 'chevron-forward'}
-        size={22}
-        color={event.completed ? theme.success : theme.muted}
-      />
-    </Pressable>
-  );
-}
-
 export default function TrailScreen() {
   const theme = useTheme();
   const router = useRouter();
@@ -245,6 +203,8 @@ export default function TrailScreen() {
 
   const refresh = async () => {
     setRefreshing(true);
+    // Puxar para atualizar também busca conteúdo e progresso novos no servidor, sem erro se estiver offline.
+    await Promise.allSettled([syncProgress(), syncContent()]);
     await Promise.all([active.refetch(), track.refetch(), stats.refetch()]);
     setRefreshing(false);
   };
@@ -433,10 +393,7 @@ export default function TrailScreen() {
           <View key={unit.id} style={{ gap: 10 }}>
             <Text variant="label" tone="muted">{`Unidade ${index + 1} · ${unit.title}`}</Text>
             {unit.lessons.map((lesson) => (
-              <View key={lesson.id} style={{ gap: 10 }}>
-                <LessonRow lesson={lesson} onPress={() => router.push(`/levels/${lesson.id}`)} />
-                <EventRow lesson={lesson} onPress={() => router.push({ pathname: '/story/[id]', params: { id: lesson.id } })} />
-              </View>
+              <LessonRow key={lesson.id} lesson={lesson} onPress={() => router.push(`/levels/${lesson.id}`)} />
             ))}
           </View>
         ))}

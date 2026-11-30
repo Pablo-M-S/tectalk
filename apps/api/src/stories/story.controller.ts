@@ -13,9 +13,9 @@ type CompleteInput = z.infer<typeof completeSchema>;
 export class StoryController {
   constructor(private readonly stories: StoryService) {}
 
-  @Get('lessons/:id/story')
-  forLesson(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
-    return this.stories.forLesson(user.id, id);
+  @Get('stories/:id')
+  byId(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {
+    return this.stories.byId(user.id, id);
   }
 
   @Post('stories/:id/complete')

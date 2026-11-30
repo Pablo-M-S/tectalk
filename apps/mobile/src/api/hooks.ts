@@ -340,18 +340,18 @@ export function useParticlePractice() {
   });
 }
 
-/** História da lição; `story` vem nulo quando a lição ainda não tem uma. */
-export function useLessonStory(lessonId: string | undefined) {
+/** Uma história pelo id; `story` vem nulo quando ela não existe mais. */
+export function useStory(storyId: string | undefined) {
   return useQuery({
-    queryKey: ['story', lessonId],
-    queryFn: () => localFirst(() => storyLocal(lessonId ?? ''), () => request<StoryResponse>(`/v1/lessons/${lessonId}/story`)),
-    enabled: Boolean(lessonId),
+    queryKey: ['story', storyId],
+    queryFn: () => localFirst(() => storyLocal(storyId ?? ''), () => request<StoryResponse>(`/v1/stories/${storyId}`)),
+    enabled: Boolean(storyId),
     staleTime: 5 * 60_000,
     retry: 1,
   });
 }
 
-export function useCompleteStory(lessonId: string | undefined) {
+export function useCompleteStory() {
   const refresh = useRefreshProgress();
   return useMutation({
     mutationFn: async (input: { storyId: string; correct: number }) =>

@@ -1,6 +1,6 @@
 import { lessonGate, LEGACY_LEVELS } from '@/core/level-gate';
 import { localDate, shiftDate } from '@/lib/local-date';
-import type { LessonNode, LessonStatus, Stats, Story, StoryLine, TrackDetail, TrackSummary } from '@/api/types';
+import type { LessonNode, LessonStatus, Stats, Story, StoryEvent, StoryLine, TrackDetail, TrackSummary } from '@/api/types';
 import { getDb } from './database';
 import { CONTENT_COMPLETE, getMeta } from './meta';
 
@@ -99,15 +99,26 @@ export async function getTrackLocal(slug: string): Promise<TrackDetail | null> {
   const completions = groupByLesson(
     await db.getAllAsync<Completion>('SELECT lessonId, levelId, score FROM progress_completions'),
   );
-  const events = new Map(
-    (
-      await db.getAllAsync<{ lessonId: string; title: string; score: number | null }>(
-        `SELECT s.lessonId AS lessonId, s.title AS title, p.score AS score
-           FROM stories s LEFT JOIN progress_stories p ON p.storyId = s.id
-          WHERE s.position = (SELECT MIN(position) FROM stories WHERE lessonId = s.lessonId)`,
-      )
-    ).map((row) => [row.lessonId, row]),
+  const eventRows = await db.getAllAsync<{ id: string; lessonId: string; title: string; content: string; score: number | null }>(
+    `SELECT s.id AS id, s.lessonId AS lessonId, s.title AS title, s.content AS content, p.score AS score
+       FROM stories s
+       JOIN lessons l ON l.id = s.lessonId JOIN units u ON u.id = l.unitId
+       LEFT JOIN progress_stories p ON p.storyId = s.id
+      WHERE u.trackSlug = ? ORDER BY s.position`,
+    [slug],
   );
+  const eventsByLesson = new Map<string, StoryEvent[]>();
+  for (const row of eventRows) {
+    let afterLevel: unknown;
+    try {
+      afterLevel = (JSON.parse(row.content) as { afterLevel?: unknown }).afterLevel;
+    } catch {
+      afterLevel = undefined;
+    }
+    if (typeof afterLevel !== 'number') continue;
+    const event: StoryEvent = { id: row.id, title: row.title, afterLevel, completed: row.score !== null, bestScore: row.score };
+    eventsByLesson.set(row.lessonId, [...(eventsByLesson.get(row.lessonId) ?? []), event]);
+  }
 
   let previousPassed = true;
   const nodes = new Map<string, LessonNode>();
@@ -143,13 +154,7 @@ export async function getTrackLocal(slug: string): Promise<TrackDetail | null> {
       levelsCompleted: levelNodes.filter((l) => l.completed).length,
       requiredLevels: gate.required,
       levels: levelNodes,
-      event: events.has(lesson.id)
-        ? {
-            title: (events.get(lesson.id) as { title: string }).title,
-            completed: (events.get(lesson.id) as { score: number | null }).score !== null,
-            bestScore: (events.get(lesson.id) as { score: number | null }).score,
-          }
-        : null,
+      events: eventsByLesson.get(lesson.id) ?? [],
     });
   }
 
@@ -202,17 +207,15 @@ export async function dueCountLocal(slug: string): Promise<number | null> {
   return row?.n ?? 0;
 }
 
-export async function storyLocal(lessonId: string): Promise<{ story: Story | null } | null> {
+export async function storyLocal(storyId: string): Promise<{ story: Story | null } | null> {
   if (!(await hasProgress())) return null;
   const db = await getDb();
-  const lesson = await db.getFirstAsync<{ id: string }>('SELECT id FROM lessons WHERE id = ?', [lessonId]);
-  if (!lesson) return null;
-
   const row = await db.getFirstAsync<{ id: string; title: string; content: string }>(
-    'SELECT id, title, content FROM stories WHERE lessonId = ? ORDER BY position LIMIT 1',
-    [lessonId],
+    'SELECT id, title, content FROM stories WHERE id = ?',
+    [storyId],
   );
-  if (!row) return { story: null };
+  // Sem a história no aparelho não dá para saber se ela existe no servidor: a API responde.
+  if (!row) return null;
 
   const body = JSON.parse(row.content) as Pick<Story, 'titlePt' | 'spaced' | 'characters' | 'lines'>;
   const run = await db.getFirstAsync<{ score: number }>('SELECT score FROM progress_stories WHERE storyId = ?', [row.id]);
