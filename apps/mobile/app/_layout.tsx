@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { View } from 'react-native';
+import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -7,6 +9,7 @@ import { warmUp } from '@/api/client';
 import { queryClient } from '@/api/queryClient';
 import { useAuth } from '@/auth/store';
 import { AppDrawer } from '@/components/AppDrawer';
+import { AppTabBar, useTabBarVisible } from '@/components/AppTabBar';
 import { UpdateBanner } from '@/components/UpdateBanner';
 import { initFeedback } from '@/lib/feedback';
 import { initBasicStats } from '@/lib/basic-stats';
@@ -25,6 +28,9 @@ export default function RootLayout() {
   const theme = useTheme();
   const scheme = useScheme();
   const status = useAuth((state) => state.status);
+  const onboarded = useAuth((state) => state.onboarded);
+  const insets = useSafeAreaInsets();
+  const barRoute = useTabBarVisible();
   const bootstrap = useAuth((state) => state.bootstrap);
   const remindersEnabled = useAuth((state) => state.user?.remindersEnabled ?? false);
   const reminderTime = useReminderTime((state) => state.time);
@@ -55,32 +61,41 @@ export default function RootLayout() {
 
   if (status === 'loading') return null;
   const signedIn = status === 'signedIn';
+  const showBar = signedIn && onboarded === true && barRoute;
 
   return (
     <QueryClientProvider client={queryClient}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.bg } }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="privacy" />
-        <Stack.Protected guard={signedIn}>
-          <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
-          <Stack.Screen name="areas" />
-          <Stack.Screen name="notebook" />
-          <Stack.Screen name="dictionary" />
-          <Stack.Screen name="particles" />
-          <Stack.Screen name="particles-practice" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="levels/[id]" />
-          <Stack.Screen name="lesson/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
-          <Stack.Screen name="story/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
-          <Stack.Screen name="review-session" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
-          <Stack.Screen name="practice-session" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
-          <Stack.Screen name="result" options={{ presentation: 'fullScreenModal', gestureEnabled: false, animation: 'fade' }} />
-        </Stack.Protected>
-        <Stack.Protected guard={!signedIn}>
-          <Stack.Screen name="(auth)" />
-        </Stack.Protected>
-      </Stack>
+      <View style={{ flex: 1, backgroundColor: theme.bg }}>
+        {/* A barra ocupa o espaço de baixo; as telas acima dela não somam a margem do rodapé de novo. */}
+        <SafeAreaInsetsContext.Provider value={showBar ? { ...insets, bottom: 0 } : insets}>
+          <View style={{ flex: 1 }}>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.bg } }}>
+            <Stack.Screen name="index" />
+            <Stack.Screen name="privacy" />
+            <Stack.Protected guard={signedIn}>
+              <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
+              <Stack.Screen name="areas" />
+              <Stack.Screen name="notebook" />
+              <Stack.Screen name="dictionary" />
+              <Stack.Screen name="particles" />
+              <Stack.Screen name="particles-practice" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="levels/[id]" />
+              <Stack.Screen name="lesson/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+              <Stack.Screen name="story/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+              <Stack.Screen name="review-session" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+              <Stack.Screen name="practice-session" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+              <Stack.Screen name="result" options={{ presentation: 'fullScreenModal', gestureEnabled: false, animation: 'fade' }} />
+            </Stack.Protected>
+            <Stack.Protected guard={!signedIn}>
+              <Stack.Screen name="(auth)" />
+            </Stack.Protected>
+          </Stack>
+          </View>
+        </SafeAreaInsetsContext.Provider>
+        {showBar ? <AppTabBar /> : null}
+      </View>
       {signedIn ? <AppDrawer /> : null}
       <UpdateBanner />
     </QueryClientProvider>

@@ -16,6 +16,8 @@ export default function TabsLayout() {
   return (
     <Tabs
       initialRouteName="trail"
+      // A barra é a do app inteiro (AppTabBar, em _layout.tsx); a das abas fica desligada.
+      tabBar={() => null}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: theme.primary,
