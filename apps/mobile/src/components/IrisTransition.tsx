@@ -2,14 +2,15 @@ import { useEffect, useRef } from 'react';
 import { ActivityIndicator, Animated, Easing, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { cue } from '@/lib/feedback';
 import { useIris } from '@/lib/iris';
-import { useTheme } from '@/theme/theme';
+import { useScheme, useTheme } from '@/theme/theme';
 import { Mascot, useMascots } from './Mascot';
 
 /** Raio do furinho com a vinheta fechada e espessura do anel que cobre o resto da tela. */
 const HOLE = 4;
 const BAND = 900;
 const SIZE = (HOLE + BAND) * 2;
-const SHADE = '#0B1424';
+/** Terracota do tema claro; no escuro, preto. */
+const SHADE = { light: '#D97757', dark: '#000000' } as const;
 const CLOSE_MS = 1000;
 const PAUSE_MS = 160;
 const OPEN_MS = 1000;
@@ -24,6 +25,7 @@ export function IrisTransition() {
   const toOpen = useIris((state) => state.toOpen);
   const finish = useIris((state) => state.finish);
   const theme = useTheme();
+  const scheme = useScheme();
   const hasMascot = useMascots();
   const { width, height } = useWindowDimensions();
   const scale = useRef(new Animated.Value(1)).current;
@@ -90,7 +92,7 @@ export function IrisTransition() {
           height: SIZE,
           borderRadius: SIZE / 2,
           borderWidth: BAND,
-          borderColor: SHADE,
+          borderColor: SHADE[scheme],
           transform: [{ scale }],
         }}
       />
