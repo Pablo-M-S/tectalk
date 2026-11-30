@@ -2,7 +2,7 @@ import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { chunk, Manifest, PackTerm, TrackPack } from './sync.pack';
+import { chunk, Manifest, PackTerm, ProgressSnapshot, TrackPack } from './sync.pack';
 
 const gzipAsync = promisify(gzip);
 
@@ -26,6 +26,33 @@ export class SyncService {
     });
     return {
       tracks: tracks.map((t) => ({ slug: t.slug, targetLanguage: t.targetLanguage, version: t.contentVersion })),
+    };
+  }
+
+  /** Tudo o que o app precisa do progresso do usuário para montar as telas sem consultar o servidor. */
+  async progress(userId: string): Promise<ProgressSnapshot> {
+    const [stats, memorizedWords, completions, cards, runs] = await Promise.all([
+      this.prisma.userStats.findUnique({ where: { userId } }),
+      this.prisma.dictionaryMark.count({ where: { userId } }),
+      this.prisma.lessonCompletion.findMany({ where: { userId }, select: { lessonId: true, levelId: true, score: true } }),
+      this.prisma.reviewCard.findMany({ where: { userId }, select: { trackId: true, termId: true, due: true } }),
+      this.prisma.storyCompletion.findMany({ where: { userId }, select: { storyId: true, score: true } }),
+    ]);
+
+    const bestRun = new Map<string, number>();
+    for (const run of runs) bestRun.set(run.storyId, Math.max(bestRun.get(run.storyId) ?? 0, run.score));
+
+    return {
+      stats: {
+        xp: stats?.xp ?? 0,
+        currentStreak: stats?.currentStreak ?? 0,
+        longestStreak: stats?.longestStreak ?? 0,
+        lastActiveOn: stats?.lastActiveOn ?? null,
+      },
+      memorizedWords,
+      completions,
+      cards: cards.map((card) => ({ trackId: card.trackId, termId: card.termId, due: card.due.toISOString() })),
+      storyRuns: [...bestRun].map(([storyId, score]) => ({ storyId, score })),
     };
   }
 

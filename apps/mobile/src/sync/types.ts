@@ -77,3 +77,12 @@ export interface ManifestTrack {
 export interface Manifest {
   tracks: ManifestTrack[];
 }
+
+/** Retrato do progresso do usuário, como a API entrega em /v1/sync/progress. */
+export interface ProgressSnapshot {
+  stats: { xp: number; currentStreak: number; longestStreak: number; lastActiveOn: string | null };
+  memorizedWords: number;
+  completions: { lessonId: string; levelId: string | null; score: number }[];
+  cards: { trackId: string; termId: string; due: string }[];
+  storyRuns: { storyId: string; score: number }[];
+}

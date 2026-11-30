@@ -4,6 +4,7 @@ import { ApiError, request } from '@/api/client';
 import { useAuth } from '@/auth/store';
 import { applyPack, localVersions } from '@/db/content-store';
 import { planDownloads } from './plan';
+import { refreshLocalQueries, syncProgress } from './progress-sync';
 import type { Manifest, TrackPack } from './types';
 
 const MIN_GAP_MS = 10 * 60_000;
@@ -26,6 +27,7 @@ async function run(): Promise<number> {
       if (error instanceof ApiError && error.status === 0) break;
     }
   }
+  if (downloaded > 0) refreshLocalQueries();
   return downloaded;
 }
 
@@ -49,9 +51,13 @@ export function useContentSync(enabled: boolean): void {
       const now = Date.now();
       if (now - last < MIN_GAP_MS) return;
       last = now;
-      syncContent().catch(() => {
-        last = 0;
-      });
+      // O progresso é leve e deixa as telas corretas logo; o conteúdo pode demorar mais.
+      syncProgress()
+        .catch(() => {})
+        .then(() => syncContent())
+        .catch(() => {
+          last = 0;
+        });
     };
     start();
     const subscription = AppState.addEventListener('change', (state) => {

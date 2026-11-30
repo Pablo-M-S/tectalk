@@ -1,6 +1,7 @@
 import { Controller, Get, Param, Res, UseGuards } from '@nestjs/common';
 import type { Response } from 'express';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { AuthUser, CurrentUser } from '../common/current-user.decorator';
 import { SyncService } from './sync.service';
 
 @Controller('sync')
@@ -12,6 +13,12 @@ export class SyncController {
   @Get('manifest')
   manifest() {
     return this.sync.manifest();
+  }
+
+  /** Retrato do progresso do usuário: XP, ofensiva, níveis concluídos e cartões de revisão. */
+  @Get('progress')
+  progress(@CurrentUser() user: AuthUser) {
+    return this.sync.progress(user.id);
   }
 
   /** Pacote completo de uma trilha, em gzip (o app descompacta sozinho). */

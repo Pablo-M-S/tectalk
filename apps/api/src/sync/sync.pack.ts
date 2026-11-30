@@ -77,3 +77,12 @@ export function chunk<T>(items: T[], size: number): T[][] {
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
   return out;
 }
+
+/** Retrato do progresso do usuário, que o app guarda no celular para abrir sem esperar o servidor. */
+export interface ProgressSnapshot {
+  stats: { xp: number; currentStreak: number; longestStreak: number; lastActiveOn: string | null };
+  memorizedWords: number;
+  completions: { lessonId: string; levelId: string | null; score: number }[];
+  cards: { trackId: string; termId: string; due: string }[];
+  storyRuns: { storyId: string; score: number }[];
+}

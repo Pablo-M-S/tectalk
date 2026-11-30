@@ -2,6 +2,7 @@ import * as SecureStore from 'expo-secure-store';
 import { create } from 'zustand';
 import { ApiError, configureClient, request } from '@/api/client';
 import { queryClient } from '@/api/queryClient';
+import { clearProgress } from '@/db/progress-store';
 import type { Session, User } from '@/api/types';
 
 const TOKEN_KEY = 'tectalk.token';
@@ -68,6 +69,7 @@ export const useAuth = create<AuthState>((set, get) => ({
   async signOut() {
     await SecureStore.deleteItemAsync(TOKEN_KEY).catch(() => {});
     await persistOnboarded(false);
+    await clearProgress();
     queryClient.clear();
     set({ status: 'signedOut', token: null, user: null, onboarded: null });
   },

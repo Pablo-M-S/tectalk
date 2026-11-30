@@ -107,4 +107,30 @@ export const MIGRATIONS: string[] = [
   );
   CREATE INDEX stories_lesson ON stories(lessonId, position);
   `,
+  `
+  CREATE TABLE progress_stats (
+    id INTEGER PRIMARY KEY NOT NULL CHECK (id = 1),
+    xp INTEGER NOT NULL,
+    currentStreak INTEGER NOT NULL,
+    longestStreak INTEGER NOT NULL,
+    lastActiveOn TEXT,
+    memorizedWords INTEGER NOT NULL
+  );
+  CREATE TABLE progress_completions (
+    lessonId TEXT NOT NULL,
+    levelId TEXT,
+    score REAL NOT NULL
+  );
+  CREATE INDEX progress_completions_lesson ON progress_completions(lessonId);
+  CREATE TABLE progress_cards (
+    trackId TEXT NOT NULL,
+    termId TEXT NOT NULL,
+    due INTEGER NOT NULL,
+    PRIMARY KEY (trackId, termId)
+  );
+  CREATE TABLE progress_stories (
+    storyId TEXT PRIMARY KEY NOT NULL,
+    score REAL NOT NULL
+  );
+  `,
 ];

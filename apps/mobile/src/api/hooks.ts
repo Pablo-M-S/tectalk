@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/auth/store';
 import { useSelection } from '@/state/selection';
 import { currentBasicAccuracy } from '@/lib/basic-stats';
+import { dueCountLocal, getTrackLocal, listTracksLocal, statsLocal, storyLocal } from '@/db/read-model';
+import { syncProgress, refreshLocalQueries } from '@/sync/progress-sync';
 import { request } from './client';
 import type {
   CompleteResponse,
@@ -30,11 +32,28 @@ export const queryKeys = {
   dueCount: (slug: string) => ['due-count', slug] as const,
 };
 
+/**
+ * Lê do banco do celular e só consulta a API quando o aparelho ainda não tem o dado (primeiro uso,
+ * conteúdo ainda baixando). Assim as telas abrem na hora, mesmo com o servidor dormindo.
+ */
+async function localFirst<T>(local: () => Promise<T | null>, remote: () => Promise<T>): Promise<T> {
+  try {
+    const value = await local();
+    if (value !== null) return value;
+  } catch {
+    // Banco local indisponível: segue para a API.
+  }
+  return remote();
+}
+
+const fetchTracks = () =>
+  localFirst(listTracksLocal, () => request<TrackSummary[]>('/v1/tracks'));
+
 /** Todas as trilhas publicadas, em qualquer idioma. */
 export function useAllTracks() {
   return useQuery({
     queryKey: queryKeys.tracks,
-    queryFn: () => request<TrackSummary[]>('/v1/tracks'),
+    queryFn: fetchTracks,
   });
 }
 
@@ -43,7 +62,7 @@ export function useTracks() {
   const language = useAuth((state) => state.user?.targetLanguage);
   return useQuery({
     queryKey: queryKeys.tracks,
-    queryFn: () => request<TrackSummary[]>('/v1/tracks'),
+    queryFn: fetchTracks,
     select: (tracks) => (language ? tracks.filter((track) => track.targetLanguage === language) : tracks),
   });
 }
@@ -66,7 +85,7 @@ export function useActiveTrack() {
 export function useTrack(slug: string | undefined) {
   return useQuery({
     queryKey: queryKeys.track(slug ?? ''),
-    queryFn: () => request<TrackDetail>(`/v1/tracks/${slug}`),
+    queryFn: () => localFirst(() => getTrackLocal(slug ?? ''), () => request<TrackDetail>(`/v1/tracks/${slug}`)),
     enabled: Boolean(slug),
   });
 }
@@ -74,14 +93,25 @@ export function useTrack(slug: string | undefined) {
 export function useStats() {
   return useQuery({
     queryKey: queryKeys.stats,
-    queryFn: () => request<Stats>('/v1/me/stats'),
+    queryFn: () =>
+      localFirst(
+        () => statsLocal(useAuth.getState().user?.timezone ?? 'America/Sao_Paulo'),
+        () => request<Stats>('/v1/me/stats'),
+      ),
   });
 }
 
 export function useDueCount(slug: string | undefined) {
   return useQuery({
     queryKey: queryKeys.dueCount(slug ?? ''),
-    queryFn: () => request<DueResponse>(`/v1/reviews/${slug}/due?limit=1`),
+    queryFn: () =>
+      localFirst(
+        async () => {
+          const dueCount = await dueCountLocal(slug ?? '');
+          return dueCount === null ? null : ({ dueCount, exercises: [] } satisfies DueResponse);
+        },
+        () => request<DueResponse>(`/v1/reviews/${slug}/due?limit=1`),
+      ),
     enabled: Boolean(slug),
     staleTime: 0,
   });
@@ -128,14 +158,15 @@ export function useReviewSession(slug: string | undefined) {
   });
 }
 
+/** Depois de gravar progresso no servidor, traz o retrato novo para o celular e atualiza as telas. */
+function refreshProgress(): void {
+  syncProgress()
+    .catch(() => {})
+    .finally(refreshLocalQueries);
+}
+
 function useRefreshProgress() {
-  const client = useQueryClient();
-  return () => {
-    void client.invalidateQueries({ queryKey: ['track'] });
-    void client.invalidateQueries({ queryKey: ['tracks'] });
-    void client.invalidateQueries({ queryKey: ['stats'] });
-    void client.invalidateQueries({ queryKey: ['due-count'] });
-  };
+  return refreshProgress;
 }
 
 export function useCompleteLesson() {
@@ -194,9 +225,8 @@ export function useNotebookMaster(slug: string | undefined) {
       request<NotebookState>(`/v1/notebook/${slug}/master`, { method: 'POST', body: { termId } }),
     onSuccess: (state) => {
       client.setQueryData(['notebook', slug ?? ''], state);
-      void client.invalidateQueries({ queryKey: ['due-count'] });
       void client.invalidateQueries({ queryKey: ['dictionary'] });
-      void client.invalidateQueries({ queryKey: queryKeys.stats });
+      refreshProgress();
     },
   });
 }
@@ -236,7 +266,7 @@ export function useDictionaryMark(slug: string | undefined) {
       if (context?.previous) client.setQueryData(key, context.previous);
     },
     onSettled: () => {
-      void client.invalidateQueries({ queryKey: queryKeys.stats });
+      refreshProgress();
     },
   });
 }
@@ -255,14 +285,13 @@ export function useParticleMemorize() {
     mutationFn: (termId: string) => request<ParticleState>('/v1/particles/memorize', { method: 'POST', body: { termId } }),
     onSuccess: (state) => {
       client.setQueryData(['particles'], state);
-      void client.invalidateQueries({ queryKey: queryKeys.stats });
+      refreshProgress();
     },
   });
 }
 
 /** Registra um ciclo de prática das partículas (sequência de dias e XP). */
 export function useParticlePractice() {
-  const client = useQueryClient();
   return useMutation({
     mutationFn: (input: { correct: number; total: number }) =>
       request<{ correct: number; total: number; xpEarned: number; stats: Stats }>('/v1/particles/practice', {
@@ -270,7 +299,7 @@ export function useParticlePractice() {
         body: input,
       }),
     onSuccess: () => {
-      void client.invalidateQueries({ queryKey: queryKeys.stats });
+      refreshProgress();
     },
   });
 }
@@ -279,7 +308,7 @@ export function useParticlePractice() {
 export function useLessonStory(lessonId: string | undefined) {
   return useQuery({
     queryKey: ['story', lessonId],
-    queryFn: () => request<StoryResponse>(`/v1/lessons/${lessonId}/story`),
+    queryFn: () => localFirst(() => storyLocal(lessonId ?? ''), () => request<StoryResponse>(`/v1/lessons/${lessonId}/story`)),
     enabled: Boolean(lessonId),
     staleTime: 5 * 60_000,
     retry: 1,
@@ -288,16 +317,12 @@ export function useLessonStory(lessonId: string | undefined) {
 
 export function useCompleteStory(lessonId: string | undefined) {
   const refresh = useRefreshProgress();
-  const client = useQueryClient();
   return useMutation({
     mutationFn: (input: { storyId: string; correct: number }) =>
       request<StoryCompleteResponse>(`/v1/stories/${input.storyId}/complete`, {
         method: 'POST',
         body: { correct: input.correct },
       }),
-    onSuccess: () => {
-      refresh();
-      void client.invalidateQueries({ queryKey: ['story', lessonId] });
-    },
+    onSuccess: refresh,
   });
 }
