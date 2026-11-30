@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { trackLoadingScreen } from '@/lib/iris';
 import { useTheme } from '@/theme/theme';
 import { Button } from './Button';
 import { Mascot, useMascots } from './Mascot';
@@ -10,6 +11,9 @@ export function LoadingState({ label = 'Carregando…' }: { label?: string }) {
   const theme = useTheme();
   const [slow, setSlow] = useState(false);
   const hasMascot = useMascots();
+
+  // Ao sair a tela de carregamento, a vinheta fecha e abre a tela seguinte.
+  useLayoutEffect(() => trackLoadingScreen(), []);
 
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 6000);

@@ -1,0 +1,99 @@
+import { useEffect, useRef } from 'react';
+import { ActivityIndicator, Animated, Easing, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { cue } from '@/lib/feedback';
+import { useIris } from '@/lib/iris';
+import { useTheme } from '@/theme/theme';
+import { Mascot, useMascots } from './Mascot';
+
+/** Raio do furinho com a vinheta fechada e espessura do anel que cobre o resto da tela. */
+const HOLE = 4;
+const BAND = 900;
+const SIZE = (HOLE + BAND) * 2;
+const SHADE = '#0B1424';
+const CLOSE_MS = 1000;
+const PAUSE_MS = 160;
+const OPEN_MS = 1000;
+
+/**
+ * Vinheta entre o carregamento e a tela seguinte. Um anel escuro, grande, com um furo no meio,
+ * muda de escala: fechando, o furo encolhe sobre o personagem até ele sumir; abrindo, o furo
+ * cresce e revela a tela que já está pronta por baixo.
+ */
+export function IrisTransition() {
+  const phase = useIris((state) => state.phase);
+  const toOpen = useIris((state) => state.toOpen);
+  const finish = useIris((state) => state.finish);
+  const theme = useTheme();
+  const hasMascot = useMascots();
+  const { width, height } = useWindowDimensions();
+  const scale = useRef(new Animated.Value(1)).current;
+  const widest = (Math.hypot(width, height) / 2 + 16) / HOLE;
+
+  useEffect(() => {
+    if (phase === 'idle') return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let animation: Animated.CompositeAnimation;
+
+    if (phase === 'close') {
+      scale.setValue(widest);
+      cue('irisClose');
+      animation = Animated.timing(scale, {
+        toValue: 1,
+        duration: CLOSE_MS,
+        easing: Easing.inOut(Easing.cubic),
+        useNativeDriver: true,
+      });
+      animation.start(({ finished }) => {
+        if (finished) timer = setTimeout(toOpen, PAUSE_MS);
+      });
+    } else {
+      scale.setValue(1);
+      cue('irisOpen');
+      animation = Animated.timing(scale, {
+        toValue: widest,
+        duration: OPEN_MS,
+        easing: Easing.out(Easing.cubic),
+        useNativeDriver: true,
+      });
+      animation.start(({ finished }) => {
+        if (finished) finish();
+      });
+    }
+
+    return () => {
+      animation.stop();
+      if (timer) clearTimeout(timer);
+    };
+  }, [phase, scale, widest, toOpen, finish]);
+
+  if (phase === 'idle') return null;
+
+  // O personagem some um pouco antes de o furo se fechar de todo.
+  const mascotOpacity = scale.interpolate({ inputRange: [1, 8, widest], outputRange: [0, 1, 1], extrapolate: 'clamp' });
+
+  return (
+    <View style={StyleSheet.absoluteFill} pointerEvents={phase === 'close' ? 'auto' : 'none'}>
+      {phase === 'close' ? (
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.bg, alignItems: 'center', justifyContent: 'center' }]}>
+          <Animated.View style={{ opacity: mascotOpacity }}>
+            {hasMascot ? <Mascot role="loading" height={220} halo /> : <ActivityIndicator size="large" color={theme.primary} />}
+          </Animated.View>
+        </View>
+      ) : null}
+      <Animated.View
+        pointerEvents="none"
+        style={{
+          position: 'absolute',
+          left: (width - SIZE) / 2,
+          top: (height - SIZE) / 2,
+          width: SIZE,
+          height: SIZE,
+          borderRadius: SIZE / 2,
+          borderWidth: BAND,
+          borderColor: SHADE,
+          transform: [{ scale }],
+        }}
+      />
+    </View>
+  );
+}

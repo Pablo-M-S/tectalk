@@ -26,6 +26,8 @@ const vibrate: Record<SoundName, () => Promise<void>> = {
   correct: () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success),
   wrong: () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error),
   complete: () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success),
+  irisClose: () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light),
+  irisOpen: () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light),
 };
 
 /** Prepara áudio e lê as preferências de som e vibração salvas. */

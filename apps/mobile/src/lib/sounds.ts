@@ -10,6 +10,8 @@ const SOURCES = {
   pair: require('../../assets/sounds/pair.wav'),
   burst: require('../../assets/sounds/burst.wav'),
   fire: require('../../assets/sounds/fire.wav'),
+  irisClose: require('../../assets/sounds/iris-close.wav'),
+  irisOpen: require('../../assets/sounds/iris-open.wav'),
 } as const;
 
 export type SoundName = keyof typeof SOURCES;

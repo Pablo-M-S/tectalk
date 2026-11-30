@@ -9,6 +9,7 @@ import { warmUp } from '@/api/client';
 import { queryClient } from '@/api/queryClient';
 import { useAuth } from '@/auth/store';
 import { AppDrawer } from '@/components/AppDrawer';
+import { IrisTransition } from '@/components/IrisTransition';
 import { AppTabBar, useTabBarVisible } from '@/components/AppTabBar';
 import { UpdateBanner } from '@/components/UpdateBanner';
 import { initFeedback } from '@/lib/feedback';
@@ -97,6 +98,7 @@ export default function RootLayout() {
         {showBar ? <AppTabBar /> : null}
       </View>
       {signedIn ? <AppDrawer /> : null}
+      <IrisTransition />
       <UpdateBanner />
     </QueryClientProvider>
   );
