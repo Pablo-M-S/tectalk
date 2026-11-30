@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Redirect } from 'expo-router';
 import { useAllTracks } from '@/api/hooks';
 import { useAuth } from '@/auth/store';
+import { BrandSplash, brandSplashPlayed } from '@/components/BrandSplash';
 import { LoadingState } from '@/components/States';
 import { useLoadingHold } from '@/lib/useLoadingHold';
 import { useSelection } from '@/state/selection';
@@ -15,6 +16,11 @@ export default function Index() {
   const tracks = useAllTracks();
   const waiting = onboarded === null || !ready || (onboarded === true && tracks.isPending);
   const holding = useLoadingHold(waiting);
+  const [splash, setSplash] = useState(!brandSplashPlayed());
+  const endSplash = useCallback(() => setSplash(false), []);
+
+  // O nome do app abre primeiro; o resto segue carregando por trás.
+  if (splash) return <BrandSplash onDone={endSplash} />;
 
   if (status !== 'signedIn') return <Redirect href="/login" />;
   // Contas que já existiam aguardam a resposta do servidor para saber se falta o questionário.

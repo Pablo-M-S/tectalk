@@ -1,0 +1,88 @@
+import { useEffect, useRef } from 'react';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { cue } from '@/lib/feedback';
+import { useTheme } from '@/theme/theme';
+
+const SWAP_MS = 560;
+const ease = Easing.bezier(0.3, 0, 0.2, 1);
+
+let played = false;
+
+/** A abertura do nome roda uma vez por vez que o app é aberto. */
+export function brandSplashPlayed(): boolean {
+  return played;
+}
+
+/**
+ * Abertura com o nome do app. "Tec" começa de cabeça para baixo e "talk" em pé; as duas sílabas
+ * trocam de lugar como teclas, uma desce enquanto a outra sobe, e no fim formam TecTalk.
+ */
+export function BrandSplash({ onDone }: { onDone: () => void }) {
+  const theme = useTheme();
+  const fade = useRef(new Animated.Value(0)).current;
+  const tecTurn = useRef(new Animated.Value(1)).current;
+  const talkTurn = useRef(new Animated.Value(0)).current;
+  const tecLift = useRef(new Animated.Value(0)).current;
+  const talkLift = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const swap = (turn: Animated.Value, lift: Animated.Value, to: number, arc: number) =>
+      Animated.parallel([
+        Animated.timing(turn, { toValue: to, duration: SWAP_MS, easing: ease, useNativeDriver: true }),
+        Animated.sequence([
+          Animated.timing(lift, { toValue: arc, duration: SWAP_MS / 2, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+          Animated.timing(lift, { toValue: 0, duration: SWAP_MS / 2, easing: Easing.in(Easing.quad), useNativeDriver: true }),
+        ]),
+      ]);
+
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const click = () => {
+      cue('keyDown');
+      timers.push(setTimeout(() => cue('keyUp'), SWAP_MS * 0.55));
+    };
+
+    const run = Animated.sequence([
+      Animated.timing(fade, { toValue: 1, duration: 260, useNativeDriver: true }),
+      Animated.delay(380),
+      Animated.parallel([
+        Animated.delay(0),
+        swap(tecTurn, tecLift, 0, -22),
+        swap(talkTurn, talkLift, 1, 14),
+      ]),
+      Animated.delay(420),
+      swap(talkTurn, talkLift, 0, -22),
+      Animated.delay(650),
+    ]);
+
+    // Os cliques acompanham o início de cada troca.
+    timers.push(setTimeout(click, 260 + 380));
+    timers.push(setTimeout(click, 260 + 380 + SWAP_MS + 420));
+    run.start(({ finished }) => {
+      if (finished) {
+        played = true;
+        onDone();
+      }
+    });
+    return () => {
+      run.stop();
+      timers.forEach(clearTimeout);
+    };
+  }, [fade, tecTurn, talkTurn, tecLift, talkLift, onDone]);
+
+  const turned = (turn: Animated.Value) => turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] });
+  const word = { color: theme.primary, fontSize: 60, lineHeight: 72, fontWeight: '800' as const, letterSpacing: -1.5 };
+
+  return (
+    <View style={[StyleSheet.absoluteFill, styles.center, { backgroundColor: theme.bg }]} accessibilityLabel="TecTalk">
+      <Animated.View style={[styles.row, { opacity: fade }]}>
+        <Animated.Text style={[word, { transform: [{ translateY: tecLift }, { rotate: turned(tecTurn) }] }]}>Tec</Animated.Text>
+        <Animated.Text style={[word, { transform: [{ translateY: talkLift }, { rotate: turned(talkTurn) }] }]}>talk</Animated.Text>
+      </Animated.View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  center: { alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center' },
+});

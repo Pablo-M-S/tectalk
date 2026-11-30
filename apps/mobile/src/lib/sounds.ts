@@ -12,6 +12,8 @@ const SOURCES = {
   fire: require('../../assets/sounds/fire.wav'),
   irisClose: require('../../assets/sounds/iris-close.wav'),
   irisOpen: require('../../assets/sounds/iris-open.wav'),
+  keyDown: require('../../assets/sounds/key-down.wav'),
+  keyUp: require('../../assets/sounds/key-up.wav'),
 } as const;
 
 export type SoundName = keyof typeof SOURCES;
