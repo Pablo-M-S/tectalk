@@ -87,6 +87,8 @@ export default function RootLayout() {
               <Stack.Screen name="story/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
               <Stack.Screen name="review-session" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
               <Stack.Screen name="practice-session" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+              <Stack.Screen name="game/index" />
+              <Stack.Screen name="game/play" options={{ gestureEnabled: false, animation: 'fade' }} />
               <Stack.Screen name="result" options={{ presentation: 'fullScreenModal', gestureEnabled: false, animation: 'fade' }} />
             </Stack.Protected>
             <Stack.Protected guard={!signedIn}>

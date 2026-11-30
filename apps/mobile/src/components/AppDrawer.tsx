@@ -172,6 +172,13 @@ export function AppDrawer() {
               onPress={() => go(() => router.navigate('/notebook'))}
             />
 
+            <Item
+              icon="repeat-outline"
+              label="Revisão"
+              caption="Palavras para rever hoje"
+              onPress={() => go(() => router.navigate('/review'))}
+            />
+
             <Section title="Conta" />
             <Item icon="person-outline" label="Perfil e progresso" onPress={() => go(() => router.navigate('/profile'))} />
             <Item

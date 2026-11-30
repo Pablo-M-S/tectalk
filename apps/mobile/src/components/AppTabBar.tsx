@@ -1,24 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { Keyboard, Pressable, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
+import { useAuth } from '@/auth/store';
 import { useDrawer } from '@/state/drawer';
 import { useTheme } from '@/theme/theme';
 import { Text } from './Text';
 
 type IconName = keyof typeof Ionicons.glyphMap;
-type TabPath = '/trail' | '/practice' | '/review' | '/profile';
+type TabPath = '/trail' | '/practice' | '/game' | '/profile';
 
 const TABS: { path: TabPath; label: string; icon: IconName }[] = [
   { path: '/trail', label: 'Trilha', icon: 'map-outline' },
   { path: '/practice', label: 'Prática', icon: 'shuffle-outline' },
-  { path: '/review', label: 'Revisão', icon: 'repeat-outline' },
+  { path: '/game', label: 'Jogo', icon: 'game-controller-outline' },
   { path: '/profile', label: 'Perfil', icon: 'person-outline' },
 ];
 
-/** Telas em que a barra não aparece: a de abertura (que só redireciona) e o questionário inicial. */
-const HIDDEN = ['/', '/onboarding'];
+/** Telas em que a barra não aparece: a de abertura (que só redireciona), o questionário inicial e o jogo, que usa a tela toda. */
+const HIDDEN = ['/', '/onboarding', '/game/play'];
 
 export const TAB_BAR_HEIGHT = 56;
 
@@ -41,6 +42,14 @@ export function useTabBarVisible(): boolean {
   const pathname = usePathname();
   const keyboard = useKeyboardOpen();
   return !keyboard && !HIDDEN.includes(pathname);
+}
+
+/** Altura que a barra tira da tela agora; as telas de carregamento usam para centrar o personagem na tela toda. */
+export function useTabBarSpace(): number {
+  const route = useTabBarVisible();
+  const signedIn = useAuth((state) => state.status === 'signedIn');
+  const onboarded = useAuth((state) => state.onboarded === true);
+  return route && signedIn && onboarded ? TAB_BAR_HEIGHT + (initialWindowMetrics?.insets.bottom ?? 0) : 0;
 }
 
 /**
