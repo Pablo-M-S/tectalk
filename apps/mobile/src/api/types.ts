@@ -324,3 +324,44 @@ export interface NotebookTouchResult {
   relearn: boolean;
   dayDone: boolean;
 }
+
+export type VoiceGender = 'male' | 'female';
+
+export interface StoryCharacter {
+  id: string;
+  name: string;
+  emoji: string;
+  gender: VoiceGender;
+  color: string;
+}
+
+export interface StoryChunk {
+  t: string;
+  /** Tradução ao tocar o trecho. */
+  pt?: string;
+  /** Presente quando o trecho é uma lacuna: `t` é a resposta certa. */
+  options?: string[];
+}
+
+export type StoryLine =
+  | { type: 'narration'; chunks: StoryChunk[]; pt: string }
+  | { type: 'say'; speaker: string; chunks: StoryChunk[]; pt: string }
+  | { type: 'question'; prompt: string; promptPt: string; options: string[]; correct: number };
+
+export interface Story {
+  id: string;
+  title: string;
+  titlePt: string;
+  spaced: boolean;
+  characters: StoryCharacter[];
+  lines: StoryLine[];
+  interactions: number;
+  completed: boolean;
+  bestScore: number | null;
+}
+
+export interface StoryResponse {
+  story: Story | null;
+}
+
+export type StoryCompleteResponse = CompleteResponse;

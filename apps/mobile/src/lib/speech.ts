@@ -3,7 +3,7 @@ import * as Speech from 'expo-speech';
 import * as SecureStore from 'expo-secure-store';
 import { create } from 'zustand';
 import { useAuth } from '@/auth/store';
-import type { Language } from '@/api/types';
+import type { Language, VoiceGender } from '@/api/types';
 
 const AUTO_KEY = 'tectalk.speech.auto';
 
@@ -93,6 +93,42 @@ async function pickVoice(language: Language): Promise<string | null> {
   return chosen;
 }
 
+/**
+ * O Android não informa o gênero de cada voz. Estes nomes são pistas das vozes comuns do
+ * Google TTS; quando nenhuma voz combina, o app usa a mesma voz com o tom ajustado.
+ */
+const MALE_HINT = /(^|[^a-z])male(?![a-z])|-(iol|iom|tpd|gbb|gbd)-/i;
+const FEMALE_HINT = /female|-(sfg|iob|tpc|tpf|gba|gbc)-/i;
+const GENDER_PITCH: Record<VoiceGender, number> = { male: 0.82, female: 1.18 };
+
+function genderOf(voice: Speech.Voice): VoiceGender | null {
+  const key = `${voice.identifier} ${voice.name}`;
+  if (FEMALE_HINT.test(key)) return 'female';
+  if (MALE_HINT.test(key)) return 'male';
+  return null;
+}
+
+/** Melhor voz instalada do gênero pedido; `matched` é falso quando só deu para escolher uma voz qualquer. */
+async function pickGenderVoice(language: Language, gender: VoiceGender): Promise<{ id: string | null; matched: boolean }> {
+  const locale = VOICE_LOCALE[language];
+  const prefix = locale.slice(0, 2);
+  const candidates = (await loadVoices())
+    .filter((voice) => normalize(voice.language).startsWith(prefix) && isUsable(voice))
+    .map((voice) => ({
+      id: voice.identifier,
+      gender: genderOf(voice),
+      score:
+        (normalize(voice.language) === normalize(locale) ? 4 : 0) +
+        (voice.quality === Speech.VoiceQuality.Enhanced ? 2 : 0) +
+        (needsNetwork(voice) ? 0 : 1),
+    }))
+    .sort((a, b) => b.score - a.score);
+  const match = candidates.find((voice) => voice.gender === gender);
+  if (match) return { id: match.id, matched: true };
+  const generic = await pickVoice(language);
+  return { id: generic, matched: false };
+}
+
 /** Confere, para todos os idiomas do app, quais têm voz instalada no aparelho. */
 export async function refreshVoices(): Promise<Installed> {
   await loadVoices(true);
@@ -120,21 +156,29 @@ const START_TIMEOUT_MS = 2500;
  * Lê o texto em voz alta, interrompendo qualquer leitura em andamento. Se a voz escolhida não
  * começar a falar, tenta de novo deixando o Android decidir; se ainda assim falhar, chama `onError`.
  */
+export interface SpeakExtra {
+  /** Fala com voz (ou tom) masculino ou feminino, para dar um timbre a cada personagem. */
+  gender?: VoiceGender;
+  /** Chamado quando a leitura termina sozinha (não quando é interrompida). */
+  onDone?: () => void;
+}
+
 export function speak(
   text: string,
   pace: SpeechPace = 'normal',
   language: Language = studiedLanguage(),
   onError?: () => void,
+  extra?: SpeakExtra,
 ): void {
   const value = text.trim();
   if (!value) return;
 
-  const attempt = (voice: string | undefined, retry: boolean) => {
+  const attempt = (voice: string | undefined, retry: boolean, pitch: number) => {
     let started = false;
     const fail = () => {
       if (started) return;
       started = true;
-      if (retry) attempt(undefined, false);
+      if (retry) attempt(undefined, false, pitch);
       else onError?.();
     };
     const timer = setTimeout(fail, START_TIMEOUT_MS);
@@ -144,7 +188,8 @@ export function speak(
         language: VOICE_LOCALE[language],
         voice,
         rate: RATE[pace],
-        pitch: 1,
+        pitch,
+        onDone: extra?.onDone,
         onStart: () => {
           started = true;
           clearTimeout(timer);
@@ -160,7 +205,14 @@ export function speak(
     }
   };
 
-  void pickVoice(language).then((voice) => attempt(voice ?? undefined, voice !== null));
+  const gender = extra?.gender;
+  const resolved = gender
+    ? pickGenderVoice(language, gender)
+    : pickVoice(language).then((id) => ({ id, matched: true }));
+  void resolved.then(({ id, matched }) => {
+    const pitch = gender && !matched ? GENDER_PITCH[gender] : 1;
+    attempt(id ?? undefined, id !== null, pitch);
+  });
 }
 
 export function stopSpeaking(): void {

@@ -11,6 +11,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { ProgressModule } from './progress/progress.module';
 import { ReviewModule } from './review/review.module';
 import { StatsModule } from './stats/stats.module';
+import { StoryModule } from './stories/story.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { StatsModule } from './stats/stats.module';
     NotebookModule,
     DictionaryModule,
     ParticlesModule,
+    StoryModule,
     HealthModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

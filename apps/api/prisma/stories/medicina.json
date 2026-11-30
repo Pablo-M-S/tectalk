@@ -1,0 +1,387 @@
+{
+ "trackSlug": "medicina-pt-en",
+ "status": "PUBLISHED",
+ "stories": [
+  {
+   "lesson": "cardiologia/anatomia-cardiaca",
+   "slug": "morning-on-the-ward",
+   "title": "Morning on the Ward",
+   "titlePt": "Manhã na ala de cardiologia",
+   "position": 1,
+   "spaced": true,
+   "characters": [
+    {
+     "id": "helena",
+     "name": "Dr. Helena",
+     "emoji": "👩‍⚕️",
+     "gender": "female",
+     "color": "#2F855A"
+    },
+    {
+     "id": "marcos",
+     "name": "Marcos",
+     "emoji": "👨‍⚕️",
+     "gender": "male",
+     "color": "#3182CE"
+    }
+   ],
+   "lines": [
+    {
+     "type": "narration",
+     "chunks": [
+      {
+       "t": "In the",
+       "pt": "Na"
+      },
+      {
+       "t": "cardiology ward,",
+       "pt": "ala de cardiologia,"
+      },
+      {
+       "t": "Dr. Helena",
+       "pt": "a Dra. Helena"
+      },
+      {
+       "t": "and a young resident",
+       "pt": "e um jovem residente"
+      },
+      {
+       "t": "look at",
+       "pt": "olham"
+      },
+      {
+       "t": "a heart scan.",
+       "pt": "um exame do coração."
+      }
+     ],
+     "pt": "Na ala de cardiologia, a Dra. Helena e um jovem residente olham um exame do coração."
+    },
+    {
+     "type": "say",
+     "speaker": "helena",
+     "chunks": [
+      {
+       "t": "Good morning,",
+       "pt": "Bom dia,"
+      },
+      {
+       "t": "Marcos.",
+       "pt": "Marcos."
+      },
+      {
+       "t": "Today",
+       "pt": "Hoje"
+      },
+      {
+       "t": "we study",
+       "pt": "estudamos"
+      },
+      {
+       "t": "how the heart works.",
+       "pt": "como o coração funciona."
+      }
+     ],
+     "pt": "Bom dia, Marcos. Hoje estudamos como o coração funciona."
+    },
+    {
+     "type": "say",
+     "speaker": "marcos",
+     "chunks": [
+      {
+       "t": "Good morning,",
+       "pt": "Bom dia,"
+      },
+      {
+       "t": "doctor.",
+       "pt": "doutora."
+      },
+      {
+       "t": "Where",
+       "pt": "Onde"
+      },
+      {
+       "t": "does the blood",
+       "pt": "o sangue"
+      },
+      {
+       "t": "enter?",
+       "pt": "entra?"
+      }
+     ],
+     "pt": "Bom dia, doutora. Onde o sangue entra?"
+    },
+    {
+     "type": "say",
+     "speaker": "helena",
+     "chunks": [
+      {
+       "t": "The right",
+       "pt": "O direito"
+      },
+      {
+       "t": "atrium",
+       "pt": "átrio",
+       "options": [
+        "atrium",
+        "ventricle",
+        "aorta"
+       ]
+      },
+      {
+       "t": "receives",
+       "pt": "recebe"
+      },
+      {
+       "t": "blood",
+       "pt": "sangue"
+      },
+      {
+       "t": "from the body.",
+       "pt": "do corpo."
+      }
+     ],
+     "pt": "O átrio direito recebe o sangue do corpo."
+    },
+    {
+     "type": "say",
+     "speaker": "marcos",
+     "chunks": [
+      {
+       "t": "And",
+       "pt": "E"
+      },
+      {
+       "t": "where",
+       "pt": "para onde"
+      },
+      {
+       "t": "does it go",
+       "pt": "ele vai"
+      },
+      {
+       "t": "after that?",
+       "pt": "depois disso?"
+      }
+     ],
+     "pt": "E para onde ele vai depois disso?"
+    },
+    {
+     "type": "say",
+     "speaker": "helena",
+     "chunks": [
+      {
+       "t": "The right",
+       "pt": "O direito"
+      },
+      {
+       "t": "ventricle",
+       "pt": "ventrículo",
+       "options": [
+        "ventricle",
+        "kidney",
+        "atrium"
+       ]
+      },
+      {
+       "t": "pumps it",
+       "pt": "bombeia-o"
+      },
+      {
+       "t": "to the lungs.",
+       "pt": "para os pulmões."
+      }
+     ],
+     "pt": "O ventrículo direito o bombeia para os pulmões."
+    },
+    {
+     "type": "say",
+     "speaker": "marcos",
+     "chunks": [
+      {
+       "t": "Then",
+       "pt": "Depois"
+      },
+      {
+       "t": "the blood returns",
+       "pt": "o sangue volta"
+      },
+      {
+       "t": "to the left side.",
+       "pt": "ao lado esquerdo."
+      }
+     ],
+     "pt": "Depois o sangue volta ao lado esquerdo."
+    },
+    {
+     "type": "say",
+     "speaker": "helena",
+     "chunks": [
+      {
+       "t": "Yes.",
+       "pt": "Sim."
+      },
+      {
+       "t": "It passes",
+       "pt": "Ele passa"
+      },
+      {
+       "t": "through the",
+       "pt": "pela"
+      },
+      {
+       "t": "mitral valve",
+       "pt": "valva mitral",
+       "options": [
+        "mitral valve",
+        "tricuspid valve",
+        "pulmonary valve"
+       ]
+      },
+      {
+       "t": "into the",
+       "pt": "para o"
+      },
+      {
+       "t": "left ventricle.",
+       "pt": "ventrículo esquerdo."
+      }
+     ],
+     "pt": "Sim. Ele passa pela valva mitral para o ventrículo esquerdo."
+    },
+    {
+     "type": "say",
+     "speaker": "marcos",
+     "chunks": [
+      {
+       "t": "Is the left ventricle",
+       "pt": "O ventrículo esquerdo"
+      },
+      {
+       "t": "stronger",
+       "pt": "é mais forte"
+      },
+      {
+       "t": "than the right one?",
+       "pt": "que o direito?"
+      }
+     ],
+     "pt": "O ventrículo esquerdo é mais forte que o direito?"
+    },
+    {
+     "type": "say",
+     "speaker": "helena",
+     "chunks": [
+      {
+       "t": "Yes,",
+       "pt": "Sim,"
+      },
+      {
+       "t": "its",
+       "pt": "seu"
+      },
+      {
+       "t": "myocardium",
+       "pt": "miocárdio",
+       "options": [
+        "myocardium",
+        "pericardium",
+        "aorta"
+       ]
+      },
+      {
+       "t": "is thicker,",
+       "pt": "é mais espesso,"
+      },
+      {
+       "t": "because it pumps",
+       "pt": "porque bombeia"
+      },
+      {
+       "t": "blood",
+       "pt": "sangue"
+      },
+      {
+       "t": "to the whole body.",
+       "pt": "para o corpo todo."
+      }
+     ],
+     "pt": "Sim, o miocárdio dele é mais espesso, porque bombeia sangue para o corpo todo."
+    },
+    {
+     "type": "question",
+     "prompt": "Which chamber has the thickest myocardium?",
+     "promptPt": "Qual câmara tem o miocárdio mais espesso?",
+     "options": [
+      "The left ventricle",
+      "The right atrium",
+      "The aorta"
+     ],
+     "correct": 0
+    },
+    {
+     "type": "say",
+     "speaker": "helena",
+     "chunks": [
+      {
+       "t": "Exactly.",
+       "pt": "Exatamente."
+      },
+      {
+       "t": "The",
+       "pt": "A"
+      },
+      {
+       "t": "aorta",
+       "pt": "aorta",
+       "options": [
+        "aorta",
+        "atrium",
+        "ventricle"
+       ]
+      },
+      {
+       "t": "carries",
+       "pt": "leva"
+      },
+      {
+       "t": "the blood",
+       "pt": "o sangue"
+      },
+      {
+       "t": "to the whole body.",
+       "pt": "ao corpo todo."
+      }
+     ],
+     "pt": "Exatamente. A aorta leva o sangue ao corpo todo."
+    },
+    {
+     "type": "say",
+     "speaker": "marcos",
+     "chunks": [
+      {
+       "t": "Thank you,",
+       "pt": "Obrigado,"
+      },
+      {
+       "t": "doctor.",
+       "pt": "doutora."
+      },
+      {
+       "t": "Now",
+       "pt": "Agora"
+      },
+      {
+       "t": "I understand",
+       "pt": "eu entendo"
+      },
+      {
+       "t": "the heart better.",
+       "pt": "melhor o coração."
+      }
+     ],
+     "pt": "Obrigado, doutora. Agora entendo melhor o coração."
+    }
+   ]
+  }
+ ]
+}

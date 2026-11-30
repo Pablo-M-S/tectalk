@@ -80,6 +80,7 @@ model User {
   cards       ReviewCard[]
   notebook    NotebookEntry[]
   dictionary  DictionaryMark[]
+  storyRuns   StoryCompletion[]
 
   @@map("users")
 }
@@ -143,6 +144,7 @@ model Lesson {
   terms       LessonTerm[]
   levels      Level[]
   completions LessonCompletion[]
+  stories     Story[]
 
   @@unique([unitId, slug])
   @@index([unitId, position])
@@ -361,4 +363,37 @@ model DictionaryMark {
   @@id([userId, termId, trackId])
   @@index([userId])
   @@map("dictionary_marks")
+}
+
+/// Diálogo curto entre personagens, ligado a uma lição. O roteiro inteiro fica em `content` (JSON versionado).
+model Story {
+  id       String        @id @default(uuid()) @db.Uuid
+  lessonId String        @db.Uuid
+  slug     String
+  title    String
+  position Int           @default(1)
+  content  Json
+  status   ContentStatus @default(DRAFT)
+
+  lesson Lesson            @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  runs   StoryCompletion[]
+
+  @@unique([lessonId, slug])
+  @@index([lessonId, position])
+  @@map("stories")
+}
+
+model StoryCompletion {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @db.Uuid
+  storyId     String   @db.Uuid
+  score       Float
+  xpEarned    Int
+  completedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  story Story @relation(fields: [storyId], references: [id], onDelete: Cascade)
+
+  @@index([userId, storyId])
+  @@map("story_completions")
 }

@@ -17,6 +17,8 @@ import type {
   PracticeSession,
   ReviewResponse,
   Stats,
+  StoryCompleteResponse,
+  StoryResponse,
   TrackDetail,
   TrackSummary,
 } from './types';
@@ -269,6 +271,33 @@ export function useParticlePractice() {
       }),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: queryKeys.stats });
+    },
+  });
+}
+
+/** História da lição; `story` vem nulo quando a lição ainda não tem uma. */
+export function useLessonStory(lessonId: string | undefined) {
+  return useQuery({
+    queryKey: ['story', lessonId],
+    queryFn: () => request<StoryResponse>(`/v1/lessons/${lessonId}/story`),
+    enabled: Boolean(lessonId),
+    staleTime: 5 * 60_000,
+    retry: 1,
+  });
+}
+
+export function useCompleteStory(lessonId: string | undefined) {
+  const refresh = useRefreshProgress();
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { storyId: string; correct: number }) =>
+      request<StoryCompleteResponse>(`/v1/stories/${input.storyId}/complete`, {
+        method: 'POST',
+        body: { correct: input.correct },
+      }),
+    onSuccess: () => {
+      refresh();
+      void client.invalidateQueries({ queryKey: ['story', lessonId] });
     },
   });
 }

@@ -30,9 +30,13 @@ export default function ResultScreen() {
   const role: MascotRole = ratio >= 0.9 || levelUp ? 'great' : ratio >= 0.6 ? 'good' : 'bad';
   const headline = ratio >= 0.9 ? 'Excelente' : ratio >= 0.6 ? 'Bom trabalho' : 'Continue praticando';
   const note =
-    ratio >= 0.9
-      ? 'Esses termos já estão firmes.'
-      : 'Os termos que você errou voltam na revisão, no momento certo.';
+    params.kind === 'story'
+      ? ratio >= 0.9
+        ? 'Você leu o vocabulário em uso, sem tropeçar.'
+        : 'Releia a conversa e toque nas palavras para ver a tradução.'
+      : ratio >= 0.9
+        ? 'Esses termos já estão firmes.'
+        : 'Os termos que você errou voltam na revisão, no momento certo.';
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg, padding: 24, justifyContent: 'space-between' }}>
@@ -41,7 +45,7 @@ export default function ResultScreen() {
           <View style={{ alignSelf: 'flex-start', marginBottom: 4 }}>
             <Mascot role={role} height={190} halo />
           </View>
-          <Text variant="label" tone="primary">{params.kind === 'review' ? 'Revisão concluída' : params.kind === 'practice' ? 'Prática concluída' : 'Nível concluído'}</Text>
+          <Text variant="label" tone="primary">{params.kind === 'review' ? 'Revisão concluída' : params.kind === 'practice' ? 'Prática concluída' : params.kind === 'story' ? 'História concluída' : 'Nível concluído'}</Text>
           <Text variant="display">{headline}</Text>
           <Text tone="muted">{note}</Text>
         </View>
@@ -81,7 +85,7 @@ export default function ResultScreen() {
       <Button
         label="Continuar"
         onPress={() =>
-          params.kind === 'lesson' && params.lessonId
+          (params.kind === 'lesson' || params.kind === 'story') && params.lessonId
             ? router.dismissTo({ pathname: '/levels/[id]', params: { id: params.lessonId } })
             : router.replace('/trail')
         }

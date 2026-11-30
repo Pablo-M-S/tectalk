@@ -1,0 +1,379 @@
+{
+ "trackSlug": "direito-pt-en",
+ "status": "PUBLISHED",
+ "stories": [
+  {
+   "lesson": "fundamentos-do-direito/conceitos-basicos",
+   "slug": "first-meeting",
+   "title": "First Meeting",
+   "titlePt": "Primeira reunião",
+   "position": 1,
+   "spaced": true,
+   "characters": [
+    {
+     "id": "ana",
+     "name": "Ana",
+     "emoji": "👩‍⚖️",
+     "gender": "female",
+     "color": "#805AD5"
+    },
+    {
+     "id": "paulo",
+     "name": "Paulo",
+     "emoji": "👨‍💼",
+     "gender": "male",
+     "color": "#DD6B20"
+    }
+   ],
+   "lines": [
+    {
+     "type": "narration",
+     "chunks": [
+      {
+       "t": "In a law office,",
+       "pt": "Em um escritório de advocacia,"
+      },
+      {
+       "t": "lawyer Ana",
+       "pt": "a advogada Ana"
+      },
+      {
+       "t": "meets her client Paulo",
+       "pt": "recebe seu cliente Paulo"
+      },
+      {
+       "t": "to discuss",
+       "pt": "para discutir"
+      },
+      {
+       "t": "a contract dispute.",
+       "pt": "um conflito contratual."
+      }
+     ],
+     "pt": "Em um escritório de advocacia, a advogada Ana recebe seu cliente Paulo para discutir um conflito contratual."
+    },
+    {
+     "type": "say",
+     "speaker": "ana",
+     "chunks": [
+      {
+       "t": "Welcome,",
+       "pt": "Bem-vindo,"
+      },
+      {
+       "t": "Paulo.",
+       "pt": "Paulo."
+      },
+      {
+       "t": "Let us see",
+       "pt": "Vamos ver"
+      },
+      {
+       "t": "which rules apply",
+       "pt": "quais regras se aplicam"
+      },
+      {
+       "t": "to your case.",
+       "pt": "ao seu caso."
+      }
+     ],
+     "pt": "Bem-vindo, Paulo. Vamos ver quais regras se aplicam ao seu caso."
+    },
+    {
+     "type": "say",
+     "speaker": "paulo",
+     "chunks": [
+      {
+       "t": "Thank you.",
+       "pt": "Obrigado."
+      },
+      {
+       "t": "Is there",
+       "pt": "Existe"
+      },
+      {
+       "t": "a law",
+       "pt": "uma lei"
+      },
+      {
+       "t": "about this contract?",
+       "pt": "sobre este contrato?"
+      }
+     ],
+     "pt": "Obrigado. Existe uma lei sobre este contrato?"
+    },
+    {
+     "type": "say",
+     "speaker": "ana",
+     "chunks": [
+      {
+       "t": "Yes,",
+       "pt": "Sim,"
+      },
+      {
+       "t": "a",
+       "pt": "uma"
+      },
+      {
+       "t": "statute",
+       "pt": "lei",
+       "options": [
+        "statute",
+        "invoice",
+        "witness"
+       ]
+      },
+      {
+       "t": "regulates it,",
+       "pt": "a regula,"
+      },
+      {
+       "t": "and I will show",
+       "pt": "e eu mostrarei"
+      },
+      {
+       "t": "you the text.",
+       "pt": "a você o texto."
+      }
+     ],
+     "pt": "Sim, uma lei a regula, e eu mostrarei o texto a você."
+    },
+    {
+     "type": "say",
+     "speaker": "paulo",
+     "chunks": [
+      {
+       "t": "And if",
+       "pt": "E se"
+      },
+      {
+       "t": "a court",
+       "pt": "um tribunal"
+      },
+      {
+       "t": "has already decided",
+       "pt": "já decidiu"
+      },
+      {
+       "t": "a similar case?",
+       "pt": "um caso semelhante?"
+      }
+     ],
+     "pt": "E se um tribunal já decidiu um caso semelhante?"
+    },
+    {
+     "type": "say",
+     "speaker": "ana",
+     "chunks": [
+      {
+       "t": "A",
+       "pt": "Um"
+      },
+      {
+       "t": "precedent",
+       "pt": "precedente",
+       "options": [
+        "precedent",
+        "decree",
+        "jurisdiction"
+       ]
+      },
+      {
+       "t": "is an earlier decision",
+       "pt": "é uma decisão anterior"
+      },
+      {
+       "t": "that guides",
+       "pt": "que orienta"
+      },
+      {
+       "t": "similar cases.",
+       "pt": "casos semelhantes."
+      }
+     ],
+     "pt": "Um precedente é uma decisão anterior que orienta casos semelhantes."
+    },
+    {
+     "type": "say",
+     "speaker": "paulo",
+     "chunks": [
+      {
+       "t": "Understood.",
+       "pt": "Entendi."
+      },
+      {
+       "t": "Which court",
+       "pt": "Qual tribunal"
+      },
+      {
+       "t": "will hear",
+       "pt": "vai julgar"
+      },
+      {
+       "t": "the case?",
+       "pt": "o caso?"
+      }
+     ],
+     "pt": "Entendi. Qual tribunal vai julgar o caso?"
+    },
+    {
+     "type": "say",
+     "speaker": "ana",
+     "chunks": [
+      {
+       "t": "The",
+       "pt": "A"
+      },
+      {
+       "t": "jurisdiction",
+       "pt": "competência",
+       "options": [
+        "jurisdiction",
+        "precedent",
+        "decree"
+       ]
+      },
+      {
+       "t": "of the court",
+       "pt": "do tribunal"
+      },
+      {
+       "t": "depends on",
+       "pt": "depende de"
+      },
+      {
+       "t": "where",
+       "pt": "onde"
+      },
+      {
+       "t": "the contract",
+       "pt": "o contrato"
+      },
+      {
+       "t": "was signed.",
+       "pt": "foi assinado."
+      }
+     ],
+     "pt": "A competência do tribunal depende de onde o contrato foi assinado."
+    },
+    {
+     "type": "say",
+     "speaker": "paulo",
+     "chunks": [
+      {
+       "t": "Can the government",
+       "pt": "O governo pode"
+      },
+      {
+       "t": "change this rule",
+       "pt": "mudar esta regra"
+      },
+      {
+       "t": "by decree?",
+       "pt": "por decreto?"
+      }
+     ],
+     "pt": "O governo pode mudar esta regra por decreto?"
+    },
+    {
+     "type": "say",
+     "speaker": "ana",
+     "chunks": [
+      {
+       "t": "No.",
+       "pt": "Não."
+      },
+      {
+       "t": "A",
+       "pt": "Um"
+      },
+      {
+       "t": "decree",
+       "pt": "decreto",
+       "options": [
+        "decree",
+        "verdict",
+        "invoice"
+       ]
+      },
+      {
+       "t": "cannot override",
+       "pt": "não pode se sobrepor a"
+      },
+      {
+       "t": "a statute.",
+       "pt": "uma lei."
+      }
+     ],
+     "pt": "Não. Um decreto não pode se sobrepor a uma lei."
+    },
+    {
+     "type": "question",
+     "prompt": "What happens if a decree conflicts with a statute?",
+     "promptPt": "O que acontece se um decreto conflitar com uma lei?",
+     "options": [
+      "The decree prevails",
+      "The statute prevails",
+      "Both apply equally"
+     ],
+     "correct": 1
+    },
+    {
+     "type": "say",
+     "speaker": "ana",
+     "chunks": [
+      {
+       "t": "Our argument",
+       "pt": "Nosso argumento"
+      },
+      {
+       "t": "will also use",
+       "pt": "também usará"
+      },
+      {
+       "t": "case law",
+       "pt": "jurisprudência",
+       "options": [
+        "case law",
+        "custom",
+        "decree"
+       ]
+      },
+      {
+       "t": "from",
+       "pt": "de"
+      },
+      {
+       "t": "higher courts.",
+       "pt": "tribunais superiores."
+      }
+     ],
+     "pt": "Nosso argumento também usará a jurisprudência de tribunais superiores."
+    },
+    {
+     "type": "say",
+     "speaker": "paulo",
+     "chunks": [
+      {
+       "t": "Great,",
+       "pt": "Ótimo,"
+      },
+      {
+       "t": "thank you.",
+       "pt": "obrigado."
+      },
+      {
+       "t": "Let us prepare",
+       "pt": "Vamos preparar"
+      },
+      {
+       "t": "the documents.",
+       "pt": "os documentos."
+      }
+     ],
+     "pt": "Ótimo, obrigado. Vamos preparar os documentos."
+    }
+   ]
+  }
+ ]
+}
