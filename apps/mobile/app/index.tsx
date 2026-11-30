@@ -4,10 +4,21 @@ import { useAllTracks, useTrack } from '@/api/hooks';
 import { useAuth } from '@/auth/store';
 import { BrandSplash, brandSplashPlayed } from '@/components/BrandSplash';
 import { LoadingState } from '@/components/States';
-import { useLoadingHold } from '@/lib/useLoadingHold';
 import { useSelection } from '@/state/selection';
 
+/** Tempo mínimo do personagem na tela de carregamento, depois da abertura com o nome. */
+const CHARACTER_MS = 3000;
+
 export default function Index() {
+  const [splash, setSplash] = useState(!brandSplashPlayed());
+  const endSplash = useCallback(() => setSplash(false), []);
+
+  // O nome do app abre primeiro; o resto segue carregando por trás.
+  if (splash) return <BrandSplash onDone={endSplash} />;
+  return <Launch />;
+}
+
+function Launch() {
   const status = useAuth((state) => state.status);
   const onboarded = useAuth((state) => state.onboarded);
   const user = useAuth((state) => state.user);
@@ -23,16 +34,16 @@ export default function Index() {
   const detail = useTrack(current?.slug);
   const waiting =
     onboarded === null || !ready || (onboarded === true && (tracks.isPending || (Boolean(current) && detail.isPending)));
-  const holding = useLoadingHold(waiting);
-  const [splash, setSplash] = useState(!brandSplashPlayed());
-  const endSplash = useCallback(() => setSplash(false), []);
 
-  // O nome do app abre primeiro; o resto segue carregando por trás.
-  if (splash) return <BrandSplash onDone={endSplash} />;
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSeen(true), CHARACTER_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   if (status !== 'signedIn') return <Redirect href="/login" />;
   // Contas que já existiam aguardam a resposta do servidor para saber se falta o questionário.
-  if (holding || waiting) return <LoadingState label="Conectando ao servidor…" />;
+  if (!seen || waiting) return <LoadingState label="Conectando ao servidor…" />;
   if (!onboarded) return <Redirect href="/onboarding" />;
 
   if (!current) return <Redirect href="/areas" />;
