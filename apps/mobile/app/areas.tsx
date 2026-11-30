@@ -151,7 +151,7 @@ export default function AreasScreen() {
           />
         }
       >
-        <TopBar />
+        <TopBar showMenu />
         <View style={{ gap: 6 }}>
           <Text variant="label" tone="primary">{name ? `Olá, ${name.split(' ')[0]}` : 'TecTalk'}</Text>
           <Text variant="display">Iniciar nova carreira</Text>

@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import { useDrawer } from '@/state/drawer';
 import { useTheme } from '@/theme/theme';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -10,8 +11,11 @@ const icon =
 
 export default function TabsLayout() {
   const theme = useTheme();
+  const setDrawerOpen = useDrawer((state) => state.setOpen);
+
   return (
     <Tabs
+      initialRouteName="trail"
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: theme.primary,
@@ -25,6 +29,17 @@ export default function TabsLayout() {
       <Tabs.Screen name="practice" options={{ title: 'Prática', tabBarIcon: icon('shuffle-outline') }} />
       <Tabs.Screen name="review" options={{ title: 'Revisão', tabBarIcon: icon('repeat-outline') }} />
       <Tabs.Screen name="profile" options={{ title: 'Perfil', tabBarIcon: icon('person-outline') }} />
+      {/* Não é uma tela: tocar aqui só abre o menu lateral e a aba atual continua selecionada. */}
+      <Tabs.Screen
+        name="menu"
+        options={{ title: 'Menu', tabBarIcon: icon('menu-outline'), tabBarAccessibilityLabel: 'Abrir menu' }}
+        listeners={{
+          tabPress: (event) => {
+            event.preventDefault();
+            setDrawerOpen(true);
+          },
+        }}
+      />
     </Tabs>
   );
 }
