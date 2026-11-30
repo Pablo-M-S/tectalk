@@ -1,4 +1,4 @@
-import { IRIS_MIN_SHOWN_MS, resetIris, trackLoadingScreen, useIris } from '../src/lib/iris';
+import { IRIS_MIN_SHOWN_MS, RECENT_MS, loadingWasRecent, resetIris, trackLoadingScreen, useIris } from '../src/lib/iris';
 
 describe('vinheta de carregamento', () => {
   beforeEach(resetIris);
@@ -27,13 +27,21 @@ describe('vinheta de carregamento', () => {
     expect(useIris.getState().phase).toBe('idle');
   });
 
-  it('outra tela de carregamento logo em seguida cancela a transição', () => {
+  it('outra tela de carregamento durante a vinheta não a interrompe', () => {
     let t = 0;
     const leave = trackLoadingScreen(() => t);
     t = 1000;
     leave();
-    expect(useIris.getState().phase).toBe('close');
     trackLoadingScreen(() => t);
-    expect(useIris.getState().phase).toBe('idle');
+    expect(useIris.getState().phase).toBe('close');
+  });
+
+  it('lembra que uma tela de carregamento acabou de fechar', () => {
+    let t = 0;
+    const leave = trackLoadingScreen(() => t);
+    t = 1000;
+    leave();
+    expect(loadingWasRecent(() => t + 500)).toBe(true);
+    expect(loadingWasRecent(() => t + RECENT_MS + 1)).toBe(false);
   });
 });

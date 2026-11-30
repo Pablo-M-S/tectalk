@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { loadingWasRecent } from './iris';
 
 /** Tempo mínimo da tela de carregamento, para o personagem dar tempo de ser visto. */
 export const LOADING_MIN_MS = 4000;
@@ -12,7 +13,8 @@ export function useLoadingHold(loading: boolean, ms: number = LOADING_MIN_MS): b
   const startedAt = useRef<number | null>(null);
   const [, setTick] = useState(0);
 
-  if (loading && startedAt.current === null) startedAt.current = Date.now();
+  // Logo depois de outra tela de carregamento, o tempo mínimo já foi cumprido.
+  if (loading && startedAt.current === null) startedAt.current = loadingWasRecent() ? Date.now() - ms : Date.now();
 
   useEffect(() => {
     if (loading || startedAt.current === null) return;
