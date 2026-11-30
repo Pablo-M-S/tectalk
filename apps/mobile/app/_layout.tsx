@@ -13,6 +13,7 @@ import { initBasicStats } from '@/lib/basic-stats';
 import { initReminders, syncReminders, useReminderTime } from '@/lib/reminders';
 import { initSpeech } from '@/lib/speech';
 import { useVoiceGuard } from '@/lib/voice-guard';
+import { useContentSync } from '@/sync/content-sync';
 import { initSelection } from '@/state/selection';
 import { initTheme } from '@/theme/mode';
 import { useScheme, useTheme } from '@/theme/theme';
@@ -27,6 +28,7 @@ export default function RootLayout() {
   const remindersEnabled = useAuth((state) => state.user?.remindersEnabled ?? false);
   const reminderTime = useReminderTime((state) => state.time);
   useVoiceGuard();
+  useContentSync(status === 'signedIn');
 
   useEffect(() => {
     warmUp();

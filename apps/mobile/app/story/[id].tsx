@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Alert, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -115,7 +115,7 @@ export default function StoryScreen() {
   const [full, setFull] = useState<Record<number, boolean>>({});
   const [listening, setListening] = useState(false);
   const listenRef = useRef(false);
-  const scroller = useRef<ScrollView>(null);
+  const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
 
   const story: Story | null = query.data?.story ?? null;
 

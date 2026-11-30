@@ -1,0 +1,31 @@
+import { Controller, Get, Param, Res, UseGuards } from '@nestjs/common';
+import type { Response } from 'express';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { SyncService } from './sync.service';
+
+@Controller('sync')
+@UseGuards(JwtAuthGuard)
+export class SyncController {
+  constructor(private readonly sync: SyncService) {}
+
+  /** Trilhas publicadas e a versão de conteúdo de cada uma. */
+  @Get('manifest')
+  manifest() {
+    return this.sync.manifest();
+  }
+
+  /** Pacote completo de uma trilha, em gzip (o app descompacta sozinho). */
+  @Get('tracks/:slug')
+  async pack(@Param('slug') slug: string, @Res() res: Response): Promise<void> {
+    const { body, version } = await this.sync.packGzip(slug);
+    res
+      .status(200)
+      .set({
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Encoding': 'gzip',
+        ETag: `"${slug}-${version}"`,
+        'Cache-Control': 'private, no-cache',
+      })
+      .send(body);
+  }
+}

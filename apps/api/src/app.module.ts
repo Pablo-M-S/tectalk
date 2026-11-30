@@ -12,6 +12,7 @@ import { ProgressModule } from './progress/progress.module';
 import { ReviewModule } from './review/review.module';
 import { StatsModule } from './stats/stats.module';
 import { StoryModule } from './stories/story.module';
+import { SyncModule } from './sync/sync.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { StoryModule } from './stories/story.module';
     DictionaryModule,
     ParticlesModule,
     StoryModule,
+    SyncModule,
     HealthModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],

@@ -107,6 +107,8 @@ model Track {
   description    String
   status         ContentStatus @default(DRAFT)
   position       Int           @default(0)
+  /// Sobe a cada seed da trilha; o app compara com a versão local para baixar só o que mudou.
+  contentVersion Int           @default(1)
 
   units    Unit[]
   cards    ReviewCard[]

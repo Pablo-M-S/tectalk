@@ -64,7 +64,7 @@ async function seedFile(prisma: PrismaClient, file: string): Promise<void> {
         const track = await tx.track.upsert({
           where: { slug: content.track.slug },
           create: trackData,
-          update: trackData,
+          update: { ...trackData, contentVersion: { increment: 1 } },
         });
 
         const morphemeIds = new Map<string, string>();

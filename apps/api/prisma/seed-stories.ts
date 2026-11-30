@@ -42,6 +42,9 @@ async function main(): Promise<void> {
         });
         count++;
       }
+      if (count > 0) {
+        await prisma.track.updateMany({ where: { slug: parsed.trackSlug }, data: { contentVersion: { increment: 1 } } });
+      }
       console.log(`Histórias (${parsed.trackSlug}): ${count} gravada(s).`);
     }
   } finally {
