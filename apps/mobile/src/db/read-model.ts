@@ -2,6 +2,7 @@ import { lessonGate, LEGACY_LEVELS } from '@/core/level-gate';
 import { localDate, shiftDate } from '@/lib/local-date';
 import type { LessonNode, LessonStatus, Stats, Story, StoryLine, TrackDetail, TrackSummary } from '@/api/types';
 import { getDb } from './database';
+import { CONTENT_COMPLETE, getMeta } from './meta';
 
 /**
  * Leituras do banco local, com o mesmo formato que a API devolve. Cada função devolve `null`
@@ -29,6 +30,8 @@ function groupByLesson(rows: Completion[]): Map<string, Completion[]> {
 
 export async function listTracksLocal(): Promise<TrackSummary[] | null> {
   if (!(await hasProgress())) return null;
+  // Com o download ainda em andamento a lista estaria incompleta (faltariam áreas); a API responde até terminar.
+  if ((await getMeta(CONTENT_COMPLETE)) !== '1') return null;
   const db = await getDb();
 
   const tracks = await db.getAllAsync<Omit<TrackSummary, 'lessonCount' | 'completedCount' | 'termCount'>>(
@@ -96,6 +99,15 @@ export async function getTrackLocal(slug: string): Promise<TrackDetail | null> {
   const completions = groupByLesson(
     await db.getAllAsync<Completion>('SELECT lessonId, levelId, score FROM progress_completions'),
   );
+  const events = new Map(
+    (
+      await db.getAllAsync<{ lessonId: string; title: string; score: number | null }>(
+        `SELECT s.lessonId AS lessonId, s.title AS title, p.score AS score
+           FROM stories s LEFT JOIN progress_stories p ON p.storyId = s.id
+          WHERE s.position = (SELECT MIN(position) FROM stories WHERE lessonId = s.lessonId)`,
+      )
+    ).map((row) => [row.lessonId, row]),
+  );
 
   let previousPassed = true;
   const nodes = new Map<string, LessonNode>();
@@ -131,6 +143,13 @@ export async function getTrackLocal(slug: string): Promise<TrackDetail | null> {
       levelsCompleted: levelNodes.filter((l) => l.completed).length,
       requiredLevels: gate.required,
       levels: levelNodes,
+      event: events.has(lesson.id)
+        ? {
+            title: (events.get(lesson.id) as { title: string }).title,
+            completed: (events.get(lesson.id) as { score: number | null }).score !== null,
+            bestScore: (events.get(lesson.id) as { score: number | null }).score,
+          }
+        : null,
     });
   }
 

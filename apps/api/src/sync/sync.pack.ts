@@ -82,7 +82,9 @@ export function chunk<T>(items: T[], size: number): T[][] {
 export interface ProgressSnapshot {
   stats: { xp: number; currentStreak: number; longestStreak: number; lastActiveOn: string | null };
   memorizedWords: number;
+  marks: { trackId: string; termId: string }[];
+  notebook: { trackId: string; termId: string; status: 'LEARNING' | 'MASTERED'; touches: number; touchDay: string; misses: number }[];
   completions: { lessonId: string; levelId: string | null; score: number }[];
-  cards: { trackId: string; termId: string; due: string }[];
+  cards: { trackId: string; termId: string; due: string; reps: number }[];
   storyRuns: { storyId: string; score: number }[];
 }

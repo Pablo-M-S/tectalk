@@ -81,6 +81,7 @@ model User {
   notebook    NotebookEntry[]
   dictionary  DictionaryMark[]
   storyRuns   StoryCompletion[]
+  syncOps     SyncOp[]
 
   @@map("users")
 }
@@ -398,4 +399,17 @@ model StoryCompletion {
 
   @@index([userId, storyId])
   @@map("story_completions")
+}
+
+/// Operações recebidas da fila offline do app. O id vem do aparelho e garante que cada uma vale uma vez só.
+model SyncOp {
+  id        String   @id @db.Uuid
+  userId    String   @db.Uuid
+  kind      String
+  appliedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sync_ops")
 }

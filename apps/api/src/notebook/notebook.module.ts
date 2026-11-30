@@ -7,5 +7,6 @@ import { NotebookService } from './notebook.service';
   imports: [ReviewModule],
   controllers: [NotebookController],
   providers: [NotebookService],
+  exports: [NotebookService],
 })
 export class NotebookModule {}

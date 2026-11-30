@@ -3,6 +3,8 @@ import { useEffect } from 'react';
 import { ApiError, request } from '@/api/client';
 import { useAuth } from '@/auth/store';
 import { applyPack, localVersions } from '@/db/content-store';
+import { CONTENT_COMPLETE, setMeta } from '@/db/meta';
+import { invalidateViews } from '@/engine/local-session';
 import { planDownloads } from './plan';
 import { refreshLocalQueries, syncProgress } from './progress-sync';
 import type { Manifest, TrackPack } from './types';
@@ -27,7 +29,14 @@ async function run(): Promise<number> {
       if (error instanceof ApiError && error.status === 0) break;
     }
   }
-  if (downloaded > 0) refreshLocalQueries();
+  if (downloaded > 0) invalidateViews();
+  const after = await localVersions();
+  if (manifest.tracks.every((track) => after[track.slug] === track.version)) {
+    await setMeta(CONTENT_COMPLETE, '1');
+    refreshLocalQueries();
+  } else if (downloaded > 0) {
+    refreshLocalQueries();
+  }
   return downloaded;
 }
 

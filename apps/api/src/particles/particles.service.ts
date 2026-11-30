@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
+import { claimOp, OpMark } from '../common/op-mark';
 import { PrismaService } from '../prisma/prisma.service';
 import { XP_PER_CORRECT_REVIEW } from '../progress/xp.rules';
 import { StatsService } from '../stats/stats.service';
@@ -52,25 +53,32 @@ export class ParticlesService {
   }
 
   /** Marca a partícula em estudo como memorizada. Conta como palavra no Level e libera a próxima. */
-  async memorize(userId: string, termId: string) {
+  async memorize(userId: string, termId: string, op?: OpMark) {
     const track = await this.prisma.track.findFirstOrThrow({ where: { slug: PARTICLES_TRACK, status: 'PUBLISHED' } });
     const current = (await this.state(userId)).currentId;
     if (current !== termId) throw new BadRequestException('Memorize as partículas na ordem em que são liberadas');
 
-    await this.prisma.dictionaryMark.upsert({
-      where: { userId_termId_trackId: { userId, termId, trackId: track.id } },
-      create: { userId, termId, trackId: track.id },
-      update: {},
+    await this.prisma.$transaction(async (tx) => {
+      await claimOp(tx, userId, 'particle_memorize', op);
+      await tx.dictionaryMark.upsert({
+        where: { userId_termId_trackId: { userId, termId, trackId: track.id } },
+        create: { userId, termId, trackId: track.id },
+        update: {},
+      });
     });
     return this.state(userId);
   }
 
   /** Registra um ciclo de prática: mantém a sequência de dias e dá XP pelos acertos. */
-  async practice(userId: string, input: { correct: number; total: number }) {
+  async practice(userId: string, input: { correct: number; total: number }, op?: OpMark) {
     const state = await this.state(userId);
     if (input.total > state.items.length) throw new BadRequestException('Total maior que as partículas liberadas');
     const xpEarned = input.correct * XP_PER_CORRECT_REVIEW;
-    const stats = await this.prisma.$transaction((tx) => this.stats.registerActivity(tx, userId, xpEarned, new Date()));
+    const now = op?.at ?? new Date();
+    const stats = await this.prisma.$transaction(async (tx) => {
+      await claimOp(tx, userId, 'particle_practice', op);
+      return this.stats.registerActivity(tx, userId, xpEarned, now);
+    });
     return { correct: input.correct, total: input.total, xpEarned, stats };
   }
 

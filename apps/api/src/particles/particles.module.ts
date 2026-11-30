@@ -7,5 +7,6 @@ import { ParticlesService } from './particles.service';
   imports: [StatsModule],
   controllers: [ParticlesController],
   providers: [ParticlesService],
+  exports: [ParticlesService],
 })
 export class ParticlesModule {}

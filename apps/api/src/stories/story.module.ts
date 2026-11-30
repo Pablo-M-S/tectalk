@@ -7,5 +7,6 @@ import { StoryService } from './story.service';
   imports: [StatsModule],
   controllers: [StoryController],
   providers: [StoryService],
+  exports: [StoryService],
 })
 export class StoryModule {}

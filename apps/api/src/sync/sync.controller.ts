@@ -1,7 +1,9 @@
-import { Controller, Get, Param, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Param, Post, Res, UseGuards } from '@nestjs/common';
 import type { Response } from 'express';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { AuthUser, CurrentUser } from '../common/current-user.decorator';
+import { ZodValidationPipe } from '../common/zod-validation.pipe';
+import { PushInput, pushSchema } from './sync.ops';
 import { SyncService } from './sync.service';
 
 @Controller('sync')
@@ -19,6 +21,13 @@ export class SyncController {
   @Get('progress')
   progress(@CurrentUser() user: AuthUser) {
     return this.sync.progress(user.id);
+  }
+
+  /** Operações guardadas no aparelho enquanto estava sem rede, em ordem. Reenviar é seguro. */
+  @Post('push')
+  @HttpCode(200)
+  push(@CurrentUser() user: AuthUser, @Body(new ZodValidationPipe(pushSchema)) body: PushInput) {
+    return this.sync.push(user.id, body.ops);
   }
 
   /** Pacote completo de uma trilha, em gzip (o app descompacta sozinho). */

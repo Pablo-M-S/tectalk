@@ -3,6 +3,18 @@ import { useAuth } from '@/auth/store';
 import { useSelection } from '@/state/selection';
 import { currentBasicAccuracy } from '@/lib/basic-stats';
 import { dueCountLocal, getTrackLocal, listTracksLocal, statsLocal, storyLocal } from '@/db/read-model';
+import { dictionaryLocal, notebookStateLocal, particlesLocal } from '@/db/feature-model';
+import { levelSessionLocal, practiceSessionLocal, reviewSessionLocal } from '@/engine/local-session';
+import {
+  recordLevel,
+  recordMark,
+  recordNotebookMaster,
+  recordNotebookTouch,
+  recordParticleMemorize,
+  recordParticlePractice,
+  recordReview,
+  recordStory,
+} from '@/sync/actions';
 import { syncProgress, refreshLocalQueries } from '@/sync/progress-sync';
 import { request } from './client';
 import type {
@@ -128,7 +140,11 @@ function basicQuery(): string {
 export function useLessonSession(lessonId: string) {
   return useQuery({
     queryKey: ['session', lessonId],
-    queryFn: () => request<LessonSession>(`/v1/levels/${lessonId}/session${basicQuery()}`),
+    queryFn: () =>
+      localFirst(
+        () => levelSessionLocal(lessonId),
+        () => request<LessonSession>(`/v1/levels/${lessonId}/session${basicQuery()}`),
+      ),
     staleTime: Infinity,
     gcTime: 0,
     retry: 1,
@@ -139,7 +155,11 @@ export function useLessonSession(lessonId: string) {
 export function usePracticeSession(slug: string | undefined) {
   return useQuery({
     queryKey: ['practice-session', slug],
-    queryFn: () => request<PracticeSession>(`/v1/tracks/${slug}/practice${basicQuery()}`),
+    queryFn: () =>
+      localFirst(
+        () => practiceSessionLocal(slug ?? ''),
+        () => request<PracticeSession>(`/v1/tracks/${slug}/practice${basicQuery()}`),
+      ),
     enabled: Boolean(slug),
     staleTime: Infinity,
     gcTime: 0,
@@ -150,7 +170,11 @@ export function usePracticeSession(slug: string | undefined) {
 export function useReviewSession(slug: string | undefined) {
   return useQuery({
     queryKey: ['review-session', slug],
-    queryFn: () => request<DueResponse>(`/v1/reviews/${slug}/due?limit=15`),
+    queryFn: () =>
+      localFirst(
+        () => reviewSessionLocal(slug ?? '', 15),
+        () => request<DueResponse>(`/v1/reviews/${slug}/due?limit=15`),
+      ),
     enabled: Boolean(slug),
     staleTime: Infinity,
     gcTime: 0,
@@ -172,7 +196,8 @@ function useRefreshProgress() {
 export function useCompleteLesson() {
   const refresh = useRefreshProgress();
   return useMutation({
-    mutationFn: (input: { lessonId: string; results: ExerciseResult[] }) =>
+    mutationFn: async (input: { lessonId: string; results: ExerciseResult[] }) =>
+      (await recordLevel(input.lessonId, input.results)) ??
       request<CompleteResponse>(`/v1/levels/${input.lessonId}/complete`, {
         method: 'POST',
         body: { results: input.results },
@@ -184,7 +209,8 @@ export function useCompleteLesson() {
 export function useSubmitReview(slug: string | undefined) {
   const refresh = useRefreshProgress();
   return useMutation({
-    mutationFn: (results: ExerciseResult[]) =>
+    mutationFn: async (results: ExerciseResult[]) =>
+      (slug ? await recordReview(slug, results) : null) ??
       request<ReviewResponse>(`/v1/reviews/${slug}/submit`, {
         method: 'POST',
         body: { results },
@@ -204,7 +230,11 @@ export function useUpdateProfile() {
 export function useNotebook(slug: string | undefined) {
   return useQuery({
     queryKey: ['notebook', slug ?? ''] as const,
-    queryFn: () => request<NotebookState>(`/v1/notebook/${slug}`),
+    queryFn: () =>
+      localFirst(
+        () => notebookStateLocal(slug ?? '', useAuth.getState().user?.timezone ?? 'America/Sao_Paulo'),
+        () => request<NotebookState>(`/v1/notebook/${slug}`),
+      ),
     enabled: Boolean(slug),
   });
 }
@@ -212,7 +242,8 @@ export function useNotebook(slug: string | undefined) {
 export function useNotebookTouch(slug: string | undefined) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (input: { termId: string; answer: string }) =>
+    mutationFn: async (input: { termId: string; answer: string }) =>
+      (slug ? await recordNotebookTouch(slug, input.termId, input.answer) : null) ??
       request<NotebookTouchResult>(`/v1/notebook/${slug}/touch`, { method: 'POST', body: input }),
     onSuccess: () => client.invalidateQueries({ queryKey: ['notebook', slug ?? ''] }),
   });
@@ -221,7 +252,8 @@ export function useNotebookTouch(slug: string | undefined) {
 export function useNotebookMaster(slug: string | undefined) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (termId: string) =>
+    mutationFn: async (termId: string) =>
+      (slug ? await recordNotebookMaster(slug, termId) : null) ??
       request<NotebookState>(`/v1/notebook/${slug}/master`, { method: 'POST', body: { termId } }),
     onSuccess: (state) => {
       client.setQueryData(['notebook', slug ?? ''], state);
@@ -234,7 +266,7 @@ export function useNotebookMaster(slug: string | undefined) {
 export function useDictionary(slug: string | undefined) {
   return useQuery({
     queryKey: ['dictionary', slug ?? ''] as const,
-    queryFn: () => request<DictionaryState>(`/v1/dictionary/${slug}`),
+    queryFn: () => localFirst(() => dictionaryLocal(slug ?? ''), () => request<DictionaryState>(`/v1/dictionary/${slug}`)),
     enabled: Boolean(slug),
   });
 }
@@ -244,7 +276,8 @@ export function useDictionaryMark(slug: string | undefined) {
   const client = useQueryClient();
   const key = ['dictionary', slug ?? ''] as const;
   return useMutation({
-    mutationFn: (input: { termId: string; memorized: boolean }) =>
+    mutationFn: async (input: { termId: string; memorized: boolean }) =>
+      (slug ? await recordMark(slug, input.termId, input.memorized) : null) ??
       request<{ termId: string; memorized: boolean; total: number }>(`/v1/dictionary/${slug}/mark`, {
         method: 'POST',
         body: input,
@@ -274,7 +307,7 @@ export function useDictionaryMark(slug: string | undefined) {
 export function useParticles(enabled = true) {
   return useQuery({
     queryKey: ['particles'] as const,
-    queryFn: () => request<ParticleState>('/v1/particles'),
+    queryFn: () => localFirst(particlesLocal, () => request<ParticleState>('/v1/particles')),
     enabled,
   });
 }
@@ -282,7 +315,9 @@ export function useParticles(enabled = true) {
 export function useParticleMemorize() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (termId: string) => request<ParticleState>('/v1/particles/memorize', { method: 'POST', body: { termId } }),
+    mutationFn: async (termId: string) =>
+      (await recordParticleMemorize(termId)) ??
+      request<ParticleState>('/v1/particles/memorize', { method: 'POST', body: { termId } }),
     onSuccess: (state) => {
       client.setQueryData(['particles'], state);
       refreshProgress();
@@ -293,7 +328,8 @@ export function useParticleMemorize() {
 /** Registra um ciclo de prática das partículas (sequência de dias e XP). */
 export function useParticlePractice() {
   return useMutation({
-    mutationFn: (input: { correct: number; total: number }) =>
+    mutationFn: async (input: { correct: number; total: number }) =>
+      (await recordParticlePractice(input.correct, input.total)) ??
       request<{ correct: number; total: number; xpEarned: number; stats: Stats }>('/v1/particles/practice', {
         method: 'POST',
         body: input,
@@ -318,7 +354,8 @@ export function useLessonStory(lessonId: string | undefined) {
 export function useCompleteStory(lessonId: string | undefined) {
   const refresh = useRefreshProgress();
   return useMutation({
-    mutationFn: (input: { storyId: string; correct: number }) =>
+    mutationFn: async (input: { storyId: string; correct: number }) =>
+      (await recordStory(input.storyId, input.correct)) ??
       request<StoryCompleteResponse>(`/v1/stories/${input.storyId}/complete`, {
         method: 'POST',
         body: { correct: input.correct },

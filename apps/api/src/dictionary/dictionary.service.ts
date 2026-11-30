@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { claimOp, OpMark } from '../common/op-mark';
 import { PrismaService } from '../prisma/prisma.service';
 import { DictionaryRow, sortEntries, studiedIds } from './dictionary.rules';
 
@@ -50,22 +51,27 @@ export class DictionaryService {
     };
   }
 
-  async mark(userId: string, trackSlug: string, termId: string, memorized: boolean) {
+  async mark(userId: string, trackSlug: string, termId: string, memorized: boolean, op?: OpMark) {
     const track = await this.requireTrack(trackSlug);
     const key = { userId_termId_trackId: { userId, termId, trackId: track.id } };
 
-    if (!memorized) {
-      await this.prisma.dictionaryMark.deleteMany({ where: { userId, termId, trackId: track.id } });
-    } else {
-      if (!(await this.studied(userId, track.id)).has(termId)) {
-        throw new BadRequestException('Esta palavra ainda não foi estudada');
-      }
-      await this.prisma.dictionaryMark.upsert({
-        where: key,
-        create: { userId, termId, trackId: track.id },
-        update: {},
-      });
+    if (memorized) {
+      // Uma marca vinda da fila offline pode se referir a um lote do caderno aberto só no aparelho:
+      // basta o termo pertencer à trilha.
+      const known = op
+        ? (await this.prisma.lessonTerm.findFirst({ where: { termId, lesson: { unit: { trackId: track.id } } }, select: { termId: true } })) !== null
+        : (await this.studied(userId, track.id)).has(termId);
+      if (!known) throw new BadRequestException('Esta palavra ainda não foi estudada');
     }
+
+    await this.prisma.$transaction(async (tx) => {
+      await claimOp(tx, userId, 'mark', op);
+      if (!memorized) {
+        await tx.dictionaryMark.deleteMany({ where: { userId, termId, trackId: track.id } });
+      } else {
+        await tx.dictionaryMark.upsert({ where: key, create: { userId, termId, trackId: track.id }, update: {} });
+      }
+    });
     return { termId, memorized, total: await this.prisma.dictionaryMark.count({ where: { userId } }) };
   }
 

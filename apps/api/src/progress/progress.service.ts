@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { claimOp, OpMark } from '../common/op-mark';
 import { PrismaService } from '../prisma/prisma.service';
 import { ExerciseResult } from '../review/review.schemas';
 import { ReviewService } from '../review/review.service';
@@ -14,7 +15,7 @@ export class ProgressService {
   ) {}
 
   /** Conclui um nível: só os termos do nível contam, e o registro guarda lição e nível. */
-  async completeLevel(userId: string, levelId: string, submitted: ExerciseResult[]) {
+  async completeLevel(userId: string, levelId: string, submitted: ExerciseResult[], op?: OpMark) {
     const level = await this.prisma.level.findFirst({
       where: { id: levelId, lesson: { status: 'PUBLISHED' } },
       select: {
@@ -36,9 +37,10 @@ export class ProgressService {
     const score = correct / results.length;
     const previous = await this.prisma.lessonCompletion.count({ where: { userId, levelId } });
     const xpEarned = lessonXp(correct, score, previous);
-    const now = new Date();
+    const now = op?.at ?? new Date();
 
     return this.prisma.$transaction(async (tx) => {
+      await claimOp(tx, userId, 'level', op);
       await this.reviews.applyResults(tx, {
         userId,
         trackId: level.lesson.unit.trackId,
@@ -53,7 +55,7 @@ export class ProgressService {
     });
   }
 
-  async completeLesson(userId: string, lessonId: string, submitted: ExerciseResult[]) {
+  async completeLesson(userId: string, lessonId: string, submitted: ExerciseResult[], op?: OpMark) {
     const lesson = await this.prisma.lesson.findFirst({
       where: { id: lessonId, status: 'PUBLISHED' },
       select: {
@@ -74,9 +76,10 @@ export class ProgressService {
     const score = correct / results.length;
     const previous = await this.prisma.lessonCompletion.count({ where: { userId, lessonId } });
     const xpEarned = lessonXp(correct, score, previous);
-    const now = new Date();
+    const now = op?.at ?? new Date();
 
     return this.prisma.$transaction(async (tx) => {
+      await claimOp(tx, userId, 'lesson', op);
       await this.reviews.applyResults(tx, {
         userId,
         trackId: lesson.unit.trackId,

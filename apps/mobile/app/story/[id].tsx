@@ -135,7 +135,7 @@ export default function StoryScreen() {
         return;
       }
       const gender = line.type === 'say' ? story.characters.find((c) => c.id === line.speaker)?.gender : undefined;
-      speak(spoken(line, story.spaced), 'normal', undefined, undefined, { gender, onDone });
+      speak(spoken(line, story.spaced !== false), 'normal', undefined, undefined, { gender, onDone });
     },
     [story],
   );
@@ -206,7 +206,6 @@ export default function StoryScreen() {
             pathname: '/result',
             params: {
               kind: 'story',
-              lessonId: id,
               correct: String(data.correct),
               total: String(data.total),
               xp: String(data.xpEarned),
@@ -336,7 +335,7 @@ export default function StoryScreen() {
                 <SpeakerIcon label="Ouvir a fala" onPress={() => speakLine(i)} />
                 <Sentence
                   chunks={line.chunks}
-                  spaced={story.spaced}
+                  spaced={story.spaced !== false}
                   answer={answered}
                   tip={lineTip}
                   onTip={(c) => setTip((state) => (state && state.line === i && state.chunk === c ? null : { line: i, chunk: c }))}

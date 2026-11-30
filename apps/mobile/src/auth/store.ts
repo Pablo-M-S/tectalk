@@ -7,6 +7,7 @@ import type { Session, User } from '@/api/types';
 
 const TOKEN_KEY = 'tectalk.token';
 const ONBOARDED_KEY = 'tectalk.onboarded';
+const USER_KEY = 'tectalk.user';
 
 type Status = 'loading' | 'signedOut' | 'signedIn';
 
@@ -20,6 +21,18 @@ interface AuthState {
   signIn: (session: Session) => Promise<void>;
   setUser: (user: User) => void;
   signOut: () => Promise<void>;
+}
+
+const persistUser = (user: User) => SecureStore.setItemAsync(USER_KEY, JSON.stringify(user)).catch(() => {});
+
+async function cachedUser(): Promise<User | null> {
+  try {
+    const raw = await SecureStore.getItemAsync(USER_KEY);
+    const parsed = raw ? (JSON.parse(raw) as Partial<User>) : null;
+    return parsed && typeof parsed.id === 'string' ? (parsed as User) : null;
+  } catch {
+    return null;
+  }
 }
 
 const persistOnboarded = (value: boolean) =>
@@ -42,7 +55,8 @@ export const useAuth = create<AuthState>((set, get) => ({
     }
     const cached = await SecureStore.getItemAsync(ONBOARDED_KEY).catch(() => null);
     // Entra direto; a validação roda em segundo plano (o servidor pode estar acordando).
-    set({ status: 'signedIn', token, onboarded: cached === '1' ? true : null });
+    // O usuário salvo permite abrir sem rede, com o idioma e o fuso certos.
+    set({ status: 'signedIn', token, user: await cachedUser(), onboarded: cached === '1' ? true : null });
     request<User>('/v1/auth/me')
       .then((user) => get().setUser(user))
       .catch((error) => {
@@ -57,17 +71,20 @@ export const useAuth = create<AuthState>((set, get) => ({
     const onboarded = session.user.onboardedAt !== null;
     await SecureStore.setItemAsync(TOKEN_KEY, session.accessToken);
     await persistOnboarded(onboarded);
+    await persistUser(session.user);
     set({ status: 'signedIn', token: session.accessToken, user: session.user, onboarded });
   },
 
   setUser(user) {
     const onboarded = user.onboardedAt !== null;
     void persistOnboarded(onboarded);
+    void persistUser(user);
     set({ user, onboarded });
   },
 
   async signOut() {
     await SecureStore.deleteItemAsync(TOKEN_KEY).catch(() => {});
+    await SecureStore.deleteItemAsync(USER_KEY).catch(() => {});
     await persistOnboarded(false);
     await clearProgress();
     queryClient.clear();

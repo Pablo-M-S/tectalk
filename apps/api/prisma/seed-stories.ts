@@ -22,6 +22,7 @@ async function main(): Promise<void> {
       if (problems.length > 0) throw new Error(`${file}:\n- ${problems.join('\n- ')}`);
 
       let count = 0;
+      const keep: string[] = [];
       for (const entry of parsed.stories) {
         const [unitSlug, lessonSlug] = entry.lesson.split('/');
         const lesson = await prisma.lesson.findFirst({
@@ -35,17 +36,24 @@ async function main(): Promise<void> {
         const { slug, title, position } = entry;
         const { titlePt, spaced, characters, lines } = entry;
         const content = { titlePt, spaced, characters, lines } as unknown as Prisma.InputJsonValue;
-        await prisma.story.upsert({
+        const saved = await prisma.story.upsert({
           where: { lessonId_slug: { lessonId: lesson.id, slug } },
           create: { lessonId: lesson.id, slug, title, position, content, status: parsed.status },
           update: { title, position, content, status: parsed.status },
+          select: { id: true },
         });
+        keep.push(saved.id);
         count++;
       }
-      if (count > 0) {
+      // Histórias que saíram do arquivo (ou mudaram de lição) deixam de aparecer na trilha.
+      const retired = await prisma.story.updateMany({
+        where: { id: { notIn: keep }, status: 'PUBLISHED', lesson: { unit: { track: { slug: parsed.trackSlug } } } },
+        data: { status: 'DRAFT' },
+      });
+      if (count > 0 || retired.count > 0) {
         await prisma.track.updateMany({ where: { slug: parsed.trackSlug }, data: { contentVersion: { increment: 1 } } });
       }
-      console.log(`Histórias (${parsed.trackSlug}): ${count} gravada(s).`);
+      console.log(`Histórias (${parsed.trackSlug}): ${count} gravada(s), ${retired.count} retirada(s).`);
     }
   } finally {
     await prisma.$disconnect();

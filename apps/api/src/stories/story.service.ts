@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { claimOp, OpMark } from '../common/op-mark';
 import { PrismaService } from '../prisma/prisma.service';
 import { StatsService } from '../stats/stats.service';
 import { storyScore, storyXp } from './story.rules';
@@ -31,6 +32,7 @@ export class StoryService {
         id: story.id,
         title: story.title,
         titlePt: body.titlePt,
+        spaced: body.spaced,
         characters: body.characters,
         lines: body.lines,
         interactions: countInteractions(body.lines),
@@ -40,7 +42,7 @@ export class StoryService {
     };
   }
 
-  async complete(userId: string, storyId: string, submittedCorrect: number) {
+  async complete(userId: string, storyId: string, submittedCorrect: number, op?: OpMark) {
     const story = await this.prisma.story.findFirst({
       where: { id: storyId, status: 'PUBLISHED', lesson: { status: 'PUBLISHED' } },
       select: { id: true, content: true },
@@ -52,9 +54,10 @@ export class StoryService {
     const score = storyScore(correct, total);
     const previous = await this.prisma.storyCompletion.count({ where: { userId, storyId } });
     const xpEarned = storyXp(correct, total, previous);
-    const now = new Date();
+    const now = op?.at ?? new Date();
 
     return this.prisma.$transaction(async (tx) => {
+      await claimOp(tx, userId, 'story', op);
       await tx.storyCompletion.create({ data: { userId, storyId, score, xpEarned } });
       const stats = await this.stats.registerActivity(tx, userId, xpEarned, now);
       return { score, correct, total, xpEarned, stats };

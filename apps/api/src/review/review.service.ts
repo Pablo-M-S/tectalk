@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { Prisma } from '@prisma/client';
 import { Grade, Rating } from 'ts-fsrs';
 import { ExerciseService } from '../content/exercise.service';
+import { claimOp, OpMark } from '../common/op-mark';
 import { PrismaService } from '../prisma/prisma.service';
 import { StatsService } from '../stats/stats.service';
 import { FsrsService } from './fsrs.service';
@@ -41,7 +42,7 @@ export class ReviewService {
     return { dueCount, exercises: await this.exercises.buildReviewSession(track, cards) };
   }
 
-  async submit(userId: string, trackSlug: string, results: ExerciseResult[]) {
+  async submit(userId: string, trackSlug: string, results: ExerciseResult[], op?: OpMark) {
     const track = await this.requireTrack(trackSlug);
 
     const knownTerms = await this.prisma.term.findMany({
@@ -54,11 +55,12 @@ export class ReviewService {
       throw new BadRequestException('Nenhum resultado válido para esta trilha');
     }
 
-    const now = new Date();
+    const now = op?.at ?? new Date();
     const correct = valid.filter((r) => r.correct).length;
     const xpEarned = correct * XP_PER_CORRECT_REVIEW;
 
     return this.prisma.$transaction(async (tx) => {
+      await claimOp(tx, userId, 'review', op);
       await this.applyResults(tx, { userId, trackId: track.id, results: valid, now });
       const stats = await this.stats.registerActivity(tx, userId, xpEarned, now);
       return { correct, total: valid.length, xpEarned, stats };

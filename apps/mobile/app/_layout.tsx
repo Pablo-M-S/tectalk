@@ -14,6 +14,7 @@ import { initReminders, syncReminders, useReminderTime } from '@/lib/reminders';
 import { initSpeech } from '@/lib/speech';
 import { useVoiceGuard } from '@/lib/voice-guard';
 import { useContentSync } from '@/sync/content-sync';
+import { useOutboxSync } from '@/sync/outbox-sync';
 import { initSelection } from '@/state/selection';
 import { initTheme } from '@/theme/mode';
 import { useScheme, useTheme } from '@/theme/theme';
@@ -29,6 +30,7 @@ export default function RootLayout() {
   const reminderTime = useReminderTime((state) => state.time);
   useVoiceGuard();
   useContentSync(status === 'signedIn');
+  useOutboxSync(status === 'signedIn');
 
   useEffect(() => {
     warmUp();

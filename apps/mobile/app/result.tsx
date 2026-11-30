@@ -85,7 +85,7 @@ export default function ResultScreen() {
       <Button
         label="Continuar"
         onPress={() =>
-          (params.kind === 'lesson' || params.kind === 'story') && params.lessonId
+          params.kind === 'lesson' && params.lessonId
             ? router.dismissTo({ pathname: '/levels/[id]', params: { id: params.lessonId } })
             : router.replace('/trail')
         }

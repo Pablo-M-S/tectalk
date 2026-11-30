@@ -67,6 +67,8 @@ export interface LessonNode {
   /** Níveis a concluir para liberar a próxima lição. */
   requiredLevels: number;
   levels: LevelNode[];
+  /** História que aparece na trilha depois desta lição; abre quando a lição é concluída. */
+  event?: { title: string; completed: boolean; bestScore: number | null } | null;
 }
 
 export interface UnitNode {

@@ -66,6 +66,7 @@ export class ContentService {
               orderBy: { position: 'asc' },
               include: {
                 _count: { select: { terms: true } },
+                stories: { where: { status: 'PUBLISHED' }, orderBy: { position: 'asc' }, take: 1, select: { id: true, title: true } },
                 levels: {
                   orderBy: { position: 'asc' },
                   include: { _count: { select: { terms: true } } },
@@ -87,6 +88,14 @@ export class ContentService {
     for (const row of completions) {
       byLesson.set(row.lessonId, [...(byLesson.get(row.lessonId) ?? []), row]);
     }
+
+    const storyIds = track.units.flatMap((unit) => unit.lessons.flatMap((lesson) => lesson.stories.map((s) => s.id)));
+    const runs = await this.prisma.storyCompletion.groupBy({
+      by: ['storyId'],
+      where: { userId, storyId: { in: storyIds } },
+      _max: { score: true },
+    });
+    const bestRun = new Map(runs.map((run) => [run.storyId, run._max.score]));
 
     let previousPassed = true;
     return {
@@ -134,6 +143,13 @@ export class ContentService {
             levelsCompleted: levels.filter((l) => l.completed).length,
             requiredLevels: gate.required,
             levels,
+            event: lesson.stories[0]
+              ? {
+                  title: lesson.stories[0].title,
+                  completed: bestRun.has(lesson.stories[0].id),
+                  bestScore: bestRun.get(lesson.stories[0].id) ?? null,
+                }
+              : null,
           };
         }),
       })),

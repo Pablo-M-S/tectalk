@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { localDate } from '../common/dates';
+import { claimOp, OpMark } from '../common/op-mark';
 import { PrismaService } from '../prisma/prisma.service';
 import { ReviewService } from '../review/review.service';
 import { applyTouch, BATCH_SIZE, countersFor, judge, modeFor, TOUCHES_PER_DAY } from './notebook.rules';
@@ -76,49 +77,62 @@ export class NotebookService {
     };
   }
 
-  async touch(userId: string, trackSlug: string, input: { termId: string; answer: string }) {
+  /**
+   * Com `op` (vindo da fila offline) o lote pode ter sido aberto no aparelho: se o termo da trilha
+   * ainda não tem registro aqui, ele é criado.
+   */
+  async touch(userId: string, trackSlug: string, input: { termId: string; answer: string }, op?: OpMark) {
     const track = await this.requireTrack(trackSlug);
-    const today = await this.today(userId);
-    const entry = await this.requireEntry(userId, track.id, input.termId);
+    const today = await this.today(userId, op?.at);
     const term = (await this.termsOf(track)).find((t) => t.termId === input.termId);
     if (!term) throw new NotFoundException('Termo não encontrado');
 
-    const counters = countersFor(entry, today);
-    const judged = judge(input.answer, [term.text, term.reading, term.romanization]);
-    const outcome = applyTouch(counters, judged.correct);
+    return this.prisma.$transaction(async (tx) => {
+      await claimOp(tx, userId, 'notebook_touch', op);
+      const entry = await this.entryFor(tx, userId, track.id, input.termId, Boolean(op));
+      const counters = countersFor(entry, today);
+      const judged = judge(input.answer, [term.text, term.reading, term.romanization]);
+      const outcome = applyTouch(counters, judged.correct);
 
-    await this.prisma.notebookEntry.update({
-      where: { id: entry.id },
-      data: { touches: outcome.touches, touchDay: today, misses: outcome.misses },
+      await tx.notebookEntry.update({
+        where: { id: entry.id },
+        data: { touches: outcome.touches, touchDay: today, misses: outcome.misses },
+      });
+
+      return {
+        correct: judged.correct,
+        accentsOff: judged.accentsOff,
+        expected: term.text,
+        reading: term.reading,
+        touches: outcome.touches,
+        relearn: outcome.relearn,
+        dayDone: outcome.dayDone,
+      };
     });
-
-    return {
-      correct: judged.correct,
-      accentsOff: judged.accentsOff,
-      expected: term.text,
-      reading: term.reading,
-      touches: outcome.touches,
-      relearn: outcome.relearn,
-      dayDone: outcome.dayDone,
-    };
   }
 
   /** O usuário garante que memorizou: o termo sai do lote e entra na revisão espaçada. */
-  async master(userId: string, trackSlug: string, termId: string) {
+  async master(userId: string, trackSlug: string, termId: string, op?: OpMark) {
     const track = await this.requireTrack(trackSlug);
-    const entry = await this.requireEntry(userId, track.id, termId);
-    if (entry.status === 'MASTERED') return this.state(userId, trackSlug);
+    if (op && !(await this.termsOf(track)).some((t) => t.termId === termId)) {
+      throw new NotFoundException('Termo não encontrado');
+    }
+    const now = op?.at ?? new Date();
 
     await this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      await claimOp(tx, userId, 'notebook_master', op);
+      const entry = await this.entryFor(tx, userId, track.id, termId, Boolean(op));
+      if (entry.status === 'MASTERED') return;
+
       await tx.notebookEntry.update({
         where: { id: entry.id },
-        data: { status: 'MASTERED', masteredAt: new Date() },
+        data: { status: 'MASTERED', masteredAt: now },
       });
       await this.reviews.applyResults(tx, {
         userId,
         trackId: track.id,
         results: [{ termId, correct: true }],
-        now: new Date(),
+        now,
       });
       await tx.dictionaryMark.upsert({
         where: { userId_termId_trackId: { userId, termId, trackId: track.id } },
@@ -129,12 +143,13 @@ export class NotebookService {
     return this.state(userId, trackSlug);
   }
 
-  private async requireEntry(userId: string, trackId: string, termId: string) {
-    const entry = await this.prisma.notebookEntry.findUnique({
+  private async entryFor(tx: Prisma.TransactionClient, userId: string, trackId: string, termId: string, create: boolean) {
+    const entry = await tx.notebookEntry.findUnique({
       where: { userId_termId_trackId: { userId, termId, trackId } },
     });
-    if (!entry) throw new BadRequestException('Este termo não está no seu caderno');
-    return entry;
+    if (entry) return entry;
+    if (!create) throw new BadRequestException('Este termo não está no seu caderno');
+    return tx.notebookEntry.create({ data: { userId, termId, trackId } });
   }
 
   private async requireTrack(slug: string) {
@@ -143,9 +158,9 @@ export class NotebookService {
     return track;
   }
 
-  private async today(userId: string): Promise<string> {
+  private async today(userId: string, at: Date = new Date()): Promise<string> {
     const user = await this.prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { timezone: true } });
-    return localDate(new Date(), user.timezone);
+    return localDate(at, user.timezone);
   }
 
   /** Termos da trilha na ordem das lições. */

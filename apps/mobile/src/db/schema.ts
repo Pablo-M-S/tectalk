@@ -133,4 +133,34 @@ export const MIGRATIONS: string[] = [
     score REAL NOT NULL
   );
   `,
+  `
+  ALTER TABLE progress_cards ADD COLUMN reps INTEGER NOT NULL DEFAULT 0;
+  CREATE TABLE outbox (
+    seq INTEGER PRIMARY KEY AUTOINCREMENT,
+    id TEXT NOT NULL UNIQUE,
+    userId TEXT NOT NULL,
+    body TEXT NOT NULL,
+    createdAt INTEGER NOT NULL
+  );
+  `,
+  `
+  CREATE TABLE progress_marks (
+    trackId TEXT NOT NULL,
+    termId TEXT NOT NULL,
+    PRIMARY KEY (trackId, termId)
+  );
+  CREATE TABLE progress_notebook (
+    trackId TEXT NOT NULL,
+    termId TEXT NOT NULL,
+    status TEXT NOT NULL,
+    touches INTEGER NOT NULL,
+    touchDay TEXT NOT NULL,
+    misses INTEGER NOT NULL,
+    PRIMARY KEY (trackId, termId)
+  );
+  CREATE TABLE meta (
+    key TEXT PRIMARY KEY NOT NULL,
+    value TEXT NOT NULL
+  );
+  `,
 ];

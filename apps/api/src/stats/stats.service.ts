@@ -29,6 +29,12 @@ export class StatsService {
     const previous = user.stats;
     const lastActiveOn = previous?.lastActiveOn ?? null;
 
+    // Uma operação atrasada (feita offline antes da última atividade registrada) só soma XP.
+    if (lastActiveOn !== null && today < lastActiveOn) {
+      const stats = await tx.userStats.update({ where: { userId }, data: { xp: { increment: xp } } });
+      return { xp: stats.xp, currentStreak: stats.currentStreak, longestStreak: stats.longestStreak };
+    }
+
     let streak = previous?.currentStreak ?? 0;
     if (lastActiveOn !== today) {
       streak = lastActiveOn === shiftDate(today, -1) ? streak + 1 : 1;
