@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Redirect } from 'expo-router';
-import { useAllTracks } from '@/api/hooks';
+import { useAllTracks, useTrack } from '@/api/hooks';
 import { useAuth } from '@/auth/store';
 import { BrandSplash, brandSplashPlayed } from '@/components/BrandSplash';
 import { LoadingState } from '@/components/States';
@@ -14,7 +14,15 @@ export default function Index() {
   const saved = useSelection((state) => state.slug);
   const ready = useSelection((state) => state.ready);
   const tracks = useAllTracks();
-  const waiting = onboarded === null || !ready || (onboarded === true && tracks.isPending);
+  // Quem já escolheu uma área volta direto para as lições dela.
+  const all = tracks.data ?? [];
+  const current =
+    all.find((t) => t.slug === saved && t.targetLanguage === user?.targetLanguage) ??
+    all.find((t) => t.profession === user?.profession && t.targetLanguage === user?.targetLanguage);
+  // As lições são lidas aqui, ainda atrás da tela de carregamento, para a Trilha abrir já pronta.
+  const detail = useTrack(current?.slug);
+  const waiting =
+    onboarded === null || !ready || (onboarded === true && (tracks.isPending || (Boolean(current) && detail.isPending)));
   const holding = useLoadingHold(waiting);
   const [splash, setSplash] = useState(!brandSplashPlayed());
   const endSplash = useCallback(() => setSplash(false), []);
@@ -27,11 +35,6 @@ export default function Index() {
   if (holding || waiting) return <LoadingState label="Conectando ao servidor…" />;
   if (!onboarded) return <Redirect href="/onboarding" />;
 
-  // Quem já escolheu uma área volta direto para as lições dela.
-  const all = tracks.data ?? [];
-  const current =
-    all.find((t) => t.slug === saved && t.targetLanguage === user?.targetLanguage) ??
-    all.find((t) => t.profession === user?.profession && t.targetLanguage === user?.targetLanguage);
   if (!current) return <Redirect href="/areas" />;
   return <OpenTrail slug={current.slug} />;
 }
