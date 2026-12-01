@@ -22,9 +22,11 @@ import {
 
 const PLAYER = require('../../assets/game/player.png');
 /** Tamanho de um quadro da personagem, em pixels do sprite, e quantos pixels do cenário cada um vale. */
-const FRAME_W = 44;
-const FRAME_H = 80;
-const SPRITE_PX = 2;
+const FRAME_W = 18;
+const FRAME_H = 26;
+const SPRITE_PX = 6.2;
+/** Linhas vazias abaixo dos pés (sombra e contorno) no quadro do sprite. */
+const FOOT_PAD = 3;
 const WALK_SPEED = 190; // pixels do cenário por segundo
 const RUN_SPEED = 310;
 const STEP_MS = 140;
@@ -113,7 +115,7 @@ export default function Game() {
     const frameW = FRAME_W * SPRITE_PX * s;
     const frameH = FRAME_H * SPRITE_PX * s;
     px.setValue(game.x * s - frameW / 2);
-    py.setValue(game.y * s - frameH + SPRITE_PX * s);
+    py.setValue(game.y * s - frameH + FOOT_PAD * SPRITE_PX * s);
     const cx = sceneW <= w ? -(w - sceneW) / 2 : Math.min(Math.max(game.x * s - w / 2, 0), sceneW - w);
     const cy = sceneH <= h ? -(h - sceneH) / 2 : Math.min(Math.max(game.y * s - h / 2, 0), sceneH - h);
     camX.setValue(-cx);
