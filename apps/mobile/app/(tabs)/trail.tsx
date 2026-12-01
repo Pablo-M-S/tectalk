@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Pressable, RefreshControl, ScrollView, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { Redirect, useRouter } from 'expo-router';
+import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import { useActiveTrack, useParticles, useStats, useTrack, useTracks } from '@/api/hooks';
 import { useAuth } from '@/auth/store';
 import { syncContent } from '@/sync/content-sync';
@@ -14,10 +14,14 @@ import { TopBar } from '@/components/TopBar';
 import { Flag } from '@/components/Flag';
 import { IntroTour } from '@/components/IntroTour';
 import { Mascot } from '@/components/Mascot';
-import { HandPointer } from '@/components/HandPointer';
+import { Spotlight } from '@/components/Spotlight';
+import { TourCard } from '@/components/TourCard';
 import { LevelBar } from '@/components/LevelBar';
 import { ErrorState, LoadingState } from '@/components/States';
-import { alphabetsTour, lessonsTour } from '@/lib/tour-content';
+import { alphabetsTour, gameTour, lessonsTour } from '@/lib/tour-content';
+import { irisGo } from '@/lib/iris';
+import { useTargets } from '@/lib/spotlight';
+import { useSpotlightTarget } from '@/lib/useSpotlightTarget';
 import { useTour } from '@/lib/tour';
 import { useLoadingHold } from '@/lib/useLoadingHold';
 import { formatPercent } from '@/lib/text';
@@ -104,35 +108,23 @@ function AlphabetCard({
   );
 }
 
-/** Anel que pulsa em volta do elemento que o tutorial pede para tocar. */
-function GlowRing() {
+/** Recado curto ao lado do elemento destacado. */
+function Callout({ title, body }: { title: string; body: string }) {
   const theme = useTheme();
-  const glow = useRef(new Animated.Value(0.25)).current;
-  useEffect(() => {
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(glow, { toValue: 1, duration: 700, useNativeDriver: true }),
-        Animated.timing(glow, { toValue: 0.25, duration: 700, useNativeDriver: true }),
-      ]),
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [glow]);
   return (
-    <Animated.View
-      pointerEvents="none"
+    <View
       style={{
-        position: 'absolute',
-        top: -5,
-        left: -5,
-        right: -5,
-        bottom: -5,
-        borderRadius: radius.lg + 5,
-        borderWidth: 3,
-        borderColor: theme.primary,
-        opacity: glow,
+        gap: 6,
+        padding: 16,
+        borderRadius: radius.lg,
+        backgroundColor: theme.surface,
+        borderWidth: 1,
+        borderColor: theme.border,
       }}
-    />
+    >
+      <Text variant="title">{title}</Text>
+      <Text tone="muted">{body}</Text>
+    </View>
   );
 }
 
@@ -197,9 +189,47 @@ export default function TrailScreen() {
   const tour = useTour('lessons');
   const hint = useTour('dictionaryHint');
   const kanaTour = useTour('alphabets');
+  const noteHint = useTour('notebookHint');
+  const notebook = useTour('notebook');
+  const game = useTour('gameTour');
   const particles = useParticles(active.summary?.targetLanguage === 'JA');
   const [kanaInfo, setKanaInfo] = useState(false);
   const holding = useLoadingHold(active.isLoading || Boolean(fallback) || (Boolean(active.slug) && track.isPending));
+  // Os destaques são pop-ups por cima de tudo: só valem enquanto esta tela é a que a pessoa está vendo.
+  const [focused, setFocused] = useState(true);
+  useFocusEffect(
+    useCallback(() => {
+      setFocused(true);
+      return () => setFocused(false);
+    }, []),
+  );
+  const scrollRef = useRef<ScrollView>(null);
+  const scrollY = useRef(0);
+  const dictCard = useRef<View>(null);
+  const noteCard = useRef<View>(null);
+  const gameRect = useTargets((state) => state.rects.gameTab ?? null);
+  // Sequência obrigatória: Meu dicionário → Caderno de memorização → aba do Jogo.
+  // Só vale com a lista já na tela: antes disso os alvos não existem para medir.
+  const shown = !holding && !(active.error ?? track.error) && Boolean(track.data);
+  const intro = shown && focused && tour.ready && !tour.visible;
+  const dictPointing = intro && hint.visible;
+  const basics = intro && hint.ready && !hint.visible;
+  const notePointing = basics && noteHint.visible && notebook.ready && notebook.visible;
+  const gamePointing = basics && notebook.ready && !notebook.visible && game.visible;
+  const dictRect = useSpotlightTarget(dictPointing, dictCard, scrollRef, scrollY);
+  const noteRect = useSpotlightTarget(notePointing, noteCard, scrollRef, scrollY);
+
+  // Se o alvo não puder ser medido, o tutorial não pode prender a pessoa: dispensa o passo.
+  const stuck = (dictPointing && !dictRect) || (notePointing && !noteRect) || (gamePointing && !gameRect);
+  useEffect(() => {
+    if (!stuck) return;
+    const timer = setTimeout(() => {
+      if (dictPointing) hint.dismiss();
+      else if (notePointing) noteHint.dismiss();
+      else game.dismiss();
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [stuck, dictPointing, notePointing, hint, noteHint, game]);
 
   const refresh = async () => {
     setRefreshing(true);
@@ -221,7 +251,6 @@ export default function TrailScreen() {
   }
 
   const summary = active.summary;
-  const pointing = tour.ready && !tour.visible && hint.visible;
 
   // Quem estuda japonês vê os alfabetos no topo das lições, antes das unidades da profissão.
   const isAlphabet = summary?.profession === 'hiragana' || summary?.profession === 'katakana';
@@ -236,11 +265,16 @@ export default function TrailScreen() {
   const particleTotal = particles.data?.total ?? 0;
   const firstOpen = kana.find((k) => k.summary.completedCount < k.summary.lessonCount)?.slug;
   const kanaIntro =
-    kana.length > 0 && kanaTour.ready && kanaTour.visible && tour.ready && !tour.visible && hint.ready && !hint.visible;
+    focused && kana.length > 0 && kanaTour.ready && kanaTour.visible && basics && notebook.ready && !notebook.visible && game.ready && !game.visible;
 
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: theme.bg }}>
       <ScrollView
+        ref={scrollRef}
+        onScroll={(e) => {
+          scrollY.current = e.nativeEvent.contentOffset.y;
+        }}
+        scrollEventThrottle={32}
         contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 24 }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={theme.primary} />}
       >
@@ -280,15 +314,14 @@ export default function TrailScreen() {
 
         <LevelBar memorized={stats.data?.memorizedWords ?? 0} onPress={() => router.push('/dictionary')} />
 
-        <View style={{ paddingBottom: pointing ? 40 : 0 }}>
+        <View ref={dictCard} collapsable={false}>
           <View>
-            {pointing ? <GlowRing /> : null}
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Meu dicionário"
               onPress={() => {
-                hint.dismiss();
                 router.push('/dictionary');
+                setTimeout(hint.dismiss, 400);
               }}
               style={({ pressed }) => ({
                 flexDirection: 'row',
@@ -311,10 +344,10 @@ export default function TrailScreen() {
               </View>
               <Ionicons name="chevron-forward" size={20} color={theme.onPrimary} />
             </Pressable>
-            {pointing ? <HandPointer label="Toque aqui" /> : null}
           </View>
         </View>
 
+        <View ref={noteCard} collapsable={false}>
         <Pressable
           accessibilityRole="button"
           onPress={() => router.push('/notebook')}
@@ -337,6 +370,7 @@ export default function TrailScreen() {
           </View>
           <Ionicons name="chevron-forward" size={18} color={theme.muted} />
         </Pressable>
+        </View>
 
         {japanese && (kana.length > 0 || particleTotal > 0) ? (
           <View style={{ gap: 10 }}>
@@ -399,6 +433,50 @@ export default function TrailScreen() {
         ))}
       </ScrollView>
       <IntroTour visible={tour.visible} slides={lessonsTour} onClose={tour.dismiss} />
+      <Spotlight
+        visible={dictPointing && !!dictRect}
+        rect={dictRect}
+        radius={radius.lg}
+        placement="below"
+        onPressTarget={() => {
+          router.push('/dictionary');
+          setTimeout(hint.dismiss, 400);
+        }}
+      >
+        <Callout title="Abra o Meu dicionário" body="Toque no botão destacado para continuar. Lá você marca as palavras que já sabe." />
+      </Spotlight>
+      <Spotlight
+        visible={notePointing && !!noteRect}
+        rect={noteRect}
+        radius={radius.lg}
+        placement="below"
+        onPressTarget={() => {
+          router.push('/notebook');
+          setTimeout(noteHint.dismiss, 400);
+        }}
+      >
+        <Callout title="Agora, o Caderno de memorização" body="Toque no botão destacado para ver como ele funciona." />
+      </Spotlight>
+      <Spotlight
+        visible={gamePointing && !!gameRect}
+        rect={gameRect}
+        radius={12}
+        placement="above"
+        onPressTarget={() => {
+          game.dismiss();
+          irisGo(() => router.navigate('/game'));
+        }}
+      >
+        <TourCard
+          slides={gameTour}
+          skippable={false}
+          finishLabel="Conhecer o jogo"
+          onClose={() => {
+            game.dismiss();
+            irisGo(() => router.navigate('/game'));
+          }}
+        />
+      </Spotlight>
       <IntroTour
         visible={kanaIntro || kanaInfo}
         slides={alphabetsTour}

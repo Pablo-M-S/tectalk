@@ -39,7 +39,7 @@ export const lessonsTour: TourSlide[] = [
   {
     icons: ['book', 'checkmark-circle', 'ribbon'],
     title: 'Marque ✓ e suba de Level',
-    body: `No Meu dicionário, marque ✓ as palavras que você já sabe de cabeça. Cada ✓ enche a barra de Level aqui no topo: são ${FIRST_LEVEL_WORDS} palavras para sair do Level 1. Toque em Entendi e depois no botão que vai ficar destacado.`,
+    body: `No Meu dicionário, marque ✓ as palavras que você já sabe de cabeça. Cada ✓ enche a barra de Level aqui no topo: são ${FIRST_LEVEL_WORDS} palavras para sair do Level 1. Toque em Entendi e depois no botão que vai ficar destacado: ele leva ao Meu dicionário.`,
   },
 ];
 
@@ -127,5 +127,28 @@ export const particlesTour: TourSlide[] = [
     icons: ['create-outline'],
     title: 'Como responder',
     body: 'Cada frase vem com uma partícula faltando (＿) e a tradução. Digite a partícula em hiragana ou em romaji, como wa para は. Errou? O app mostra a resposta e a explicação, e você segue em frente.',
+  },
+];
+
+export const gameTour: TourSlide[] = [
+  {
+    icons: ['game-controller-outline'],
+    title: 'Cansado dos mesmos tipos de lições?',
+    body: 'Que tal aprender jogando? O TecTalk tem um jogo em pixel art, para treinar o vocabulário de um jeito diferente.',
+  },
+  {
+    icons: ['map-outline', 'game-controller-outline'],
+    title: 'Um mapa de fases',
+    body: 'No jogo você escolhe uma fase no mapa, entra no cenário e explora. Cada fase tem um desafio com as palavras que você estuda.',
+  },
+  {
+    icons: ['school-outline', 'lock-open-outline'],
+    title: 'Aprender e jogar andam juntos',
+    body: 'As fases do jogo acompanham o seu avanço nas lições e nos exercícios. Estudando, você abre os próximos passos; sem estudar, o caminho não avança.',
+  },
+  {
+    icons: ['hand-left-outline'],
+    title: 'Pronto para jogar?',
+    body: 'O jogo fica sempre aqui, na aba Jogo. Toque no ícone destacado ou no botão abaixo para dar uma olhada.',
   },
 ];

@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
 import { useAuth } from '@/auth/store';
 import { irisGo } from '@/lib/iris';
+import { measureInWindow, useTargets } from '@/lib/spotlight';
 import { useDrawer } from '@/state/drawer';
 import { useTheme } from '@/theme/theme';
 import { Text } from './Text';
@@ -65,6 +66,19 @@ export function AppTabBar() {
   const insets = useSafeAreaInsets();
   const setDrawerOpen = useDrawer((state) => state.setOpen);
   const last = useRef<TabPath>('/trail');
+  const gameTab = useRef<View>(null);
+  // O tutorial do jogo destaca esta aba a partir de outra tela, então a posição fica registrada.
+  const reportGameTab = () => {
+    void measureInWindow(gameTab.current).then((rect) => {
+      if (rect) useTargets.getState().set('gameTab', rect);
+    });
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(reportGameTab, 300);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, insets.bottom]);
 
   const current = TABS.find((tab) => pathname === tab.path);
   if (current) last.current = current.path;
@@ -87,6 +101,9 @@ export function AppTabBar() {
         return (
           <Pressable
             key={tab.path}
+            ref={tab.path === '/game' ? gameTab : undefined}
+            collapsable={false}
+            onLayout={tab.path === '/game' ? reportGameTab : undefined}
             accessibilityRole="tab"
             accessibilityState={{ selected }}
             accessibilityLabel={tab.label}

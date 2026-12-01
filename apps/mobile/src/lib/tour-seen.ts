@@ -1,6 +1,6 @@
-export type TourId = 'lessons' | 'notebook' | 'dictionary' | 'dictionaryHint' | 'alphabets' | 'particles';
+export type TourId = 'lessons' | 'notebook' | 'dictionary' | 'dictionaryHint' | 'alphabets' | 'particles' | 'notebookHint' | 'gameTour';
 
-const IDS: readonly string[] = ['lessons', 'notebook', 'dictionary', 'dictionaryHint', 'alphabets', 'particles'];
+const IDS: readonly string[] = ['lessons', 'notebook', 'dictionary', 'dictionaryHint', 'alphabets', 'particles', 'notebookHint', 'gameTour'];
 
 /** Chave de armazenamento por usuário; o SecureStore só aceita letras, números, ponto, hífen e sublinhado. */
 export const tourKey = (userId: string): string => `tectalk.tour.${userId.replace(/[^A-Za-z0-9._-]/g, '_')}`;

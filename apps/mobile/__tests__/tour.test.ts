@@ -1,5 +1,5 @@
 import { parseSeen, tourKey, withSeen } from '../src/lib/tour-seen';
-import { alphabetsTour, dictionaryTour, lessonsTour, notebookTour, particlesTour } from '../src/lib/tour-content';
+import { alphabetsTour, dictionaryTour, gameTour, lessonsTour, notebookTour, particlesTour } from '../src/lib/tour-content';
 
 describe('tutorial de primeira vez', () => {
   it('usa uma chave válida para o SecureStore', () => {
@@ -20,7 +20,7 @@ describe('tutorial de primeira vez', () => {
   });
 
   it('cada página tem título único e texto', () => {
-    for (const slides of [lessonsTour, notebookTour(3), dictionaryTour, alphabetsTour, particlesTour]) {
+    for (const slides of [lessonsTour, notebookTour(3), dictionaryTour, alphabetsTour, particlesTour, gameTour]) {
       expect(new Set(slides.map((s) => s.title)).size).toBe(slides.length);
       expect(slides.every((s) => s.body.length > 30 && s.icons.length > 0)).toBe(true);
     }
