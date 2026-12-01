@@ -110,7 +110,6 @@ export default function RootLayout() {
       {signedIn ? <AppDrawer /> : null}
       <IrisTransition />
       <UpdateBanner />
-      </View>
     </QueryClientProvider>
   );
 }
