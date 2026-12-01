@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, Switch, View } from 'react-native';
+import { Pressable, ScrollView, Switch, View } from 'react-native';
+import { Alert } from '@/lib/alert';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
-import * as Updates from 'expo-updates';
+import * as Updates from '@/updates/updates';
 import { useStats, useUpdateProfile } from '@/api/hooks';
 import { useAuth } from '@/auth/store';
 import { Button } from '@/components/Button';

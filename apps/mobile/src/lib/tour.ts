@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from '@/lib/secure-store';
 import { useAuth } from '@/auth/store';
 import { parseSeen, tourKey, withSeen, type TourId } from './tour-seen';
 

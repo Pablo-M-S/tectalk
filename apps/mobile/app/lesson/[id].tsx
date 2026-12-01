@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Alert } from 'react-native';
+import { Alert } from '@/lib/alert';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCompleteLesson, useLessonSession } from '@/api/hooks';
 import type { ExerciseResult } from '@/api/types';

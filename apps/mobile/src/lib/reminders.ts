@@ -1,5 +1,5 @@
-import * as Notifications from 'expo-notifications';
-import * as SecureStore from 'expo-secure-store';
+import * as Notifications from '@/lib/notifications';
+import * as SecureStore from '@/lib/secure-store';
 import { Platform } from 'react-native';
 import { create } from 'zustand';
 import { DEFAULT_REMINDER, formatTime, messageForWeekday, parseTime, type ReminderTime } from './reminder-times';

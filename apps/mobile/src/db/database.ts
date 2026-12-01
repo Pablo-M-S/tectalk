@@ -5,7 +5,7 @@ let opening: Promise<SQLite.SQLiteDatabase> | null = null;
 
 async function open(): Promise<SQLite.SQLiteDatabase> {
   const db = await SQLite.openDatabaseAsync('tectalk.db');
-  await db.execAsync('PRAGMA journal_mode = WAL;');
+  await db.execAsync('PRAGMA journal_mode = WAL;').catch(() => {});
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
   for (let version = row?.user_version ?? 0; version < MIGRATIONS.length; version++) {
     await db.withTransactionAsync(async () => {

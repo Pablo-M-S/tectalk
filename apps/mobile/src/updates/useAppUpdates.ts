@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
-import * as Updates from 'expo-updates';
+import * as Updates from '@/updates/updates';
 
 /**
  * Busca atualizações OTA (EAS Update) ao abrir e ao voltar para o app.

@@ -1,4 +1,4 @@
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from '@/lib/secure-store';
 import { create } from 'zustand';
 import { ApiError, configureClient, request } from '@/api/client';
 import { queryClient } from '@/api/queryClient';

@@ -1,6 +1,6 @@
 import { Linking, Platform } from 'react-native';
 import * as Speech from 'expo-speech';
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from '@/lib/secure-store';
 import { create } from 'zustand';
 import { useAuth } from '@/auth/store';
 import type { Language, VoiceGender } from '@/api/types';

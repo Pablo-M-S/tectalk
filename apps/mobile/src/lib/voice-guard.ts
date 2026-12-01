@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { Alert } from 'react-native';
-import * as SecureStore from 'expo-secure-store';
+import { Alert } from '@/lib/alert';
+import * as SecureStore from '@/lib/secure-store';
 import { useAuth } from '@/auth/store';
 import { languageLabel } from './profile';
 import { openVoiceSettings, useSpeech } from './speech';

@@ -7,3 +7,6 @@ export const API_URL = (
   fromExtra ??
   'https://tectalk-api.onrender.com'
 ).replace(/\/+$/, '');
+
+/** Nome do cabeçalho que leva o token. Só muda em testes atrás de proxies que barram o Authorization. */
+export const AUTH_HEADER = process.env.EXPO_PUBLIC_AUTH_HEADER ?? 'Authorization';

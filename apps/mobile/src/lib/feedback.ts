@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStore from '@/lib/secure-store';
 import { create } from 'zustand';
 import { initSound, playSound, type SoundName } from './sounds';
 

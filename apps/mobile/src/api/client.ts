@@ -1,4 +1,5 @@
-import { API_URL } from '@/config';
+import { Platform } from 'react-native';
+import { API_URL, AUTH_HEADER } from '@/config';
 
 export class ApiError extends Error {
   constructor(
@@ -61,7 +62,7 @@ export async function request<T>(
       headers: {
         Accept: 'application/json',
         ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(token ? { [AUTH_HEADER]: `Bearer ${token}` } : {}),
       },
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
@@ -79,7 +80,9 @@ export async function request<T>(
     if (error instanceof Error && error.name === 'AbortError') {
       throw new ApiError('O servidor demorou para responder. Tente novamente.', 0);
     }
-    throw new ApiError('Sem conexão com o servidor.', 0);
+    // Na web mostra o motivo real (ajuda a diagnosticar bloqueios do navegador).
+    const detail = Platform.OS === 'web' && error instanceof Error ? ` (${error.name}: ${error.message})` : '';
+    throw new ApiError(`Sem conexão com o servidor.${detail}`, 0);
   } finally {
     clearTimeout(timer);
   }

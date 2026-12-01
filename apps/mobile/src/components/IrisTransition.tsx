@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { ActivityIndicator, Animated, Easing, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Animated, Easing, StyleSheet, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import { cue } from '@/lib/feedback';
 import { useIris } from '@/lib/iris';
 import { useScheme, useTheme } from '@/theme/theme';
@@ -29,9 +29,19 @@ export function IrisTransition() {
   const theme = useTheme();
   const scheme = useScheme();
   const hasMascot = useMascots();
-  const { width, height } = useWindowDimensions();
+  const window = useWindowDimensions();
+  // O tamanho real da área da vinheta (na web ela pode ser diferente da janela); começa pela janela.
+  const [area, setArea] = useState<{ width: number; height: number } | null>(null);
+  const width = area?.width ?? window.width;
+  const height = area?.height ?? window.height;
   const scale = useRef(new Animated.Value(1)).current;
   const widest = (Math.hypot(width, height) / 2 + 16) / HOLE;
+  const widestRef = useRef(widest);
+  widestRef.current = widest;
+  const onLayout = (event: LayoutChangeEvent) => {
+    const { width: w, height: h } = event.nativeEvent.layout;
+    setArea((current) => (current && current.width === w && current.height === h ? current : { width: w, height: h }));
+  };
 
   useEffect(() => {
     if (phase === 'idle') return;
@@ -39,7 +49,7 @@ export function IrisTransition() {
     let animation: Animated.CompositeAnimation;
 
     if (phase === 'close') {
-      scale.setValue(widest);
+      scale.setValue(widestRef.current);
       cue(useIris.getState().sound ?? 'irisClose');
       animation = Animated.timing(scale, {
         toValue: 1,
@@ -59,7 +69,7 @@ export function IrisTransition() {
       scale.setValue(1);
       if (!useIris.getState().sound) cue('irisOpen');
       animation = Animated.timing(scale, {
-        toValue: widest,
+        toValue: widestRef.current,
         duration: OPEN_MS,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
@@ -73,7 +83,7 @@ export function IrisTransition() {
       animation.stop();
       if (timer) clearTimeout(timer);
     };
-  }, [phase, scale, widest, toOpen, finish]);
+  }, [phase, scale, toOpen, finish]);
 
   if (phase === 'idle') return null;
 
@@ -81,7 +91,7 @@ export function IrisTransition() {
   const mascotOpacity = scale.interpolate({ inputRange: [1, 8, widest], outputRange: [0, 1, 1], extrapolate: 'clamp' });
 
   return (
-    <View style={StyleSheet.absoluteFill} pointerEvents={phase === 'close' ? 'auto' : 'none'}>
+    <View onLayout={onLayout} style={[StyleSheet.absoluteFill, { overflow: 'hidden' }]} pointerEvents={phase === 'close' ? 'auto' : 'none'}>
       {phase === 'close' && backdrop ? (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.bg, alignItems: 'center', justifyContent: 'center' }]}>
           <Animated.View style={{ opacity: mascotOpacity }}>
