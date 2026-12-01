@@ -4,6 +4,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { Text } from '../Text';
 import type { Dir } from '@/game/maps';
 
+/** O que usamos da view para saber onde ela está na tela. */
+interface Measurable {
+  measure: (done: (x: number, y: number, w: number, h: number, pageX: number, pageY: number) => void) => void;
+}
+
 /**
  * Direcional em cruz. O dedo pode deslizar de um lado para o outro sem soltar,
  * e a direção vale enquanto ele estiver sobre aquele braço.
@@ -25,27 +30,46 @@ export function DPad({ onDir, size = 148 }: { onDir: (dir: Dir | null) => void; 
     onDir(dir);
   };
 
-  const origin = useRef({ x: 0, y: 0 });
+  // Posição do direcional na tela: o toque vem em coordenadas da tela, não do elemento tocado.
+  const box = useRef<Measurable | null>(null);
+  const left = useRef(0);
+  const top = useRef(0);
+  const last = useRef({ x: 0, y: 0 });
+  const touching = useRef(false);
+
   const pan = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (event) => {
-        origin.current = { x: event.nativeEvent.locationX, y: event.nativeEvent.locationY };
-        update(origin.current.x, origin.current.y);
+        touching.current = true;
+        last.current = { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
+        box.current?.measure((_x: number, _y: number, _w: number, _h: number, pageX: number, pageY: number) => {
+          left.current = pageX;
+          top.current = pageY;
+          if (touching.current) update(last.current.x - pageX, last.current.y - pageY);
+        });
       },
-      onPanResponderMove: (_event, gesture) => update(origin.current.x + gesture.dx, origin.current.y + gesture.dy),
-      onPanResponderRelease: () => update(size / 2, size / 2),
-      onPanResponderTerminate: () => update(size / 2, size / 2),
+      onPanResponderMove: (_event, gesture) => {
+        last.current = { x: gesture.moveX, y: gesture.moveY };
+        update(gesture.moveX - left.current, gesture.moveY - top.current);
+      },
+      onPanResponderRelease: () => stop(),
+      onPanResponderTerminate: () => stop(),
     }),
   ).current;
+
+  const stop = () => {
+    touching.current = false;
+    update(size / 2, size / 2);
+  };
 
   const lit = (dir: Dir) => (active === dir ? '#D97757' : '#F4EBD6');
   const bar = { position: 'absolute' as const, backgroundColor: '#2B2733', borderWidth: 3, borderColor: '#0F0D14' };
 
   return (
-    <View {...pan.panHandlers} accessibilityLabel="Direcional" style={{ width: size, height: size }}>
+    <View ref={box as never} collapsable={false} {...pan.panHandlers} accessibilityLabel="Direcional" style={{ width: size, height: size }}>
       <View pointerEvents="none" style={[bar, { left: 0, top: arm, width: size, height: arm, borderRadius: 10 }]} />
       <View pointerEvents="none" style={[bar, { left: arm, top: 0, width: arm, height: size, borderRadius: 10 }]} />
       <View
@@ -53,10 +77,10 @@ export function DPad({ onDir, size = 148 }: { onDir: (dir: Dir | null) => void; 
         style={{ position: 'absolute', left: arm + 3, top: arm + 3, width: arm - 6, height: arm - 6, backgroundColor: '#2B2733' }}
       />
       <View pointerEvents="none" style={{ position: 'absolute', left: arm + 11, top: arm + 11, width: arm - 22, height: arm - 22, borderRadius: arm, backgroundColor: '#1D1A24' }} />
-      <Ionicons name="caret-up" size={26} color={lit('up')} style={{ position: 'absolute', left: size / 2 - 9, top: 6 }} pointerEvents="none" />
-      <Ionicons name="caret-down" size={26} color={lit('down')} style={{ position: 'absolute', left: size / 2 - 9, bottom: 6 }} pointerEvents="none" />
-      <Ionicons name="caret-back" size={26} color={lit('left')} style={{ position: 'absolute', left: 8, top: size / 2 - 13 }} pointerEvents="none" />
-      <Ionicons name="caret-forward" size={26} color={lit('right')} style={{ position: 'absolute', right: 8, top: size / 2 - 13 }} pointerEvents="none" />
+      <View pointerEvents="none" style={{ position: 'absolute', left: size / 2 - 9, top: 6 }}><Ionicons name="caret-up" size={26} color={lit('up')} /></View>
+      <View pointerEvents="none" style={{ position: 'absolute', left: size / 2 - 9, bottom: 6 }}><Ionicons name="caret-down" size={26} color={lit('down')} /></View>
+      <View pointerEvents="none" style={{ position: 'absolute', left: 8, top: size / 2 - 13 }}><Ionicons name="caret-back" size={26} color={lit('left')} /></View>
+      <View pointerEvents="none" style={{ position: 'absolute', right: 8, top: size / 2 - 13 }}><Ionicons name="caret-forward" size={26} color={lit('right')} /></View>
     </View>
   );
 }
