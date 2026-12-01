@@ -27,6 +27,6 @@ services:
       - key: JWT_EXPIRES_IN_DAYS
         value: "30"
       - key: CORS_ORIGINS
-        value: "none"
+        value: "https://tectalk.munizp900.workers.dev"
       - key: AUDIO_ENABLED
         value: "false"
