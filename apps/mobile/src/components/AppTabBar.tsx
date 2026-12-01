@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
 import { useAuth } from '@/auth/store';
 import { irisGo } from '@/lib/iris';
+import { useGuided } from '@/lib/tour';
 import { measureInWindow, useTargets } from '@/lib/spotlight';
 import { useDrawer } from '@/state/drawer';
 import { useTheme } from '@/theme/theme';
@@ -67,6 +68,8 @@ export function AppTabBar() {
   const setDrawerOpen = useDrawer((state) => state.setOpen);
   const last = useRef<TabPath>('/trail');
   const gameTab = useRef<View>(null);
+  // Nos tutoriais obrigatórios, a barra só responde pelo destaque do próprio tutorial (que a cobre).
+  const locked = useGuided() && ['/trail', '/dictionary', '/notebook'].includes(pathname);
   // O tutorial do jogo destaca esta aba a partir de outra tela, então a posição fica registrada.
   const reportGameTab = () => {
     void measureInWindow(gameTab.current).then((rect) => {
@@ -86,6 +89,7 @@ export function AppTabBar() {
 
   return (
     <View
+      pointerEvents={locked ? 'none' : 'auto'}
       style={{
         flexDirection: 'row',
         height: TAB_BAR_HEIGHT + insets.bottom,

@@ -23,8 +23,11 @@ export function TourCard({ slides, onClose, finishLabel = 'Entendi', skippable =
   const [index, setIndex] = useState(0);
   const last = index === slides.length - 1;
 
-  const onEnd = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    if (width > 0) setIndex(Math.round(event.nativeEvent.contentOffset.x / width));
+  // A bolinha acompanha o deslize em tempo real, não só quando o movimento termina.
+  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (width <= 0) return;
+    const page = Math.min(slides.length - 1, Math.max(0, Math.round(event.nativeEvent.contentOffset.x / width)));
+    setIndex((current) => (current === page ? current : page));
   };
 
   const next = () => {
@@ -64,7 +67,8 @@ export function TourCard({ slides, onClose, finishLabel = 'Entendi', skippable =
           horizontal
           pagingEnabled
           showsHorizontalScrollIndicator={false}
-          onMomentumScrollEnd={onEnd}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
         >
           {slides.map((slide) => (
             <View key={slide.title} style={{ width: width || 1, paddingHorizontal: 24, alignItems: 'center', gap: 14 }}>

@@ -43,6 +43,11 @@ export const lessonsTour: TourSlide[] = [
   },
 ];
 
+/** Mesmas páginas das lições para o botão de ajuda, sem o pedido de tocar no botão destacado. */
+export const lessonsHelpTour: TourSlide[] = lessonsTour.map((slide, i) =>
+  i === lessonsTour.length - 1 ? { ...slide, body: slide.body.replace(/ Toque em Entendi.*$/, '') } : slide,
+);
+
 export const notebookTour = (touchesPerDay: number): TourSlide[] => [
   {
     icons: ['create-outline'],

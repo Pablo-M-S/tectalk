@@ -43,3 +43,16 @@ export function useTour(id: TourId): { visible: boolean; ready: boolean; dismiss
 
   return { visible: seen !== null && !seen.includes(id), ready: seen !== null, dismiss };
 }
+
+/**
+ * Verdadeiro enquanto a pessoa está nos tutoriais obrigatórios da primeira vez (das lições até o jogo).
+ * Nesse período a navegação livre fica bloqueada. Quem já tinha visto o tutorial das lições antes desta
+ * regra existir nunca entra nela. Enquanto o que foi salvo ainda é lido, conta como verdadeiro, para a
+ * ajuda e a barra não piscarem.
+ */
+export function useGuided(): boolean {
+  const userId = useAuth((state) => state.user?.id);
+  const seen = useSeen((state) => (state.userId === userId ? state.seen : null));
+  if (seen === null) return true;
+  return !seen.includes('gameTour') && (seen.includes('guided') || !seen.includes('lessons'));
+}

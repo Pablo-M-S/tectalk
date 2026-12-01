@@ -13,6 +13,7 @@ import { ProgressBar } from '@/components/ProgressBar';
 import { ErrorState, LoadingState } from '@/components/States';
 import { Text } from '@/components/Text';
 import { particlesTour } from '@/lib/tour-content';
+import { HelpButton } from '@/components/HelpButton';
 import { useTour } from '@/lib/tour';
 import { radius, useTheme } from '@/theme/theme';
 
@@ -135,9 +136,12 @@ export default function ParticlesScreen() {
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: theme.bg }}>
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 60, gap: 18 }}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={() => router.back()} hitSlop={10}>
-          <Ionicons name="arrow-back" size={26} color={theme.text} />
-        </Pressable>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={() => router.back()} hitSlop={10}>
+            <Ionicons name="arrow-back" size={26} color={theme.text} />
+          </Pressable>
+          <HelpButton slides={particlesTour} />
+        </View>
 
         <View style={{ gap: 4 }}>
           <Text variant="display">Partículas</Text>

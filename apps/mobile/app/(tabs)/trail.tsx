@@ -18,7 +18,7 @@ import { Spotlight } from '@/components/Spotlight';
 import { TourCard } from '@/components/TourCard';
 import { LevelBar } from '@/components/LevelBar';
 import { ErrorState, LoadingState } from '@/components/States';
-import { alphabetsTour, gameTour, lessonsTour } from '@/lib/tour-content';
+import { alphabetsTour, gameTour, lessonsHelpTour, lessonsTour } from '@/lib/tour-content';
 import { irisGo } from '@/lib/iris';
 import { useTargets } from '@/lib/spotlight';
 import { useSpotlightTarget } from '@/lib/useSpotlightTarget';
@@ -192,6 +192,11 @@ export default function TrailScreen() {
   const noteHint = useTour('notebookHint');
   const notebook = useTour('notebook');
   const game = useTour('gameTour');
+  const guide = useTour('guided');
+  // Quem vê o tutorial das lições pela primeira vez entra no modo guiado: a navegação livre fica travada até o do jogo.
+  useEffect(() => {
+    if (tour.ready && tour.visible && guide.ready && guide.visible) guide.dismiss();
+  }, [tour.ready, tour.visible, guide]);
   const particles = useParticles(active.summary?.targetLanguage === 'JA');
   const [kanaInfo, setKanaInfo] = useState(false);
   const holding = useLoadingHold(active.isLoading || Boolean(fallback) || (Boolean(active.slug) && track.isPending));
@@ -278,7 +283,7 @@ export default function TrailScreen() {
         contentContainerStyle={{ padding: 20, paddingBottom: 40, gap: 24 }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void refresh()} tintColor={theme.primary} />}
       >
-        <TopBar />
+        <TopBar help={lessonsHelpTour} />
         <View style={{ gap: 6 }}>
           <Pressable
             accessibilityRole="button"

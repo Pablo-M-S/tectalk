@@ -14,7 +14,8 @@ import { ErrorState, LoadingState } from '@/components/States';
 import { Text } from '@/components/Text';
 import { syncNotebookReminders } from '@/lib/reminders';
 import { notebookTour } from '@/lib/tour-content';
-import { useTour } from '@/lib/tour';
+import { useGuided, useTour } from '@/lib/tour';
+import { HelpButton } from '@/components/HelpButton';
 import { radius, useTheme } from '@/theme/theme';
 
 function Dots({ done, total }: { done: number; total: number }) {
@@ -148,6 +149,7 @@ export default function NotebookScreen() {
   const remindersOn = useAuth((s) => s.user?.remindersEnabled ?? false);
   const data = notebook.data;
   const tour = useTour('notebook');
+  const guided = useGuided();
 
   // Os avisos do meio do dia citam as palavras do lote atual.
   useEffect(() => {
@@ -173,9 +175,14 @@ export default function NotebookScreen() {
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: theme.bg }}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 60, gap: 18 }} keyboardShouldPersistTaps="handled">
-          <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={() => router.back()} hitSlop={10}>
-            <Ionicons name="arrow-back" size={26} color={theme.text} />
-          </Pressable>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={() => router.back()} hitSlop={10}>
+              <Ionicons name="arrow-back" size={26} color={theme.text} />
+            </Pressable>
+            <HelpButton slides={notebookTour(data.touchesPerDay)} />
+          </View>
+          {/* No tutorial obrigatório só a seta de voltar responde; o resto da tela fica só para olhar. */}
+          <View pointerEvents={guided ? 'none' : 'auto'} style={{ gap: 18 }}>
           <View style={{ gap: 6 }}>
             <Text variant="display">Caderno de memorização</Text>
             <Text tone="muted">
@@ -207,6 +214,7 @@ export default function NotebookScreen() {
               Quando tiver certeza de todas, novas palavras aparecem sozinhas.
             </Text>
           ) : null}
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
       <IntroTour visible={tour.visible} slides={notebookTour(data.touchesPerDay)} onClose={tour.dismiss} />
