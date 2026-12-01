@@ -118,8 +118,8 @@ export const SCENES: Record<SceneId, Scene> = {
       r(858, 205, 1088, 336), // sofá
       r(1098, 190, 1172, 312), // planta
       r(765, 318, 852, 505), // poltrona
-      r(1100, 345, 1200, 545), // poltrona
-      r(945, 528, 1092, 690), // TV
+      r(1125, 320, 1192, 535), // TV de lado
+      r(944, 580, 1096, 690), // rack
       r(1110, 585, 1225, 690), // videogame
       r(865, 565, 940, 684), // planta
     ],
@@ -133,8 +133,8 @@ export const SCENES: Record<SceneId, Scene> = {
       thing('sofa', 'Sofá', 'Um sofá macio.', r(858, 205, 1088, 336)),
       thing('plantD', 'Planta', 'Ela está bem cuidada.', r(1098, 190, 1172, 312)),
       thing('armchairL', 'Poltrona', 'Ótima para ler.', r(765, 318, 852, 505)),
-      thing('armchairR', 'Poltrona', 'Ótima para uma soneca.', r(1100, 345, 1200, 545)),
-      thing('tv2', 'Televisão', 'A TV da sala.', r(945, 528, 1092, 690)),
+      thing('tvSide', 'Televisão', 'Uma TV de tubo, ainda funciona.', r(1125, 320, 1192, 535)),
+      thing('rack', 'Rack', 'Um rack baixo de madeira.', r(944, 580, 1096, 690)),
       thing('console2', 'Videogame', 'Outro videogame antigo.', r(1110, 585, 1225, 690)),
       thing('plantE', 'Planta', 'Ela está bem cuidada.', r(865, 565, 940, 684)),
     ],
