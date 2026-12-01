@@ -4,6 +4,7 @@ import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-
 import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
 import { useAuth } from '@/auth/store';
+import { irisGo } from '@/lib/iris';
 import { useDrawer } from '@/state/drawer';
 import { useTheme } from '@/theme/theme';
 import { Text } from './Text';
@@ -89,7 +90,14 @@ export function AppTabBar() {
             accessibilityRole="tab"
             accessibilityState={{ selected }}
             accessibilityLabel={tab.label}
-            onPress={() => router.navigate(tab.path)}
+            onPress={() => {
+              // O jogo abre com a vinheta, direto na tela do mapa.
+              if (tab.path === '/game') {
+                if (pathname !== '/game') irisGo(() => router.navigate('/game'));
+              } else {
+                router.navigate(tab.path);
+              }
+            }}
             style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2 }}
           >
             <Ionicons name={tab.icon} size={24} color={color} />

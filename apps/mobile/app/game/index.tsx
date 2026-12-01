@@ -1,40 +1,36 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import { LoadingState } from '@/components/States';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Text } from '@/components/Text';
 import { cue } from '@/lib/feedback';
+import { irisGo } from '@/lib/iris';
+import { playMusic, stopMusic } from '@/lib/music';
 import { BRAIN_STAGES, nodeState, type NodeState } from '@/game/brain';
 import { useGameProgress } from '@/game/progress';
 import { useTheme } from '@/theme/theme';
 
 const BRAIN = require('../../assets/game/brain.png');
-const RATIO = 96 / 80;
+const RATIO = 128 / 104;
 const CHIP = 44;
 const CHIP_COLOR = '#1B2A5C';
 const CHIP_EDGE = '#0E1738';
-const LOAD_MS = 2000;
 
-export default function BrainMap() {
-  // Abre depois do personagem de carregamento; a vinheta revela o mapa.
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setOpen(true), LOAD_MS);
-    return () => clearTimeout(timer);
-  }, []);
-  if (!open) return <LoadingState label="Abrindo o jogo…" />;
-  return <BrainScreen />;
-}
-
-function BrainScreen() {
+export default function BrainScreen() {
   const theme = useTheme();
   const router = useRouter();
   const { width } = useWindowDimensions();
   const completed = useGameProgress((state) => state.completed);
   const load = useGameProgress((state) => state.load);
   const [message, setMessage] = useState<string | null>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      playMusic('map');
+      return () => stopMusic('map');
+    }, []),
+  );
 
   useEffect(() => {
     void load();
@@ -66,7 +62,7 @@ function BrainScreen() {
       return;
     }
     cue('tap');
-    router.push({ pathname: '/game/play', params: { node: String(stage.nodes[index].id) } });
+    irisGo(() => router.push({ pathname: '/game/play', params: { node: String(stage.nodes[index].id) } }));
   };
 
   return (

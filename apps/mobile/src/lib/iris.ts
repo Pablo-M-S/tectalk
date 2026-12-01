@@ -8,20 +8,30 @@ export const IRIS_MIN_SHOWN_MS = 400;
 
 interface IrisState {
   phase: IrisPhase;
+  /** Com fundo: a vinheta fecha sobre a tela de carregamento. Sem fundo: fecha sobre a tela em uso. */
+  backdrop: boolean;
+  /** Roda quando a tela está toda coberta, para trocar de tela sem ninguém ver. */
+  onCovered: (() => void) | null;
   begin: () => void;
+  go: (action: () => void) => void;
   toOpen: () => void;
   finish: () => void;
 }
 
 export const useIris = create<IrisState>((set, get) => ({
   phase: 'idle',
+  backdrop: true,
+  onCovered: null,
   begin: () => {
-    if (get().phase === 'idle') set({ phase: 'close' });
+    if (get().phase === 'idle') set({ phase: 'close', backdrop: true, onCovered: null });
+  },
+  go: (action) => {
+    if (get().phase === 'idle') set({ phase: 'close', backdrop: false, onCovered: action });
   },
   toOpen: () => {
     if (get().phase === 'close') set({ phase: 'open' });
   },
-  finish: () => set({ phase: 'idle' }),
+  finish: () => set({ phase: 'idle', onCovered: null }),
 }));
 
 /** Tempo em que uma tela de carregamento recém-fechada ainda conta como "acabou de aparecer". */
@@ -51,10 +61,15 @@ export function loadingWasRecent(now: () => number = Date.now): boolean {
   return active > 0 || now() - leftAt < RECENT_MS;
 }
 
+/** Troca de tela com a vinheta: fecha sobre a tela atual, navega no escuro e abre já na tela nova. */
+export function irisGo(action: () => void): void {
+  useIris.getState().go(action);
+}
+
 /** Só para testes. */
 export function resetIris(): void {
   active = 0;
   shownAt = 0;
   leftAt = -Infinity;
-  useIris.setState({ phase: 'idle' });
+  useIris.setState({ phase: 'idle', backdrop: true, onCovered: null });
 }

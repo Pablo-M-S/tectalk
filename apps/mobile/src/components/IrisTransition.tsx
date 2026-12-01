@@ -13,6 +13,7 @@ const SIZE = (HOLE + BAND) * 2;
 const SHADE = { light: '#D97757', dark: '#000000' } as const;
 const CLOSE_MS = 1000;
 const PAUSE_MS = 160;
+const PAUSE_GO_MS = 320;
 const OPEN_MS = 1000;
 
 /**
@@ -22,6 +23,7 @@ const OPEN_MS = 1000;
  */
 export function IrisTransition() {
   const phase = useIris((state) => state.phase);
+  const backdrop = useIris((state) => state.backdrop);
   const toOpen = useIris((state) => state.toOpen);
   const finish = useIris((state) => state.finish);
   const theme = useTheme();
@@ -46,7 +48,12 @@ export function IrisTransition() {
         useNativeDriver: true,
       });
       animation.start(({ finished }) => {
-        if (finished) timer = setTimeout(toOpen, PAUSE_MS);
+        if (!finished) return;
+        const covered = useIris.getState().onCovered;
+        if (covered) useIris.setState({ onCovered: null });
+        covered?.();
+        // Quando há troca de tela, espera um pouco mais para a nova tela montar atrás da vinheta.
+        timer = setTimeout(toOpen, covered ? PAUSE_GO_MS : PAUSE_MS);
       });
     } else {
       scale.setValue(1);
@@ -75,7 +82,7 @@ export function IrisTransition() {
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents={phase === 'close' ? 'auto' : 'none'}>
-      {phase === 'close' ? (
+      {phase === 'close' && backdrop ? (
         <View style={[StyleSheet.absoluteFill, { backgroundColor: theme.bg, alignItems: 'center', justifyContent: 'center' }]}>
           <Animated.View style={{ opacity: mascotOpacity }}>
             {hasMascot ? <Mascot role="loading" height={220} halo /> : <ActivityIndicator size="large" color={theme.primary} />}

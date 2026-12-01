@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Image, Pressable, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import { Joystick, PadButton, Shoulder } from '@/components/game/Controls';
-import { LoadingState } from '@/components/States';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { DPad, PadButton, Shoulder } from '@/components/game/Controls';
 import { Text } from '@/components/Text';
 import { cue } from '@/lib/feedback';
+import { playMusic, stopMusic } from '@/lib/music';
 import { DIR_VEC, SCENES, exitAt, facedBlock, isWalkable, type Block, type Dir, type SceneId } from '@/game/maps';
 
 const PLAYER = require('../../assets/game/player.png');
@@ -14,7 +14,6 @@ const WALK_MS = 230;
 const RUN_MS = 130;
 const TYPE_MS = 26;
 const FADE_MS = 220;
-const LOAD_MS = 2200;
 const FRAME_ROW: Record<Dir, number> = { down: 0, left: 1, right: 2, up: 3 };
 
 interface Move {
@@ -26,19 +25,14 @@ interface Move {
   dur: number;
 }
 
-export default function Play() {
-  // O jogo abre depois do personagem de carregamento; a vinheta revela a cena.
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    const timer = setTimeout(() => setOpen(true), LOAD_MS);
-    return () => clearTimeout(timer);
-  }, []);
-  if (!open) return <LoadingState label="Abrindo o jogo…" />;
-  return <Game />;
-}
-
-function Game() {
+export default function Game() {
   const router = useRouter();
+  useFocusEffect(
+    useCallback(() => {
+      playMusic('play');
+      return () => stopMusic('play');
+    }, []),
+  );
   const [sceneId, setSceneId] = useState<SceneId>('bedroom');
   const scene = SCENES[sceneId];
   const [area, setArea] = useState({ w: 0, h: 0 });
@@ -305,7 +299,7 @@ function Game() {
         </View>
 
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 22, paddingTop: 10, paddingBottom: 14 }}>
-          <Joystick onDir={(dir) => (input.current = dir)} />
+          <DPad onDir={(dir) => (input.current = dir)} />
           <View style={{ width: 150, height: 120 }}>
             <View style={{ position: 'absolute', right: 0, top: 0 }}>
               <PadButton label="A" color="#D97757" size={72} onDown={pressA} />

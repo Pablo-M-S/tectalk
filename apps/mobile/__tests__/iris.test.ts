@@ -1,4 +1,4 @@
-import { IRIS_MIN_SHOWN_MS, RECENT_MS, loadingWasRecent, resetIris, trackLoadingScreen, useIris } from '../src/lib/iris';
+import { IRIS_MIN_SHOWN_MS, irisGo, RECENT_MS, loadingWasRecent, resetIris, trackLoadingScreen, useIris } from '../src/lib/iris';
 
 describe('vinheta de carregamento', () => {
   beforeEach(resetIris);
@@ -43,5 +43,21 @@ describe('vinheta de carregamento', () => {
     leave();
     expect(loadingWasRecent(() => t + 500)).toBe(true);
     expect(loadingWasRecent(() => t + RECENT_MS + 1)).toBe(false);
+  });
+
+  it('troca de tela: fecha sem fundo guardando a ação para quando cobrir', () => {
+    const action = jest.fn();
+    irisGo(action);
+    expect(useIris.getState().phase).toBe('close');
+    expect(useIris.getState().backdrop).toBe(false);
+    expect(useIris.getState().onCovered).toBe(action);
+  });
+
+  it('não começa outra vinheta enquanto uma está rodando', () => {
+    useIris.getState().begin();
+    const action = jest.fn();
+    irisGo(action);
+    expect(useIris.getState().backdrop).toBe(true);
+    expect(useIris.getState().onCovered).toBeNull();
   });
 });

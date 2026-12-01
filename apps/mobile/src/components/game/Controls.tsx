@@ -1,27 +1,31 @@
-import { useRef } from 'react';
-import { Animated, PanResponder, Pressable, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { PanResponder, Pressable, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { Text } from '../Text';
 import type { Dir } from '@/game/maps';
 
-const DEAD_ZONE = 0.28;
+/**
+ * Direcional em cruz. O dedo pode deslizar de um lado para o outro sem soltar,
+ * e a direção vale enquanto ele estiver sobre aquele braço.
+ */
+export function DPad({ onDir, size = 148 }: { onDir: (dir: Dir | null) => void; size?: number }) {
+  const [active, setActive] = useState<Dir | null>(null);
+  const arm = size / 3;
 
-/** Analógico na tela. Entrega a direção dominante, ou nada quando o dedo está perto do centro. */
-export function Joystick({ onDir, size = 136 }: { onDir: (dir: Dir | null) => void; size?: number }) {
-  const knob = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
-  const origin = useRef({ x: 0, y: 0 });
-  const radius = size / 2;
-  const reach = radius * 0.62;
-
-  const move = (x: number, y: number) => {
-    const vx = x - radius;
-    const vy = y - radius;
-    const dist = Math.hypot(vx, vy);
-    const k = dist > reach ? reach / dist : 1;
-    knob.setValue({ x: vx * k, y: vy * k });
-    if (dist < radius * DEAD_ZONE) return onDir(null);
-    onDir(Math.abs(vx) > Math.abs(vy) ? (vx > 0 ? 'right' : 'left') : vy > 0 ? 'down' : 'up');
+  const pick = (x: number, y: number): Dir | null => {
+    const vx = x - size / 2;
+    const vy = y - size / 2;
+    if (Math.max(Math.abs(vx), Math.abs(vy)) < arm * 0.35) return null;
+    return Math.abs(vx) > Math.abs(vy) ? (vx > 0 ? 'right' : 'left') : vy > 0 ? 'down' : 'up';
   };
 
+  const update = (x: number, y: number) => {
+    const dir = pick(x, y);
+    setActive((prev) => (prev === dir ? prev : dir));
+    onDir(dir);
+  };
+
+  const origin = useRef({ x: 0, y: 0 });
   const pan = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
@@ -29,61 +33,30 @@ export function Joystick({ onDir, size = 136 }: { onDir: (dir: Dir | null) => vo
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (event) => {
         origin.current = { x: event.nativeEvent.locationX, y: event.nativeEvent.locationY };
-        move(origin.current.x, origin.current.y);
+        update(origin.current.x, origin.current.y);
       },
-      onPanResponderMove: (_event, gesture) => move(origin.current.x + gesture.dx, origin.current.y + gesture.dy),
-      onPanResponderRelease: () => release(),
-      onPanResponderTerminate: () => release(),
+      onPanResponderMove: (_event, gesture) => update(origin.current.x + gesture.dx, origin.current.y + gesture.dy),
+      onPanResponderRelease: () => update(size / 2, size / 2),
+      onPanResponderTerminate: () => update(size / 2, size / 2),
     }),
   ).current;
 
-  const release = () => {
-    onDir(null);
-    Animated.spring(knob, { toValue: { x: 0, y: 0 }, useNativeDriver: false, friction: 6 }).start();
-  };
+  const lit = (dir: Dir) => (active === dir ? '#D97757' : '#F4EBD6');
+  const bar = { position: 'absolute' as const, backgroundColor: '#2B2733', borderWidth: 3, borderColor: '#0F0D14' };
 
   return (
-    <View
-      {...pan.panHandlers}
-      accessibilityLabel="Analógico"
-      style={{
-        width: size,
-        height: size,
-        borderRadius: radius,
-        backgroundColor: 'rgba(255,255,255,0.10)',
-        borderWidth: 2,
-        borderColor: 'rgba(255,255,255,0.28)',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
-    >
-      {(['up', 'down', 'left', 'right'] as const).map((dir) => (
-        <View
-          key={dir}
-          pointerEvents="none"
-          style={{
-            position: 'absolute',
-            width: 8,
-            height: 8,
-            borderRadius: 4,
-            backgroundColor: 'rgba(255,255,255,0.35)',
-            top: dir === 'up' ? 10 : dir === 'down' ? size - 18 : size / 2 - 4,
-            left: dir === 'left' ? 10 : dir === 'right' ? size - 18 : size / 2 - 4,
-          }}
-        />
-      ))}
-      <Animated.View
+    <View {...pan.panHandlers} accessibilityLabel="Direcional" style={{ width: size, height: size }}>
+      <View pointerEvents="none" style={[bar, { left: 0, top: arm, width: size, height: arm, borderRadius: 10 }]} />
+      <View pointerEvents="none" style={[bar, { left: arm, top: 0, width: arm, height: size, borderRadius: 10 }]} />
+      <View
         pointerEvents="none"
-        style={{
-          width: size * 0.42,
-          height: size * 0.42,
-          borderRadius: size * 0.21,
-          backgroundColor: '#F4EBD6',
-          borderWidth: 3,
-          borderColor: '#D97757',
-          transform: knob.getTranslateTransform(),
-        }}
+        style={{ position: 'absolute', left: arm + 3, top: arm + 3, width: arm - 6, height: arm - 6, backgroundColor: '#2B2733' }}
       />
+      <View pointerEvents="none" style={{ position: 'absolute', left: arm + 11, top: arm + 11, width: arm - 22, height: arm - 22, borderRadius: arm, backgroundColor: '#1D1A24' }} />
+      <Ionicons name="caret-up" size={26} color={lit('up')} style={{ position: 'absolute', left: size / 2 - 9, top: 6 }} pointerEvents="none" />
+      <Ionicons name="caret-down" size={26} color={lit('down')} style={{ position: 'absolute', left: size / 2 - 9, bottom: 6 }} pointerEvents="none" />
+      <Ionicons name="caret-back" size={26} color={lit('left')} style={{ position: 'absolute', left: 8, top: size / 2 - 13 }} pointerEvents="none" />
+      <Ionicons name="caret-forward" size={26} color={lit('right')} style={{ position: 'absolute', right: 8, top: size / 2 - 13 }} pointerEvents="none" />
     </View>
   );
 }
