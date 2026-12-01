@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Modal, Pressable, View } from 'react-native';
+import { useViewport } from '@/lib/viewport';
 import type { Rect } from '@/lib/spotlight';
 import { useTheme } from '@/theme/theme';
 
@@ -26,6 +27,7 @@ interface Props {
  */
 export function Spotlight({ visible, rect, onPressTarget, radius = 20, placement, children }: Props) {
   const theme = useTheme();
+  const { offsetX } = useViewport();
   const [size, setSize] = useState({ width: 0, height: 0 });
   const glow = useRef(new Animated.Value(0.35)).current;
 
@@ -97,8 +99,8 @@ export function Spotlight({ visible, rect, onPressTarget, radius = 20, placement
             pointerEvents="box-none"
             style={{
               position: 'absolute',
-              left: 16,
-              right: 16,
+              left: 16 + offsetX,
+              right: 16 + offsetX,
               ...(placement === 'above'
                 ? { bottom: Math.max(0, H - hole.y + 14) }
                 : { top: hole.y + hole.height + 14 }),

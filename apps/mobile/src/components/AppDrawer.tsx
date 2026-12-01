@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Modal, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Animated, Modal, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -10,6 +10,7 @@ import { useDrawer } from '@/state/drawer';
 import { useSelection } from '@/state/selection';
 import { radius, useTheme } from '@/theme/theme';
 import { Text } from './Text';
+import { useViewport } from '@/lib/viewport';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -68,7 +69,7 @@ export function AppDrawer() {
   const theme = useTheme();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, offsetX } = useViewport();
   const panelWidth = Math.min(330, Math.round(width * 0.84));
 
   const open = useDrawer((state) => state.open);
@@ -104,7 +105,7 @@ export function AppDrawer() {
 
   return (
     <Modal visible={mounted} transparent animationType="none" statusBarTranslucent onRequestClose={() => setOpen(false)}>
-      <View style={{ flex: 1, flexDirection: 'row' }}>
+      <View style={{ flex: 1, flexDirection: 'row', paddingLeft: offsetX }}>
         <Animated.View
           style={{
             width: panelWidth,

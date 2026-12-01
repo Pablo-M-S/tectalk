@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { AccessibilityInfo, Animated, Easing, Pressable, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Pressable } from 'react-native';
 import { cue } from '@/lib/feedback';
 import { useTheme } from '@/theme/theme';
 import { Text } from './Text';
+import { useViewport } from '@/lib/viewport';
 
 const STAR = require('../../assets/images/star.png');
 
@@ -40,7 +41,7 @@ interface Props {
  */
 export function StreakCelebration({ title, subtitle, onReveal, onDone }: Props) {
   const theme = useTheme();
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useViewport();
   const starSize = Math.min(width * 0.52, 230);
 
   const pop = useRef(new Animated.Value(0)).current;

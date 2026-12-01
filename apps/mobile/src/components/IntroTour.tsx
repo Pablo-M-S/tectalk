@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Modal, View } from 'react-native';
+import { useViewport } from '@/lib/viewport';
 import type { TourSlide } from '@/lib/tour-content';
 import { TourCard } from './TourCard';
 
@@ -18,9 +19,10 @@ export function IntroTour({ visible, slides, onClose }: Props) {
     setWasVisible(visible);
     if (visible) setOpened((n) => n + 1);
   }
+  const { offsetX } = useViewport();
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
-      <View style={{ flex: 1, backgroundColor: '#000000A6', justifyContent: 'center', padding: 24 }}>
+      <View style={{ flex: 1, backgroundColor: '#000000A6', justifyContent: 'center', padding: 24, paddingHorizontal: 24 + offsetX }}>
         <TourCard key={opened} slides={slides} onClose={onClose} />
       </View>
     </Modal>

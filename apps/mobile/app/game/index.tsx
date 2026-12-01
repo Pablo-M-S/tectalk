@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Image, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -10,6 +10,7 @@ import { playMusic, stopMusic } from '@/lib/music';
 import { BRAIN_STAGES, nodeState, type NodeState } from '@/game/brain';
 import { useGameProgress } from '@/game/progress';
 import { useTheme } from '@/theme/theme';
+import { useViewport } from '@/lib/viewport';
 
 const BRAIN = require('../../assets/game/brain.png');
 const RATIO = 552 / 489;
@@ -20,7 +21,7 @@ const CHIP_EDGE = '#0E1738';
 export default function BrainScreen() {
   const theme = useTheme();
   const router = useRouter();
-  const { width } = useWindowDimensions();
+  const { width } = useViewport();
   const completed = useGameProgress((state) => state.completed);
   const load = useGameProgress((state) => state.load);
   const [message, setMessage] = useState<string | null>(null);

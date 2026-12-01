@@ -3,6 +3,7 @@ import { Animated, BackHandler, Image, Pressable, View, type LayoutChangeEvent }
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
+import { useGameKeys } from '@/lib/game-keys';
 import { DPad, PadButton, Shoulder } from '@/components/game/Controls';
 import { Text } from '@/components/Text';
 import { cue } from '@/lib/feedback';
@@ -251,6 +252,17 @@ export default function Game() {
     cue('tap');
     setPaused(true);
   };
+
+  useGameKeys({
+    onDir: (dir) => (input.current = dir),
+    onA: pressA,
+    onB: pressB,
+    onL1: () => setHints((v) => !v),
+    onR1: () => setToast('Mochila: em breve'),
+    onPause: () => {
+      if (!paused) pause();
+    },
+  });
 
   const onArea = (event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;

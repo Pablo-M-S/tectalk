@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Easing, StyleSheet, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
+import { ActivityIndicator, Animated, Easing, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { cue } from '@/lib/feedback';
 import { useIris } from '@/lib/iris';
 import { useScheme, useTheme } from '@/theme/theme';
 import { Mascot, useMascots } from './Mascot';
+import { useViewport } from '@/lib/viewport';
 
 /** Raio do furinho com a vinheta fechada e espessura do anel que cobre o resto da tela. */
 const HOLE = 4;
@@ -31,7 +32,7 @@ export function IrisTransition() {
   const theme = useTheme();
   const scheme = useScheme();
   const hasMascot = useMascots();
-  const window = useWindowDimensions();
+  const window = useViewport();
   // O tamanho real da área da vinheta (na web ela pode ser diferente da janela); começa pela janela.
   const [area, setArea] = useState<{ width: number; height: number } | null>(null);
   const width = area?.width ?? window.width;

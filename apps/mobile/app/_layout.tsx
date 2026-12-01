@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -21,6 +21,7 @@ import { useContentSync } from '@/sync/content-sync';
 import { useOutboxSync } from '@/sync/outbox-sync';
 import { initSelection } from '@/state/selection';
 import { initTheme } from '@/theme/mode';
+import { APP_MAX_WIDTH } from '@/lib/viewport';
 import { useScheme, useTheme } from '@/theme/theme';
 
 void SplashScreen.preventAutoHideAsync();
@@ -64,9 +65,14 @@ export default function RootLayout() {
   const signedIn = status === 'signedIn';
   const showBar = signedIn && onboarded === true && barRoute;
 
+  const web = Platform.OS === 'web';
+
   return (
     <QueryClientProvider client={queryClient}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      {/* No computador o app fica numa coluna central, como num celular em pé. */}
+      <View style={web ? { flex: 1, alignItems: 'center', backgroundColor: scheme === 'dark' ? '#000000' : '#E4DED2' } : { flex: 1 }}>
+      <View style={web ? { flex: 1, width: '100%', maxWidth: APP_MAX_WIDTH, overflow: 'hidden', borderLeftWidth: 1, borderRightWidth: 1, borderColor: theme.border } : { flex: 1 }}>
       <View style={{ flex: 1, backgroundColor: theme.bg }}>
         {/* A barra ocupa o espaço de baixo; as telas acima dela não somam a margem do rodapé de novo. */}
         <SafeAreaInsetsContext.Provider value={showBar ? { ...insets, bottom: 0 } : insets}>
@@ -102,6 +108,8 @@ export default function RootLayout() {
       {signedIn ? <AppDrawer /> : null}
       <IrisTransition />
       <UpdateBanner />
+      </View>
+      </View>
     </QueryClientProvider>
   );
 }
