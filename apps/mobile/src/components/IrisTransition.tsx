@@ -11,6 +11,8 @@ const BAND = 900;
 const SIZE = (HOLE + BAND) * 2;
 /** Terracota do tema claro; no escuro, preto. */
 const SHADE = { light: '#D97757', dark: '#000000' } as const;
+const CLOSE_SOUND = { load: 'irisClose', session: 'sessionClose', nav: 'navClose' } as const;
+const OPEN_SOUND = { load: 'irisOpen', session: 'sessionOpen', nav: 'navOpen' } as const;
 const CLOSE_MS = 1000;
 const PAUSE_MS = 160;
 const PAUSE_GO_MS = 320;
@@ -50,7 +52,10 @@ export function IrisTransition() {
 
     if (phase === 'close') {
       scale.setValue(widestRef.current);
-      cue(useIris.getState().sound ?? 'irisClose');
+      {
+        const { sound, kind } = useIris.getState();
+        cue(sound ?? CLOSE_SOUND[kind]);
+      }
       animation = Animated.timing(scale, {
         toValue: 1,
         duration: CLOSE_MS,
@@ -67,7 +72,10 @@ export function IrisTransition() {
       });
     } else {
       scale.setValue(1);
-      if (!useIris.getState().sound) cue('irisOpen');
+      {
+        const { sound, kind } = useIris.getState();
+        if (!sound) cue(OPEN_SOUND[kind]);
+      }
       animation = Animated.timing(scale, {
         toValue: widestRef.current,
         duration: OPEN_MS,

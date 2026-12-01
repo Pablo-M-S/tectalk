@@ -39,7 +39,7 @@ export default function ReviewSessionScreen() {
     [submit, router],
   );
 
-  if (holding && !session.isError) return <LoadingState label="Montando sua revisão…" />;
+  if (holding && !session.isError) return <LoadingState label="Montando sua revisão…" session />;
   if (session.isError || !session.data) {
     return <ErrorState message={session.error?.message ?? 'Revisão indisponível.'} onRetry={() => void session.refetch()} />;
   }

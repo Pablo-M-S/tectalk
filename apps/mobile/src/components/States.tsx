@@ -3,36 +3,46 @@ import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { trackLoadingScreen } from '@/lib/iris';
 import { useTheme } from '@/theme/theme';
+import { useTabBarSpace } from './AppTabBar';
 import { Button } from './Button';
 import { Mascot, useMascots } from './Mascot';
 import { Text } from './Text';
 
-export function LoadingState({ label = 'Carregando…' }: { label?: string }) {
+export function LoadingState({ label = 'Carregando…', session = false }: { label?: string; session?: boolean }) {
   const theme = useTheme();
   const [slow, setSlow] = useState(false);
   const hasMascot = useMascots();
 
   // Ao sair a tela de carregamento, a vinheta fecha e abre a tela seguinte.
-  useLayoutEffect(() => trackLoadingScreen(), []);
+  useLayoutEffect(() => trackLoadingScreen(Date.now, session ? 'session' : 'load'), []);
 
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 6000);
     return () => clearTimeout(timer);
   }, []);
 
+  // O personagem fica sempre no centro da tela toda, com ou sem barra de abas, igual à vinheta.
+  const barSpace = useTabBarSpace();
+
   return (
-    <SafeAreaView
+    <View
       accessibilityLabel={label}
-      style={{ flex: 1, backgroundColor: theme.bg, alignItems: 'center', justifyContent: 'center', padding: 32, gap: 14 }}
+      style={{ flex: 1, backgroundColor: theme.bg, alignItems: 'center', justifyContent: 'center' }}
     >
-      {/* Só o personagem; o indicador gira apenas onde a área ainda não tem personagem. */}
-      {hasMascot ? <Mascot role="loading" height={220} halo /> : <ActivityIndicator size="large" color={theme.primary} />}
-      {slow ? (
-        <Text variant="caption" tone="muted" style={{ textAlign: 'center' }}>
-          O servidor está acordando. Na primeira vez do dia isso pode levar cerca de 1 minuto.
-        </Text>
-      ) : null}
-    </SafeAreaView>
+      <View style={{ alignItems: 'center', transform: [{ translateY: barSpace / 2 }] }}>
+        {/* Só o personagem; o indicador gira apenas onde a área ainda não tem personagem. */}
+        {hasMascot ? <Mascot role="loading" height={220} halo /> : <ActivityIndicator size="large" color={theme.primary} />}
+        {slow ? (
+          <Text
+            variant="caption"
+            tone="muted"
+            style={{ position: 'absolute', top: '100%', marginTop: 24, width: 280, textAlign: 'center' }}
+          >
+            O servidor está acordando. Na primeira vez do dia isso pode levar cerca de 1 minuto.
+          </Text>
+        ) : null}
+      </View>
+    </View>
   );
 }
 

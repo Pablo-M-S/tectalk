@@ -14,6 +14,10 @@ const SOURCES = {
   irisOpen: require('../../assets/sounds/iris-open.wav'),
   keyDown: require('../../assets/sounds/key-down.wav'),
   keyUp: require('../../assets/sounds/key-up.wav'),
+  sessionClose: require('../../assets/sounds/session-close.wav'),
+  sessionOpen: require('../../assets/sounds/session-open.wav'),
+  navClose: require('../../assets/sounds/nav-close.wav'),
+  navOpen: require('../../assets/sounds/nav-open.wav'),
   gameStart: require('../../assets/sounds/game-start.wav'),
 } as const;
 

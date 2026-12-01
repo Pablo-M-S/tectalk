@@ -39,7 +39,7 @@ export default function PracticeSessionScreen() {
     [submit, router],
   );
 
-  if (holding && !session.isError) return <LoadingState label="Montando sua prática…" />;
+  if (holding && !session.isError) return <LoadingState label="Montando sua prática…" session />;
   if (session.isError || !session.data) {
     return <ErrorState message={session.error?.message ?? 'Prática indisponível.'} onRetry={() => void session.refetch()} />;
   }

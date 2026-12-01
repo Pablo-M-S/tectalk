@@ -43,7 +43,7 @@ export default function LessonScreen() {
     [complete, id, lessonId, router],
   );
 
-  if (holding && !session.isError) return <LoadingState label="Preparando a lição…" />;
+  if (holding && !session.isError) return <LoadingState label="Preparando a lição…" session />;
   if (session.isError || !session.data) {
     return <ErrorState message={session.error?.message ?? 'Nível indisponível.'} onRetry={() => void session.refetch()} />;
   }

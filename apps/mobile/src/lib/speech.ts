@@ -68,7 +68,8 @@ async function loadVoices(force = false): Promise<Speech.Voice[]> {
   } catch {
     loaded = [];
   }
-  voices = loaded;
+  // Com o motor de voz ainda frio a lista pode vir vazia; guardar isso deixaria o app sem voz até reabrir.
+  voices = loaded.length > 0 ? loaded : null;
   voiceCache.clear();
   return loaded;
 }
@@ -89,7 +90,7 @@ async function pickVoice(language: Language): Promise<string | null> {
     }))
     .sort((a, b) => b.score - a.score);
   const chosen = ranked[0]?.id ?? null;
-  voiceCache.set(locale, chosen);
+  if (chosen !== null || voices !== null) voiceCache.set(locale, chosen);
   return chosen;
 }
 
@@ -145,6 +146,16 @@ export async function initSpeech(): Promise<void> {
   const saved = await SecureStore.getItemAsync(AUTO_KEY).catch(() => null);
   if (saved === '0') useSpeech.setState({ autoPlay: false });
   await refreshVoices();
+  warmUp();
+}
+
+/** Acorda o motor de voz com uma fala muda no idioma estudado, para a primeira lição sair sem atraso nem no idioma errado. */
+function warmUp(): void {
+  try {
+    Speech.speak('.', { language: VOICE_LOCALE[studiedLanguage()], volume: 0, rate: 2 });
+  } catch {
+    // ignora
+  }
 }
 
 /** Idioma que a pessoa estuda, para que cada botão leia na língua certa. */
@@ -173,17 +184,21 @@ export function speak(
   const value = text.trim();
   if (!value) return;
 
+  let speaking = true;
   const attempt = (voice: string | undefined, retry: boolean, pitch: number) => {
     let started = false;
     const fail = () => {
       if (started) return;
       started = true;
-      if (retry) attempt(undefined, false, pitch);
-      else onError?.();
+      if (retry) {
+        speaking = true;
+        attempt(undefined, false, pitch);
+      } else onError?.();
     };
     const timer = setTimeout(fail, START_TIMEOUT_MS);
     try {
-      Speech.stop();
+      // Parar sem nada falando atrasa e às vezes engole o início da primeira fala.
+      if (speaking) Speech.stop();
       Speech.speak(value, {
         language: VOICE_LOCALE[language],
         voice,
@@ -209,7 +224,8 @@ export function speak(
   const resolved = gender
     ? pickGenderVoice(language, gender)
     : pickVoice(language).then((id) => ({ id, matched: true }));
-  void resolved.then(({ id, matched }) => {
+  void Promise.all([resolved, Speech.isSpeakingAsync().catch(() => true)]).then(([{ id, matched }, wasSpeaking]) => {
+    speaking = wasSpeaking;
     const pitch = gender && !matched ? GENDER_PITCH[gender] : 1;
     attempt(id ?? undefined, id !== null, pitch);
   });

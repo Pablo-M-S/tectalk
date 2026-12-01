@@ -4,6 +4,9 @@ import type { SoundName } from './sounds';
 /** Fase da transição em vinheta: a tela de carregamento fecha, depois a tela seguinte abre. */
 export type IrisPhase = 'idle' | 'close' | 'open';
 
+/** Origem da vinheta: entrada no app (sons padrão), início de lição/revisão ou troca de tela (sons relaxantes próprios). */
+export type IrisKind = 'load' | 'session' | 'nav';
+
 /** Abaixo disso a tela de carregamento nem chegou a ser notada; não vale animar. */
 export const IRIS_MIN_SHOWN_MS = 400;
 
@@ -15,7 +18,8 @@ interface IrisState {
   onCovered: (() => void) | null;
   /** Som próprio da transição; sem ele, tocam os sons padrão da vinheta. */
   sound: SoundName | null;
-  begin: () => void;
+  kind: IrisKind;
+  begin: (kind?: IrisKind) => void;
   go: (action: () => void, sound?: SoundName) => void;
   toOpen: () => void;
   finish: () => void;
@@ -26,11 +30,12 @@ export const useIris = create<IrisState>((set, get) => ({
   backdrop: true,
   onCovered: null,
   sound: null,
-  begin: () => {
-    if (get().phase === 'idle') set({ phase: 'close', backdrop: true, onCovered: null, sound: null });
+  kind: 'load',
+  begin: (kind = 'load') => {
+    if (get().phase === 'idle') set({ phase: 'close', backdrop: true, onCovered: null, sound: null, kind });
   },
   go: (action, sound) => {
-    if (get().phase === 'idle') set({ phase: 'close', backdrop: false, onCovered: action, sound: sound ?? null });
+    if (get().phase === 'idle') set({ phase: 'close', backdrop: false, onCovered: action, sound: sound ?? null, kind: 'nav' });
   },
   toOpen: () => {
     if (get().phase === 'close') set({ phase: 'open' });
@@ -44,19 +49,24 @@ export const RECENT_MS = 3000;
 let active = 0;
 let shownAt = 0;
 let leftAt = -Infinity;
+let sessionShown = false;
 
 /**
  * Registra uma tela de carregamento visível. Ao sair a última delas, dispara a vinheta.
  * Se outra tela de carregamento surgir durante a vinheta, ela fica por baixo, coberta.
  */
-export function trackLoadingScreen(now: () => number = Date.now): () => void {
-  if (active === 0) shownAt = now();
+export function trackLoadingScreen(now: () => number = Date.now, kind: IrisKind = 'load'): () => void {
+  if (active === 0) {
+    shownAt = now();
+    sessionShown = false;
+  }
+  if (kind === 'session') sessionShown = true;
   active += 1;
   return () => {
     active -= 1;
     if (active > 0) return;
     leftAt = now();
-    if (now() - shownAt >= IRIS_MIN_SHOWN_MS) useIris.getState().begin();
+    if (now() - shownAt >= IRIS_MIN_SHOWN_MS) useIris.getState().begin(sessionShown ? 'session' : 'load');
   };
 }
 
@@ -73,7 +83,8 @@ export function irisGo(action: () => void, sound?: SoundName): void {
 /** Só para testes. */
 export function resetIris(): void {
   active = 0;
+  sessionShown = false;
   shownAt = 0;
   leftAt = -Infinity;
-  useIris.setState({ phase: 'idle', backdrop: true, onCovered: null, sound: null });
+  useIris.setState({ phase: 'idle', backdrop: true, onCovered: null, sound: null, kind: 'load' });
 }
