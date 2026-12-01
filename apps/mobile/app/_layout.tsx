@@ -21,7 +21,6 @@ import { useContentSync } from '@/sync/content-sync';
 import { useOutboxSync } from '@/sync/outbox-sync';
 import { initSelection } from '@/state/selection';
 import { initTheme } from '@/theme/mode';
-import { APP_MAX_WIDTH } from '@/lib/viewport';
 import { useScheme, useTheme } from '@/theme/theme';
 
 void SplashScreen.preventAutoHideAsync();
@@ -57,6 +56,14 @@ export default function RootLayout() {
     if (status === 'signedOut') void syncReminders(false, reminderTime);
   }, [status, remindersEnabled, reminderTime]);
 
+  // Site instalável e que abre sem internet: o service worker guarda os arquivos do próprio app.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+    const register = () => void navigator.serviceWorker.register('/sw.js').catch(() => {});
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
+  }, []);
+
   useEffect(() => {
     if (status !== 'loading') void SplashScreen.hideAsync();
   }, [status]);
@@ -65,14 +72,9 @@ export default function RootLayout() {
   const signedIn = status === 'signedIn';
   const showBar = signedIn && onboarded === true && barRoute;
 
-  const web = Platform.OS === 'web';
-
   return (
     <QueryClientProvider client={queryClient}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      {/* No computador o app fica numa coluna central, como num celular em pé. */}
-      <View style={web ? { flex: 1, alignItems: 'center', backgroundColor: scheme === 'dark' ? '#000000' : '#E4DED2' } : { flex: 1 }}>
-      <View style={web ? { flex: 1, width: '100%', maxWidth: APP_MAX_WIDTH, overflow: 'hidden', borderLeftWidth: 1, borderRightWidth: 1, borderColor: theme.border } : { flex: 1 }}>
       <View style={{ flex: 1, backgroundColor: theme.bg }}>
         {/* A barra ocupa o espaço de baixo; as telas acima dela não somam a margem do rodapé de novo. */}
         <SafeAreaInsetsContext.Provider value={showBar ? { ...insets, bottom: 0 } : insets}>
@@ -108,7 +110,6 @@ export default function RootLayout() {
       {signedIn ? <AppDrawer /> : null}
       <IrisTransition />
       <UpdateBanner />
-      </View>
       </View>
     </QueryClientProvider>
   );

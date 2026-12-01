@@ -1,12 +1,12 @@
-import { Platform, useWindowDimensions } from 'react-native';
+import { useWindowDimensions } from 'react-native';
 
-/** Largura máxima do app no navegador: em telas grandes ele fica numa coluna central. */
-export const APP_MAX_WIDTH = 480;
-
-/** Tamanho da área do app (na web, limitado à coluna) e o recuo lateral de quem fica fora dela (pop-ups). */
+/** Tamanho da área do app. No navegador o app ocupa a janela inteira; offsetX existe para pop-ups caso a área volte a ser limitada. */
 export function useViewport() {
   const win = useWindowDimensions();
-  const web = Platform.OS === 'web';
-  const width = web ? Math.min(win.width, APP_MAX_WIDTH) : win.width;
-  return { width, height: win.height, offsetX: web ? Math.max(0, Math.round((win.width - width) / 2)) : 0 };
+  return { width: win.width, height: win.height, offsetX: 0 };
+}
+
+/** Menu lateral desativado: a barra de abas fica embaixo em qualquer largura. */
+export function useWide(): boolean {
+  return false;
 }
