@@ -12,7 +12,7 @@ import { useGameProgress } from '@/game/progress';
 import { useTheme } from '@/theme/theme';
 
 const BRAIN = require('../../assets/game/brain.png');
-const RATIO = 128 / 104;
+const RATIO = 552 / 489;
 const CHIP = 44;
 const CHIP_COLOR = '#1B2A5C';
 const CHIP_EDGE = '#0E1738';
