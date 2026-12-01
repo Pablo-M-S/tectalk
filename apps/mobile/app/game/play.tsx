@@ -22,11 +22,11 @@ import {
 
 const PLAYER = require('../../assets/game/player.png');
 /** Tamanho de um quadro da personagem, em pixels do sprite, e quantos pixels do cenário cada um vale. */
-const FRAME_W = 18;
-const FRAME_H = 26;
-const SPRITE_PX = 6.2;
+const FRAME_W = 26;
+const FRAME_H = 37;
+const SPRITE_PX = 3.9;
 /** Linhas vazias abaixo dos pés (sombra e contorno) no quadro do sprite. */
-const FOOT_PAD = 3;
+const FOOT_PAD = 4;
 const WALK_SPEED = 190; // pixels do cenário por segundo
 const RUN_SPEED = 310;
 const STEP_MS = 140;
