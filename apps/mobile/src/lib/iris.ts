@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { SoundName } from './sounds';
 
 /** Fase da transição em vinheta: a tela de carregamento fecha, depois a tela seguinte abre. */
 export type IrisPhase = 'idle' | 'close' | 'open';
@@ -12,8 +13,10 @@ interface IrisState {
   backdrop: boolean;
   /** Roda quando a tela está toda coberta, para trocar de tela sem ninguém ver. */
   onCovered: (() => void) | null;
+  /** Som próprio da transição; sem ele, tocam os sons padrão da vinheta. */
+  sound: SoundName | null;
   begin: () => void;
-  go: (action: () => void) => void;
+  go: (action: () => void, sound?: SoundName) => void;
   toOpen: () => void;
   finish: () => void;
 }
@@ -22,11 +25,12 @@ export const useIris = create<IrisState>((set, get) => ({
   phase: 'idle',
   backdrop: true,
   onCovered: null,
+  sound: null,
   begin: () => {
-    if (get().phase === 'idle') set({ phase: 'close', backdrop: true, onCovered: null });
+    if (get().phase === 'idle') set({ phase: 'close', backdrop: true, onCovered: null, sound: null });
   },
-  go: (action) => {
-    if (get().phase === 'idle') set({ phase: 'close', backdrop: false, onCovered: action });
+  go: (action, sound) => {
+    if (get().phase === 'idle') set({ phase: 'close', backdrop: false, onCovered: action, sound: sound ?? null });
   },
   toOpen: () => {
     if (get().phase === 'close') set({ phase: 'open' });
@@ -62,8 +66,8 @@ export function loadingWasRecent(now: () => number = Date.now): boolean {
 }
 
 /** Troca de tela com a vinheta: fecha sobre a tela atual, navega no escuro e abre já na tela nova. */
-export function irisGo(action: () => void): void {
-  useIris.getState().go(action);
+export function irisGo(action: () => void, sound?: SoundName): void {
+  useIris.getState().go(action, sound);
 }
 
 /** Só para testes. */
@@ -71,5 +75,5 @@ export function resetIris(): void {
   active = 0;
   shownAt = 0;
   leftAt = -Infinity;
-  useIris.setState({ phase: 'idle', backdrop: true, onCovered: null });
+  useIris.setState({ phase: 'idle', backdrop: true, onCovered: null, sound: null });
 }

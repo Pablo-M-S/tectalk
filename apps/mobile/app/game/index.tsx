@@ -61,8 +61,8 @@ export default function BrainScreen() {
       setMessage('Conclua a fase anterior para liberar esta.');
       return;
     }
-    cue('tap');
-    irisGo(() => router.push({ pathname: '/game/play', params: { node: String(stage.nodes[index].id) } }));
+    stopMusic('map');
+    irisGo(() => router.push({ pathname: '/game/play', params: { node: String(stage.nodes[index].id) } }), 'gameStart');
   };
 
   return (

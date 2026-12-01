@@ -40,7 +40,7 @@ export function IrisTransition() {
 
     if (phase === 'close') {
       scale.setValue(widest);
-      cue('irisClose');
+      cue(useIris.getState().sound ?? 'irisClose');
       animation = Animated.timing(scale, {
         toValue: 1,
         duration: CLOSE_MS,
@@ -57,7 +57,7 @@ export function IrisTransition() {
       });
     } else {
       scale.setValue(1);
-      cue('irisOpen');
+      if (!useIris.getState().sound) cue('irisOpen');
       animation = Animated.timing(scale, {
         toValue: widest,
         duration: OPEN_MS,

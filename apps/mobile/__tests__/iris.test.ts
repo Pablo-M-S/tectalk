@@ -53,6 +53,13 @@ describe('vinheta de carregamento', () => {
     expect(useIris.getState().onCovered).toBe(action);
   });
 
+  it('guarda o som próprio da vinheta e o limpa ao reiniciar', () => {
+    irisGo(jest.fn(), 'gameStart');
+    expect(useIris.getState().sound).toBe('gameStart');
+    resetIris();
+    expect(useIris.getState().sound).toBeNull();
+  });
+
   it('não começa outra vinheta enquanto uma está rodando', () => {
     useIris.getState().begin();
     const action = jest.fn();

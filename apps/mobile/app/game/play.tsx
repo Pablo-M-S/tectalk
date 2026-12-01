@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, Image, Pressable, View, type LayoutChangeEvent } from 'react-native';
+import { Animated, BackHandler, Image, Pressable, View, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -7,32 +7,36 @@ import { DPad, PadButton, Shoulder } from '@/components/game/Controls';
 import { Text } from '@/components/Text';
 import { cue } from '@/lib/feedback';
 import { playMusic, stopMusic } from '@/lib/music';
-import { DIR_VEC, SCENES, exitAt, facedBlock, isWalkable, type Block, type Dir, type SceneId } from '@/game/maps';
+import {
+  DIR_VEC,
+  SCENES,
+  canStand,
+  exitAt,
+  moveWithSlide,
+  thingAhead,
+  type Dir,
+  type Exit,
+  type SceneId,
+  type Thing,
+} from '@/game/maps';
 
 const PLAYER = require('../../assets/game/player.png');
-const WALK_MS = 230;
-const RUN_MS = 130;
+/** Tamanho de um quadro da personagem, em pixels do sprite, e quantos pixels do cenário cada um vale. */
+const FRAME_W = 44;
+const FRAME_H = 80;
+const SPRITE_PX = 2;
+const WALK_SPEED = 190; // pixels do cenário por segundo
+const RUN_SPEED = 310;
+const STEP_MS = 140;
+const STEP_CYCLE = [1, 0, 2, 0];
 const TYPE_MS = 26;
 const FADE_MS = 220;
-const FRAME_ROW: Record<Dir, number> = { down: 0, left: 1, right: 2, up: 3 };
-
-interface Move {
-  fc: number;
-  fr: number;
-  tc: number;
-  tr: number;
-  t0: number;
-  dur: number;
-}
+const ROW: Record<Dir, number> = { down: 0, left: 1, right: 2, up: 3 };
+/** Ajuda a contornar quinas: se o caminho está bloqueado, desliza para o lado até 24 px. */
+const NUDGES = [8, 16, 24];
 
 export default function Game() {
   const router = useRouter();
-  useFocusEffect(
-    useCallback(() => {
-      playMusic('play');
-      return () => stopMusic('play');
-    }, []),
-  );
   const [sceneId, setSceneId] = useState<SceneId>('bedroom');
   const scene = SCENES[sceneId];
   const [area, setArea] = useState({ w: 0, h: 0 });
@@ -41,24 +45,54 @@ export default function Game() {
   const [typed, setTyped] = useState(0);
   const [hints, setHints] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [paused, setPaused] = useState(false);
 
-  const tile = area.w && area.h ? Math.floor(Math.min(area.w / scene.cols, area.h / scene.rows)) : 0;
-  const px = useRef(new Animated.Value(SCENES.bedroom.spawn.col)).current;
-  const py = useRef(new Animated.Value(SCENES.bedroom.spawn.row)).current;
+  // A música do jogo já abre tocando; ao sair, a do mapa volta sozinha.
+  useFocusEffect(
+    useCallback(() => {
+      playMusic('play');
+      return () => stopMusic('play');
+    }, []),
+  );
+
+  // Fecha o jogo pelo botão de voltar do Android só depois de pausar.
+  useFocusEffect(
+    useCallback(() => {
+      const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+        setPaused((p) => !p);
+        return true;
+      });
+      return () => sub.remove();
+    }, []),
+  );
+
+  // Quanto vale um pixel do cenário na tela: a altura do cenário preenche a área, sem passar do tamanho confortável.
+  const k = area.h ? Math.min(Math.max(area.h / SCENES.bedroom.height, 0.4), 0.6) : 0;
+  const scaleRef = useRef(k);
+  scaleRef.current = k;
+
+  const px = useRef(new Animated.Value(0)).current;
+  const py = useRef(new Animated.Value(0)).current;
+  const camX = useRef(new Animated.Value(0)).current;
+  const camY = useRef(new Animated.Value(0)).current;
   const fade = useRef(new Animated.Value(0)).current;
 
   const input = useRef<Dir | null>(null);
   const running = useRef(false);
+  const areaRef = useRef(area);
+  areaRef.current = area;
   const game = useRef({
     scene: SCENES.bedroom as (typeof SCENES)[SceneId],
-    col: SCENES.bedroom.spawn.col,
-    row: SCENES.bedroom.spawn.row,
+    x: SCENES.bedroom.spawn.x,
+    y: SCENES.bedroom.spawn.y,
     face: SCENES.bedroom.spawn.facing as Dir,
-    move: null as Move | null,
     locked: false,
     dialogOpen: false,
+    paused: false,
     sprite: { dir: SCENES.bedroom.spawn.facing as Dir, frame: 0 },
+    walkedMs: 0,
   }).current;
+  game.paused = paused;
 
   const showSprite = useCallback(
     (dir: Dir, frame: number) => {
@@ -69,67 +103,99 @@ export default function Game() {
     [game],
   );
 
+  /** Posiciona a personagem e a câmera para o ponto atual. */
+  const place = useCallback(() => {
+    const s = scaleRef.current;
+    const { w, h } = areaRef.current;
+    if (!s || !w) return;
+    const sceneW = game.scene.width * s;
+    const sceneH = game.scene.height * s;
+    const frameW = FRAME_W * SPRITE_PX * s;
+    const frameH = FRAME_H * SPRITE_PX * s;
+    px.setValue(game.x * s - frameW / 2);
+    py.setValue(game.y * s - frameH + SPRITE_PX * s);
+    const cx = sceneW <= w ? -(w - sceneW) / 2 : Math.min(Math.max(game.x * s - w / 2, 0), sceneW - w);
+    const cy = sceneH <= h ? -(h - sceneH) / 2 : Math.min(Math.max(game.y * s - h / 2, 0), sceneH - h);
+    camX.setValue(-cx);
+    camY.setValue(-cy);
+  }, [camX, camY, game, px, py]);
+
+  useEffect(() => {
+    place();
+  }, [k, area.w, area.h, place]);
+
   const enter = useCallback(
-    (to: SceneId, arrive: { col: number; row: number; facing: Dir }) => {
+    (exit: Exit) => {
       game.locked = true;
       cue('pair');
       Animated.timing(fade, { toValue: 1, duration: FADE_MS, useNativeDriver: true }).start(() => {
-        game.scene = SCENES[to];
-        game.col = arrive.col;
-        game.row = arrive.row;
-        game.face = arrive.facing;
-        game.move = null;
-        px.setValue(arrive.col);
-        py.setValue(arrive.row);
-        setSceneId(to);
-        showSprite(arrive.facing, 0);
+        game.scene = SCENES[exit.to];
+        game.x = exit.arrive.x;
+        game.y = exit.arrive.y;
+        game.face = exit.arrive.facing;
+        place();
+        setSceneId(exit.to);
+        showSprite(exit.arrive.facing, 0);
         Animated.timing(fade, { toValue: 0, duration: FADE_MS, useNativeDriver: true }).start(() => {
           game.locked = false;
         });
       });
     },
-    [fade, game, px, py, showSprite],
+    [fade, game, place, showSprite],
   );
 
-  // Laço do jogo: anda de quadrado em quadrado, no ritmo do analógico.
+  // Laço do jogo: anda de forma contínua, no ritmo do direcional.
   useEffect(() => {
     let raf = 0;
+    let last = 0;
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      if (game.locked) return;
+      const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
+      last = now;
+      if (game.locked || game.paused || game.dialogOpen) return;
 
-      if (!game.move && !game.dialogOpen && input.current) {
-        const dir = input.current;
-        game.face = dir;
-        const [dc, dr] = DIR_VEC[dir];
-        const tc = game.col + dc;
-        const tr = game.row + dr;
-        if (isWalkable(game.scene, tc, tr)) {
-          game.move = { fc: game.col, fr: game.row, tc, tr, t0: now, dur: running.current ? RUN_MS : WALK_MS };
-        } else {
-          showSprite(dir, 0);
-        }
-      }
-
-      const move = game.move;
-      if (!move) return;
-      const p = Math.min(1, (now - move.t0) / move.dur);
-      px.setValue(move.fc + (move.tc - move.fc) * p);
-      py.setValue(move.fr + (move.tr - move.fr) * p);
-      if (p < 1) {
-        showSprite(game.face, p < 0.5 ? 1 : 2);
+      const dir = input.current;
+      if (!dir) {
+        game.walkedMs = 0;
+        showSprite(game.face, 0);
         return;
       }
-      game.col = move.tc;
-      game.row = move.tr;
-      game.move = null;
-      showSprite(game.face, 0);
-      const door = exitAt(game.scene, game.col, game.row);
-      if (door) enter(door.to, door.arrive);
+      game.face = dir;
+      const [vx, vy] = DIR_VEC[dir];
+      const dist = (running.current ? RUN_SPEED : WALK_SPEED) * dt;
+      const before = { x: game.x, y: game.y };
+      let next = moveWithSlide(game.scene, game.x, game.y, vx * dist, vy * dist);
+      if (next.x === before.x && next.y === before.y) {
+        for (const nudge of NUDGES) {
+          let done = false;
+          for (const sign of [-1, 1]) {
+            const ox = vy !== 0 ? sign * nudge : 0;
+            const oy = vx !== 0 ? sign * nudge : 0;
+            if (canStand(game.scene, game.x + vx * dist + ox, game.y + vy * dist + oy)) {
+              next = moveWithSlide(game.scene, game.x, game.y, sign * Math.min(dist, nudge) * (vy !== 0 ? 1 : 0), sign * Math.min(dist, nudge) * (vx !== 0 ? 1 : 0));
+              done = true;
+              break;
+            }
+          }
+          if (done) break;
+        }
+      }
+      const moved = next.x !== before.x || next.y !== before.y;
+      game.x = next.x;
+      game.y = next.y;
+      if (moved) {
+        game.walkedMs += dt * 1000;
+        showSprite(dir, STEP_CYCLE[Math.floor(game.walkedMs / STEP_MS) % STEP_CYCLE.length]);
+        place();
+        const door = exitAt(game.scene, game.x, game.y);
+        if (door) enter(door);
+      } else {
+        showSprite(dir, 0);
+      }
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [enter, game, px, py, showSprite]);
+  }, [enter, game, place, showSprite]);
 
   // Texto do diálogo aparecendo letra por letra.
   useEffect(() => {
@@ -159,15 +225,14 @@ export default function Game() {
   };
 
   const pressA = () => {
-    if (game.locked) return;
+    if (game.locked || game.paused) return;
     cue('tap');
     if (dialog) {
       if (typed < dialog.text.length) setTyped(dialog.text.length);
       else closeDialog();
       return;
     }
-    if (game.move) return;
-    const target: Block | undefined = facedBlock(game.scene, game.col, game.row, game.face);
+    const target: Thing | undefined = thingAhead(game.scene, game.x, game.y, game.face);
     if (!target) return;
     game.dialogOpen = true;
     setDialog({ title: target.name, text: `${target.text}\n(Em breve: uma lição vai começar aqui.)` });
@@ -178,50 +243,59 @@ export default function Game() {
     if (down && dialog) closeDialog();
   };
 
+  const pause = () => {
+    input.current = null;
+    running.current = false;
+    cue('tap');
+    setPaused(true);
+  };
+
   const onArea = (event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
     setArea({ w: width, h: height });
   };
 
-  const width = tile * scene.cols;
-  const height = tile * scene.rows;
-  const frameW = tile;
-  const frameH = tile * 1.5;
+  const sceneW = scene.width * k;
+  const sceneH = scene.height * k;
+  const frameW = FRAME_W * SPRITE_PX * k;
+  const frameH = FRAME_H * SPRITE_PX * k;
 
   return (
     <View style={{ flex: 1, backgroundColor: '#17141D' }}>
       <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingTop: 6 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingTop: 6, paddingBottom: 6 }}>
           <Shoulder label="L1" onPress={() => setHints((v) => !v)} />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Sair do jogo"
-            onPress={() => router.back()}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, height: 34, borderRadius: 17, backgroundColor: 'rgba(255,255,255,0.10)' }}
+            accessibilityLabel="Pausar o jogo"
+            onPress={pause}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, height: 34, borderRadius: 17, backgroundColor: 'rgba(255,255,255,0.12)' }}
           >
-            <Ionicons name="close" size={16} color="#F4EBD6" />
+            <Ionicons name="pause" size={16} color="#F4EBD6" />
             <Text style={{ color: '#F4EBD6', fontWeight: '700' }}>{scene.name}</Text>
           </Pressable>
           <Shoulder label="R1" onPress={() => setToast('Mochila: em breve')} />
         </View>
 
-        <View onLayout={onArea} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-          {tile > 0 ? (
-            <View style={{ width, height, overflow: 'hidden', borderRadius: 6 }}>
-              <Image source={scene.image} style={{ width, height }} resizeMode="stretch" fadeDuration={0} />
+        <View onLayout={onArea} style={{ flex: 1, overflow: 'hidden', backgroundColor: '#000000' }}>
+          {k > 0 ? (
+            <Animated.View
+              style={{ position: 'absolute', left: 0, top: 0, width: sceneW, height: sceneH, transform: [{ translateX: camX }, { translateY: camY }] }}
+            >
+              <Image source={scene.image} style={{ width: sceneW, height: sceneH }} resizeMode="stretch" fadeDuration={0} />
 
               {hints
-                ? scene.blocks.map((b) => (
+                ? scene.things.map((t) => (
                     <View
-                      key={b.id}
+                      key={t.id}
                       pointerEvents="none"
                       style={{
                         position: 'absolute',
-                        left: (b.col + b.w / 2) * tile - 9,
-                        top: b.row * tile - 4,
-                        width: 18,
-                        height: 18,
-                        borderRadius: 9,
+                        left: ((t.rect.x0 + t.rect.x1) / 2) * k - 10,
+                        top: t.rect.y0 * k - 6,
+                        width: 20,
+                        height: 20,
+                        borderRadius: 10,
                         backgroundColor: '#E8C468',
                         borderWidth: 2,
                         borderColor: '#3A2A30',
@@ -229,7 +303,7 @@ export default function Game() {
                         justifyContent: 'center',
                       }}
                     >
-                      <Text style={{ fontSize: 11, lineHeight: 14, fontWeight: '800', color: '#3A2A30' }}>!</Text>
+                      <Text style={{ fontSize: 12, lineHeight: 15, fontWeight: '800', color: '#3A2A30' }}>!</Text>
                     </View>
                   ))
                 : null}
@@ -238,13 +312,12 @@ export default function Game() {
                 pointerEvents="none"
                 style={{
                   position: 'absolute',
+                  left: 0,
+                  top: 0,
                   width: frameW,
                   height: frameH,
                   overflow: 'hidden',
-                  transform: [
-                    { translateX: Animated.multiply(px, tile) },
-                    { translateY: Animated.subtract(Animated.multiply(py, tile), tile * 0.5) },
-                  ],
+                  transform: [{ translateX: px }, { translateY: py }],
                 }}
               >
                 <Image
@@ -256,43 +329,41 @@ export default function Game() {
                     width: frameW * 3,
                     height: frameH * 4,
                     left: -sprite.frame * frameW,
-                    top: -FRAME_ROW[sprite.dir] * frameH,
+                    top: -ROW[sprite.dir] * frameH,
                   }}
                 />
               </Animated.View>
-
-              {dialog ? (
-                <Pressable
-                  onPress={pressA}
-                  style={{
-                    position: 'absolute',
-                    left: 8,
-                    right: 8,
-                    bottom: 8,
-                    padding: 12,
-                    minHeight: 84,
-                    borderRadius: 10,
-                    backgroundColor: '#FFFCF5',
-                    borderWidth: 4,
-                    borderColor: '#3A2A30',
-                  }}
-                >
-                  <Text style={{ color: '#B0502B', fontWeight: '800', marginBottom: 4 }}>{dialog.title}</Text>
-                  <Text style={{ color: '#3A2A30', fontSize: 15, lineHeight: 21 }}>{dialog.text.slice(0, typed)}</Text>
-                  {typed >= dialog.text.length ? (
-                    <Ionicons name="caret-down" size={16} color="#D97757" style={{ position: 'absolute', right: 10, bottom: 6 }} />
-                  ) : null}
-                </Pressable>
-              ) : null}
-
-              <Animated.View
-                pointerEvents="none"
-                style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, backgroundColor: '#000000', opacity: fade }}
-              />
-            </View>
+            </Animated.View>
           ) : null}
+
+          {dialog ? (
+            <Pressable
+              onPress={pressA}
+              style={{
+                position: 'absolute',
+                left: 10,
+                right: 10,
+                bottom: 10,
+                padding: 12,
+                minHeight: 84,
+                borderRadius: 10,
+                backgroundColor: '#FFFCF5',
+                borderWidth: 4,
+                borderColor: '#3A2A30',
+              }}
+            >
+              <Text style={{ color: '#B0502B', fontWeight: '800', marginBottom: 4 }}>{dialog.title}</Text>
+              <Text style={{ color: '#3A2A30', fontSize: 15, lineHeight: 21 }}>{dialog.text.slice(0, typed)}</Text>
+              {typed >= dialog.text.length ? (
+                <Ionicons name="caret-down" size={16} color="#D97757" style={{ position: 'absolute', right: 10, bottom: 6 }} />
+              ) : null}
+            </Pressable>
+          ) : null}
+
+          <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, backgroundColor: '#000000', opacity: fade }} />
+
           {toast ? (
-            <View style={{ position: 'absolute', top: 8, paddingHorizontal: 14, paddingVertical: 6, borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.7)' }}>
+            <View style={{ position: 'absolute', top: 8, alignSelf: 'center', paddingHorizontal: 14, paddingVertical: 6, borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.7)' }}>
               <Text style={{ color: '#F4EBD6', fontWeight: '600' }}>{toast}</Text>
             </View>
           ) : null}
@@ -309,6 +380,34 @@ export default function Game() {
             </View>
           </View>
         </View>
+
+        {paused ? (
+          <View style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, backgroundColor: 'rgba(10,8,14,0.78)', alignItems: 'center', justifyContent: 'center', padding: 32 }}>
+            <View style={{ width: '100%', maxWidth: 320, padding: 20, gap: 12, borderRadius: 14, backgroundColor: '#FFFCF5', borderWidth: 4, borderColor: '#3A2A30' }}>
+              <Text style={{ color: '#B0502B', fontWeight: '800', fontSize: 22, textAlign: 'center', letterSpacing: 2 }}>PAUSADO</Text>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => {
+                  cue('tap');
+                  setPaused(false);
+                }}
+                style={({ pressed }) => ({ paddingVertical: 14, borderRadius: 10, backgroundColor: '#D97757', alignItems: 'center', opacity: pressed ? 0.85 : 1 })}
+              >
+                <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 16 }}>Continuar</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => {
+                  cue('tap');
+                  router.back();
+                }}
+                style={({ pressed }) => ({ paddingVertical: 14, borderRadius: 10, borderWidth: 3, borderColor: '#3A2A30', alignItems: 'center', opacity: pressed ? 0.85 : 1 })}
+              >
+                <Text style={{ color: '#3A2A30', fontWeight: '800', fontSize: 16 }}>Sair</Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : null}
       </SafeAreaView>
     </View>
   );
